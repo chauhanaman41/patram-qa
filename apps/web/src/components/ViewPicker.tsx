@@ -41,13 +41,28 @@ export function ViewPicker({ activeViewId, rows, descriptors, onSwitchView }: Pr
           placeholder="Search ID or style..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          style={{ padding: "4px 8px", border: "1px solid #cbd5e1", borderRadius: 4 }}
+          style={{
+            padding: "5px 10px",
+            border: "1px solid var(--border)",
+            borderRadius: 8,
+            background: "var(--bg)",
+            color: "var(--text)",
+            maxWidth: "100%",
+          }}
         />
         <select
           aria-label="Choose visualization"
           value={activeViewId}
           onChange={(e) => onSwitchView(Number(e.target.value))}
-          style={{ padding: "4px 8px", border: "1px solid #cbd5e1", borderRadius: 4 }}
+          style={{
+            padding: "5px 10px",
+            border: "1px solid var(--border)",
+            borderRadius: 8,
+            background: "var(--bg)",
+            color: "var(--text)",
+            maxWidth: "100%",
+            minWidth: 0,
+          }}
         >
           {entries.map((e) => (
             <option key={e.id} value={e.id} disabled={!e.spec?.eligible}>

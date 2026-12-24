@@ -27,25 +27,25 @@ const TRACES = demoTracesRaw as DemoTrace[];
 
 const KB_CARDS = [
   { img: "/assets/editorial/rbi-report.webp", title: "Annual Report FY25", tag: "PDF" },
-  { img: "/assets/editorial/financial-ledger.webp", title: "Global Markets & GDP", tag: "TABLE" },
-  { img: "/assets/editorial/energy-trends.webp", title: "Climate & Energy Trends", tag: "CHART" },
-  { img: "/assets/editorial/attention-paper.webp", title: "Attention Is All You Need", tag: "PAPER" },
-  { img: "/assets/editorial/indian-policy.webp", title: "Policy & Governance", tag: "INDIC" },
-  { img: "/assets/editorial/audit-desk.webp", title: "Audit & Provenance", tag: "CROP" },
+  { img: "/assets/editorial/financial-ledger.webp", title: "Global Markets", tag: "TABLE" },
+  { img: "/assets/editorial/energy-trends.webp", title: "Climate & Energy", tag: "CHART" },
+  { img: "/assets/editorial/attention-paper.webp", title: "Attention Paper", tag: "PAPER" },
+  { img: "/assets/editorial/indian-policy.webp", title: "Policy Archive", tag: "DOCS" },
+  { img: "/assets/editorial/audit-desk.webp", title: "Audit Provenance", tag: "CROP" },
 ];
 
 const DEV_STACK = [
-  "Codex", "Antigravity", "Hugging Face", "BharatGen Patram 1.5",
-  "FastAPI", "PyMuPDF", "React 19", "TypeScript", "Cloudflare Workers", "Python 3.11", "Vite",
+  "FastAPI", "PyMuPDF", "React 19", "TypeScript", "Cloudflare Workers",
+  "Python 3.11", "Vite", "Codex", "Antigravity", "Hugging Face", "BharatGen Patram 1.5",
 ];
 
 const CHALLENGES = [
-  { num: "01", title: "Cross-Lingual Entity Drift", body: "Preserving exact English tickers, fiscal years, and legal terms when planning Indic or code-mixed queries." },
-  { num: "02", title: "Table Structure Collapse", body: "Stopping Markdown flatteners from destroying merged headers, rowspan/colspan, and qualifying footnotes." },
-  { num: "03", title: "Chart Blindness", body: "Pairing VLM transcription with 300 DPI cropped chart images so axis scales and legends stay auditable." },
-  { num: "04", title: "Near-Miss Hallucinations", body: "Blocking plausible-sounding wrong-year or wrong-state answers with a deterministic \"not found\" abstention gate." },
-  { num: "05", title: "Whole-Page vs. Cropped Loss", body: "Combining 120 DPI whole-page layout geometry with 300 DPI padded crops so neither scope nor fine print is lost." },
-  { num: "06", title: "Brittle Page Provenance", body: "Mapping every claim to both physical PDF page index and printed folio number with clickable bounding boxes." },
+  { num: "01", title: "Cross-Lingual Entity Drift", body: "Preserving exact English tickers, fiscal years, and legal terms when planning Indic or code-mixed queries.", tag: "EN ↔ HI PIVOT" },
+  { num: "02", title: "Table Structure Collapse", body: "Stopping Markdown flatteners from destroying merged headers, rowspan/colspan, and qualifying footnotes.", tag: "HEADER-EXPANDED GRID" },
+  { num: "03", title: "Chart Blindness", body: "Pairing VLM transcription with 300 DPI cropped chart images so axis scales and legends stay auditable.", tag: "300 DPI VLM CROP" },
+  { num: "04", title: "Near-Miss Hallucinations", body: "Blocking plausible-sounding wrong-year or wrong-state answers with a deterministic \"not found\" abstention gate.", tag: "ABSTENTION GATE" },
+  { num: "05", title: "Whole-Page vs. Cropped Loss", body: "Combining 120 DPI whole-page layout geometry with 300 DPI padded crops so neither scope nor fine print is lost.", tag: "HYBRID WHOLE + CROP" },
+  { num: "06", title: "Brittle Page Provenance", body: "Mapping every claim to both physical PDF page index and printed folio number with clickable bounding boxes.", tag: "FOLIO + INDEX MAP" },
 ];
 
 const COVERFLOW = [
@@ -55,18 +55,93 @@ const COVERFLOW = [
   { img: "/assets/editorial/attention-paper.webp", label: "Research Papers", desc: "Two-column reading order preserving spanning tables & captions." },
 ];
 
+/* Asymmetric organic constellation nodes + peripheral ghost nodes */
 const GRAPH_NODES = [
-  { id: "n1", img: "/assets/editorial/rbi-report.webp", title: "Annual Report FY25", tag: "PDF", pos: { top: "2%", left: "2%" }, path: "M 250 206 C 200 162, 162 128, 128 96", dot: { x: 128, y: 96 } },
-  { id: "n2", img: "/assets/editorial/financial-ledger.webp", title: "Revenue Table p. 3", tag: "TABLE", pos: { top: "2%", right: "2%" }, path: "M 330 206 C 382 162, 418 128, 452 96", dot: { x: 452, y: 96 } },
-  { id: "n3", img: "/assets/editorial/audit-desk.webp", title: "Footnote 1: Excl. returns", tag: "CROP", pos: { bottom: "2%", left: "2%" }, path: "M 250 236 C 200 282, 162 314, 128 344", dot: { x: 128, y: 344 } },
-  { id: "n4", img: "/assets/editorial/indian-policy.webp", title: "Hinglish Policy Query", tag: "INDIC", pos: { bottom: "2%", right: "2%" }, path: "M 330 236 C 382 282, 418 314, 452 344", dot: { x: 452, y: 344 } },
+  {
+    id: "n1",
+    img: "/assets/editorial/rbi-report.webp",
+    title: "Annual Report FY25",
+    tag: "PDF",
+    prov: "p. 3 • Folio 1",
+    pos: { top: "3%", left: "1%" },
+    path: "M 275 216 C 215 175, 165 130, 128 96",
+    dot: { x: 128, y: 96 },
+  },
+  {
+    id: "n2",
+    img: "/assets/editorial/financial-ledger.webp",
+    title: "Revenue Table",
+    tag: "TABLE",
+    prov: "p. 3 • Table 1 • Cell B2",
+    pos: { top: "10%", right: "1%" },
+    path: "M 340 216 C 400 175, 435 148, 468 122",
+    dot: { x: 468, y: 122 },
+  },
+  {
+    id: "n3",
+    img: "/assets/editorial/audit-desk.webp",
+    title: "Footnote 1 Caveat",
+    tag: "CROP",
+    prov: "p. 3 • Excludes returns",
+    pos: { bottom: "6%", left: "7%" },
+    path: "M 275 236 C 225 292, 185 322, 152 346",
+    dot: { x: 152, y: 346 },
+  },
+  {
+    id: "n4",
+    img: "/assets/editorial/indian-policy.webp",
+    title: "Hinglish Delta",
+    tag: "QUERY",
+    prov: "FY24→FY25 (+16 Cr)",
+    pos: { bottom: "2%", right: "6%" },
+    path: "M 340 236 C 392 292, 425 326, 452 356",
+    dot: { x: 452, y: 356 },
+  },
 ];
 
-const ROW_1 = ["PDFs", "TABLES", "CHARTS", "FOOTNOTES", "ANNUAL REPORTS", "POLICY DOCS"];
-const ROW_2 = ["HINDI (PLANNED)", "TELUGU (GATED)", "TAMIL (GATED)", "BENGALI (GATED)", "MARATHI (GATED)", "HINGLISH PIVOT"];
-const ROW_3 = ["300 DPI CROPS", "JSON TRACES", "CITATIONS", "ABSTENTION", "SNAPSHOT PINNING", "92 ACTIVE VIEWS"];
+const GHOST_NODES = [
+  { id: "g1", img: "/assets/editorial/energy-trends.webp", pos: { top: "40%", left: "-3%" }, path: "M 128 96 L 34 198" },
+  { id: "g2", img: "/assets/editorial/attention-paper.webp", pos: { top: "45%", right: "-3%" }, path: "M 468 122 L 560 220" },
+  { id: "g3", img: "/assets/editorial/rbi-report.webp", pos: { top: "-4%", left: "40%" }, path: "M 128 96 C 195 55, 235 45, 278 24" },
+  { id: "g4", img: "/assets/editorial/financial-ledger.webp", pos: { bottom: "-5%", left: "44%" }, path: "M 152 346 C 220 390, 260 400, 295 426" },
+];
+
+const ROW_1 = ["PDFs", "Tables", "Charts", "Footnotes", "Annual Reports", "Policy Docs"];
+const ROW_2 = ["Hinglish Pivot", "Entity Glossary", "Exact Codes", "Fiscal Periods", "Unit Checks", "Reading Order"];
+const ROW_3 = ["300 DPI Crops", "JSON Traces", "Bounding Boxes", "Abstention Gate", "Snapshot Pinning", "92 Active Views"];
 
 const MODES = ["Patram 1.5 Local", "Hybrid + Rerank", "Strict Abstention", "Table/Chart Vision", "Slot-Protected Pivot"];
+
+function StackLogo({ name }: { name: string }) {
+  const s = 18;
+  return (
+    <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {name === "FastAPI" ? <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" /> :
+       name === "PyMuPDF" ? <><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5" /></> :
+       name === "React 19" ? <><circle cx="12" cy="12" r="2.2" /><ellipse cx="12" cy="12" rx="9" ry="4" /><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)" /></> :
+       name === "TypeScript" ? <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10h6M11 10v7" /></> :
+       name === "Cloudflare Workers" ? <path d="M6.5 17h11a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.6 8.3 3.5 3.5 0 0 0 6.5 17z" /> :
+       name === "Python 3.11" ? <><rect x="4" y="5" width="16" height="6" rx="3" /><rect x="4" y="13" width="16" height="6" rx="3" /></> :
+       name === "Vite" ? <path d="M4 5l8 15 8-15-8 3-8-3z" /> :
+       <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="2.5" /></>}
+    </svg>
+  );
+}
+
+function PillIcon({ label }: { label: string }) {
+  return (
+    <span className="pill-circ-icon" aria-hidden="true">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+        {label.includes("Table") || label.includes("Grid") ? <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 4v16" /></> :
+         label.includes("Chart") || label.includes("Views") ? <path d="M5 19V11M12 19V6M19 19v-8" /> :
+         label.includes("JSON") || label.includes("Code") ? <path d="M8 6l-4 6 4 6M16 6l4 6-4 6" /> :
+         label.includes("Abstention") || label.includes("Gate") || label.includes("Check") ? <><circle cx="12" cy="12" r="9" /><path d="M9 12l2 2 4-4" /></> :
+         label.includes("Box") || label.includes("Crop") ? <><rect x="4" y="4" width="16" height="16" rx="2" strokeDasharray="3 2" /></> :
+         <><path d="M6 3h9l4 4v14H6z" /><path d="M9 13h6M9 17h4" /></>}
+      </svg>
+    </span>
+  );
+}
 
 function BrowserIcon({ name }: { name: string }) {
   if (name === "Chrome") {
@@ -106,7 +181,7 @@ function BrowserIcon({ name }: { name: string }) {
 
 function DotMatrixIcon({ variant }: { variant: number }) {
   return (
-    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" className="dot-matrix-lg">
       {[0, 1, 2, 3, 4].map((r) =>
         [0, 1, 2, 3, 4].map((c) => {
           const dx = Math.abs(c - 2);
@@ -123,7 +198,7 @@ function DotMatrixIcon({ variant }: { variant: number }) {
               key={`${r}-${c}`}
               cx={10 + c * 11}
               cy={10 + r * 11}
-              r={accent ? 4 : active ? 3 : 1.7}
+              r={accent ? 4.1 : active ? 3.1 : 1.7}
               fill={accent ? "#F2551D" : active ? "#111827" : "#CBD5E1"}
             />
           );
@@ -143,13 +218,17 @@ export function LandingPage({ onNavigate }: Props) {
   const [cfIdx, setCfIdx] = useState(0);
   const [extracted, setExtracted] = useState(false);
   const [litNode, setLitNode] = useState<string | null>(null);
+  const [centerLit, setCenterLit] = useState(false);
   const [graphDrawn, setGraphDrawn] = useState(false);
   const [cardsConverged, setCardsConverged] = useState(false);
+  const [macVisible, setMacVisible] = useState(false);
   const [challengeIdx, setChallengeIdx] = useState(0);
+  const [activeAuditIdx, setActiveAuditIdx] = useState<number | null>(null);
 
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const convergeRef = useRef<HTMLDivElement | null>(null);
   const graphRef = useRef<HTMLDivElement | null>(null);
+  const macRef = useRef<HTMLDivElement | null>(null);
 
   const activeTrace = TRACES.find((t) => t.id === selectedTraceId) ?? TRACES[0];
 
@@ -166,6 +245,7 @@ export function LandingPage({ onNavigate }: Props) {
       reveals.forEach((el) => el.classList.add("in-view"));
       setGraphDrawn(true);
       setCardsConverged(true);
+      setMacVisible(true);
       return;
     }
     const io = new IntersectionObserver(
@@ -175,6 +255,7 @@ export function LandingPage({ onNavigate }: Props) {
             entry.target.classList.add("in-view");
             if (entry.target === graphRef.current) setGraphDrawn(true);
             if (entry.target === convergeRef.current) setCardsConverged(true);
+            if (entry.target === macRef.current) setMacVisible(true);
           }
         });
       },
@@ -183,13 +264,17 @@ export function LandingPage({ onNavigate }: Props) {
     reveals.forEach((el) => io.observe(el));
     if (graphRef.current) io.observe(graphRef.current);
     if (convergeRef.current) io.observe(convergeRef.current);
+    if (macRef.current) io.observe(macRef.current);
     return () => io.disconnect();
   }, []);
 
   const scrollChallenges = (dir: number) => {
     const next = (challengeIdx + dir + CHALLENGES.length) % CHALLENGES.length;
     setChallengeIdx(next);
-    if (carouselRef.current) carouselRef.current.scrollTo({ left: next * 356, behavior: "smooth" });
+    if (carouselRef.current) {
+      const cardW = 356;
+      carouselRef.current.scrollTo({ left: next * cardW, behavior: "smooth" });
+    }
   };
 
   const handleSandboxSubmit = (e: React.FormEvent) => {
@@ -206,12 +291,15 @@ export function LandingPage({ onNavigate }: Props) {
   const leftCf = (cfIdx - 1 + COVERFLOW.length) % COVERFLOW.length;
   const rightCf = (cfIdx + 1) % COVERFLOW.length;
 
+  const isEdgeLit = (id: string) => centerLit || litNode === id;
+  const anyLit = centerLit || litNode !== null;
+
   return (
     <div className="landing">
       {/* Section 1: Floating Pill Navbar */}
       <PillNavbar onNavigate={onNavigate} />
 
-      {/* Section 2: Hero Section — Real Editorial Photography + Smooth Scroll Parallax */}
+      {/* Section 2: Hero Section */}
       <section className="hero-band">
         <div className="container hero-grid">
           <div>
@@ -256,9 +344,11 @@ export function LandingPage({ onNavigate }: Props) {
                     transform: i % 2 === 0 ? `translateY(${(heroScroll * -20).toFixed(1)}px)` : `translateY(${(heroScroll * -8).toFixed(1)}px)`,
                   }}
                 >
-                  <img src={card.img} alt={card.title} loading="eager" />
+                  <div className="kb-card-img-wrap">
+                    <img src={card.img} alt={card.title} loading="eager" style={{ animationDelay: `${i * 60}ms` }} />
+                  </div>
                   <div className="kb-card-meta">
-                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{card.title}</span>
+                    <span>{card.title}</span>
                     <span className="kb-card-tag">{card.tag}</span>
                   </div>
                 </div>
@@ -268,13 +358,16 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 3: Trusted Development Stack Marquee */}
+      {/* Section 3: Built & Verified With Marquee */}
       <section className="marquee-band" aria-label="Built and verified with">
         <div className="eyebrow-dark" style={{ textAlign: "center", marginBottom: 18 }}>Built &amp; Verified With</div>
-        <div className="marquee-viewport">
+        <div className="marquee-viewport edge-fade">
           <div className="marquee-track">
             {[...DEV_STACK, ...DEV_STACK].map((name, i) => (
-              <span key={`${name}-${i}`} className="marquee-logo">{name}</span>
+              <span key={`${name}-${i}`} className="marquee-logo-item">
+                <StackLogo name={name} />
+                <span>{name}</span>
+              </span>
             ))}
           </div>
         </div>
@@ -287,7 +380,7 @@ export function LandingPage({ onNavigate }: Props) {
             <h2 className="band-h2">Why engineers make PATRAM QA part of their day</h2>
             <div className="stat-pills-row">
               <span className="stat-pill-item"><span className="pill-dot" /> 300 DPI Table Crops</span>
-              <span className="stat-pill-item"><span className="pill-dot" /> Slot-Protected Indic Planning</span>
+              <span className="stat-pill-item"><span className="pill-dot" /> Slot-Protected Glossary</span>
               <span className="stat-pill-item"><span className="pill-dot" /> Zero-Hallucination Gate</span>
             </div>
           </div>
@@ -299,7 +392,7 @@ export function LandingPage({ onNavigate }: Props) {
                   <h3>{ch.title}</h3>
                   <p>{ch.body}</p>
                 </div>
-                <span className="eyebrow-dark" style={{ margin: 0, fontSize: 10 }}>Challenge Addressed</span>
+                <span className="mech-tag">{ch.tag}</span>
               </article>
             ))}
           </div>
@@ -315,7 +408,7 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 5: Converging Editorial Cards + Interactive @documents Chat Bar */}
+      {/* Section 5: Converging Deck + Interactive @documents Chat Bar */}
       <section className="band-light" style={{ paddingTop: 24 }}>
         <div className="rounded-band" ref={convergeRef}>
           <div className="section-center" style={{ marginBottom: 16 }}>
@@ -408,15 +501,16 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 6: Particle Transition Statement — Editorial Covers */}
+      {/* Section 6: Display Statement Divider */}
       <section className="particle-band">
         <ParticleField />
         <div className="container reveal">
-          <h2 className="statement-h2" style={{ color: "#111827" }}>Parse any PDF in one click</h2>
-          <h2 className="statement-h2" style={{ color: "#1D3557" }}>We&apos;ll verify every claim.</h2>
-          <p style={{ position: "relative", zIndex: 2, fontSize: "0.9rem", color: "#6b7280", margin: "14px 0 0", fontWeight: 500 }}>
-            Parsed. Indexed. Grounded.
-          </p>
+          <div className="statement-display-wrap">
+            <h2 className="statement-display" style={{ color: "#111827" }}>Parsed. Indexed. Grounded.</h2>
+            <p style={{ position: "relative", zIndex: 2, fontSize: "1.05rem", color: "#4b5563", margin: "14px auto 0", maxWidth: 520 }}>
+              Every table cell, chart tick, and footnote remains anchored to its source page.
+            </p>
+          </div>
           <div className="rising-cards">
             {[
               { img: "/assets/editorial/rbi-report.webp", label: "Annual Reports" },
@@ -433,7 +527,7 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 7: Effortlessly Organized (3-Card Real-World Coverflow Carousel) */}
+      {/* Section 7: Effortlessly Organized (3-Card Coverflow) */}
       <section className="band-light" style={{ paddingTop: 12 }}>
         <div className="rounded-band split-2">
           <div className="reveal">
@@ -475,7 +569,7 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 8: Dark Feature Band A — Editorial Document Photo → Structured Patram Summary */}
+      {/* Section 8: Summarize & Extract Morph */}
       <section className="band-dark">
         <div className="container split-2">
           <div className="reveal">
@@ -502,69 +596,87 @@ export function LandingPage({ onNavigate }: Props) {
                 </button>
               </div>
             ) : (
-              <div style={{ animation: "fadeSlideIn 260ms ease-out", padding: 6 }}>
+              <div className="extract-result-panel">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                  <StatusBadge status="verified" label="Verified Summary" />
-                  <button type="button" className="btn-ghost" style={{ padding: "3px 10px", fontSize: "0.74rem", color: "#e5e7eb" }} onClick={() => setExtracted(false)}>
-                    Reset
+                  <StatusBadge status="verified" label="Verified Extraction" />
+                  <button type="button" className="btn-ghost" style={{ padding: "4px 12px", fontSize: "0.75rem", color: "#f3f4f6" }} onClick={() => setExtracted(false)}>
+                    View Original
                   </button>
                 </div>
-                <div style={{ fontSize: "1.05rem", fontWeight: 500, color: "#fff", marginBottom: 10 }}>
-                  Punjab revenue increased by 16 INR crore from FY2024 (42) to FY2025 (58).
+                <table className="extract-table">
+                  <thead>
+                    <tr><th>State</th><th>FY2024</th><th>FY2025</th><th>Delta</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Punjab</td><td className="tabular">42 INR Cr</td><td className="tabular" style={{ color: "#f2551d", fontWeight: 600 }}>58 INR Cr</td><td className="tabular" style={{ color: "#10b981", fontWeight: 600 }}>+16</td></tr>
+                  </tbody>
+                </table>
+                <div style={{ fontSize: "0.78rem", color: "#9ca3af", margin: "10px 0 12px" }}>
+                  Footnote 1: Excludes returns (linked automatically from page footer)
                 </div>
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                  <button type="button" className="cite-pill" onClick={() => setExtracted(false)}>[p. 3]</button>
                   <span className="cite-pill">[p. 2]</span>
-                  <span className="cite-pill">[p. 3 · #1]</span>
-                  <span className="cite-pill">Footnote: Excludes returns</span>
+                  <span className="mini-badge">300 DPI Crop Verified</span>
                 </div>
-                <img src="/assets/demo-table-crop.png" alt="300 DPI crop of Punjab row" style={{ width: "100%", borderRadius: 10, border: "2px solid #f2551d", background: "#fff", display: "block" }} />
               </div>
             )}
           </div>
         </div>
       </section>
 
-      {/* Section 9: Layered Citation Knowledge Graph with Real Photography & Depth Blur */}
+      {/* Section 9: Asymmetric Interactive Evidence Knowledge Graph */}
       <section className="band-dark" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="container graph-layout">
           <div className="reveal">
             <div className="eyebrow-accent">Connections</div>
             <h2 className="band-h2" style={{ color: "#ffffff" }}>Every claim you verify connects to its exact source</h2>
             <p className="band-lead">
-              PATRAM QA links queries, table cells, 300 DPI crops, and qualifying footnotes into an auditable evidence graph.
+              Hover the highlighted pill or any source card to trace exact provenance lines across pages, tables, footnotes, and queries.
             </p>
             <a href="/docs" className="btn-pill-dark" onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>
               <span className="pill-dot" /> Discover
             </a>
           </div>
-          <div ref={graphRef} className={`graph-constellation ${graphDrawn ? "drawn" : ""}`} aria-label="Evidence citation graph">
+          <div ref={graphRef} className={`graph-constellation ${graphDrawn ? "drawn" : ""}`} aria-label="Interactive evidence citation graph">
             <p className="graph-inline-prose">
-              In the audited FY2025 annual filing, regional operating performance demonstrated steady expansion relative to the prior period. Reconciled disclosures confirm<br />
-              <span className="graph-inline-pill">FY2025 Revenue</span><br />
-              rose from 42 INR crore (FY2024) to 58 INR crore (FY2025), a verified variance of 16 INR crore subject to qualifying footnote exclusions on folio 1 (PDF page 3).
+              In the audited FY2025 annual filing, regional operating performance expanded relative to the prior period. Reconciled disclosures confirm<br />
+              <button
+                type="button"
+                className={`graph-inline-pill ${centerLit ? "lit" : ""}`}
+                onMouseEnter={() => setCenterLit(true)}
+                onMouseLeave={() => setCenterLit(false)}
+                onFocus={() => setCenterLit(true)}
+                onBlur={() => setCenterLit(false)}
+              >
+                FY2025 revenue
+              </button>
+              <br />
+              rose from 42 INR crore (FY2024) to 58 INR crore (FY2025), a net variance of 16 INR crore subject to Footnote 1 exclusions on folio 1 (PDF p. 3).
             </p>
 
-            {/* Blurred background depth nodes */}
-            <div className="graph-depth-node" style={{ top: "36%", left: "-2%" }} aria-hidden="true">
-              <img src="/assets/editorial/energy-trends.webp" alt="" />
-            </div>
-            <div className="graph-depth-node" style={{ top: "40%", right: "-1%" }} aria-hidden="true">
-              <img src="/assets/editorial/attention-paper.webp" alt="" />
-            </div>
-
-            <svg className="graph-svg" viewBox="0 0 580 440" preserveAspectRatio="none" aria-hidden="true">
+            <svg className="graph-svg" viewBox="0 0 600 450" preserveAspectRatio="none" aria-hidden="true">
+              {GHOST_NODES.map((g) => (
+                <path key={g.id} d={g.path} className={`graph-ghost-path ${anyLit ? "dim" : ""}`} />
+              ))}
               {GRAPH_NODES.map((n) => (
                 <g key={n.id}>
-                  <path d={n.path} className={`graph-path ${litNode === n.id ? "lit" : ""}`} />
-                  <circle cx={n.dot.x} cy={n.dot.y} r="3.5" className={`graph-dot ${litNode === n.id ? "lit" : ""}`} />
+                  <path d={n.path} className={`graph-path ${isEdgeLit(n.id) ? "lit" : anyLit ? "dim" : ""}`} />
+                  <circle cx={n.dot.x} cy={n.dot.y} r="3.5" className={`graph-dot ${isEdgeLit(n.id) ? "lit" : ""}`} />
                 </g>
               ))}
             </svg>
 
+            {GHOST_NODES.map((g) => (
+              <div key={g.id} className="graph-depth-node" style={g.pos} aria-hidden="true">
+                <img src={g.img} alt="" />
+              </div>
+            ))}
+
             {GRAPH_NODES.map((n) => (
               <div
                 key={n.id}
-                className={`graph-photo-node ${litNode === n.id ? "lit" : ""}`}
+                className={`graph-photo-node ${isEdgeLit(n.id) ? "lit" : anyLit ? "dim" : ""}`}
                 style={n.pos}
                 onMouseEnter={() => setLitNode(n.id)}
                 onMouseLeave={() => setLitNode(null)}
@@ -574,37 +686,60 @@ export function LandingPage({ onNavigate }: Props) {
                   <strong>{n.title}</strong>
                   <span className="kb-card-tag">{n.tag}</span>
                 </div>
+                {isEdgeLit(n.id) && <div className="graph-prov-tag">{n.prov}</div>}
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 10: Verification & Audit Cards — Generously Fanned Tilted Stack */}
+      {/* Section 10: Verification & Audit Cards — Stationary Hitboxes (ZERO Oscillation Glitch!) */}
       <section className="band-light">
         <div className="container split-2">
-          <div className="tilt-stage reveal" aria-label="Verification check cards">
-            <div className="tilt-card">
-              <StatusBadge status="verified" label="TABLE AUDIT" />
-              <h4>Does Punjab FY2025 revenue exclude returns?</h4>
-              <div style={{ fontSize: "0.78rem", color: "#9ca3af" }}>Yes — linked to Footnote 1 on PDF p. 3</div>
-            </div>
-            <div className="tilt-card">
-              <StatusBadge status="not_found" label="ABSTENTION GATE" />
-              <h4>What was Gujarat revenue in FY2025?</h4>
-              <div className="mono" style={{ fontSize: "0.78rem", color: "#9ca3af" }}>{`→ "not found" (0 citations)`}</div>
-            </div>
-            <div className="tilt-card">
-              <StatusBadge status="warning" label="INDIC PIVOT" />
-              <h4>पंजाब का राजस्व FY2025 में कितना था?</h4>
-              <div style={{ fontSize: "0.78rem", color: "#9ca3af" }}>Translation model gated (HTTP 403)</div>
-            </div>
+          <div className="audit-stage reveal" aria-label="Verification check cards">
+            {[
+              {
+                cls: "slot-1",
+                status: "verified" as const,
+                badge: "TABLE AUDIT",
+                q: "Does Punjab FY2025 revenue exclude returns?",
+                sub: "Yes — linked to Footnote 1 on PDF p. 3",
+              },
+              {
+                cls: "slot-2",
+                status: "not_found" as const,
+                badge: "ABSTENTION GATE",
+                q: "What was Gujarat revenue in FY2025?",
+                sub: '→ "not found" (0 citations)',
+              },
+              {
+                cls: "slot-3",
+                status: "verified" as const,
+                badge: "SLOT GLOSSARY",
+                q: "पंजाब में FY2025 revenue?",
+                sub: "Resolved entity: Punjab → Table p. 3 (₹58 Cr)",
+              },
+            ].map((card, i) => (
+              <div
+                key={card.badge}
+                className={`audit-hitbox ${card.cls} ${activeAuditIdx === i ? "active" : ""}`}
+                onMouseEnter={() => setActiveAuditIdx(i)}
+                onMouseLeave={() => setActiveAuditIdx(null)}
+                onClick={() => setActiveAuditIdx(activeAuditIdx === i ? null : i)}
+              >
+                <div className="audit-card-inner">
+                  <StatusBadge status={card.status} label={card.badge} />
+                  <h4>{card.q}</h4>
+                  <div className="audit-sub">{card.sub}</div>
+                </div>
+              </div>
+            ))}
           </div>
           <div className="reveal">
             <div className="eyebrow-dark">Evaluation &amp; Audit</div>
             <h2 className="band-h2">Turn dense PDFs into auditable truth</h2>
             <p className="band-lead" style={{ marginBottom: 22 }}>
-              Inspect bundled real run artifacts—including FinQA dev retrieval (+8.72 pp, 95% CI [6.39, 11.18]), OCR table failures, and NF4 smoke checks.
+              Inspect bundled real run artifacts—including FinQA dev retrieval (+8.72 pp, 95% CI [6.39, 11.18]), OCR table notes, and NF4 smoke checks.
             </p>
             <a href="/eval" className="btn-pill-white" onClick={(e) => { e.preventDefault(); onNavigate("/eval"); }}>
               <span className="pill-dot" /> Discover
@@ -613,52 +748,108 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 11: 4-Step Stacked Showcase */}
+      {/* Section 11: "The more you index, the sharper it gets" — Clean 2-Column 4-Step Grid */}
       <section className="band-light" id="how-it-works" style={{ paddingTop: 24 }}>
-        <div className="container">
+        <div className="how-container">
           <div className="section-center reveal">
             <div className="eyebrow-dark">How It Works</div>
             <h2 className="band-h2">The more you index, the sharper it gets</h2>
             <p className="band-lead" style={{ margin: "0 auto" }}>One local workbench to parse, index, query, and verify every PDF.</p>
           </div>
-          <div className="step-stack-row reveal">
-            <div className="step-visual-box">
-              {["PDF", "TABLE", "CHART", "JSON"].map((m) => <div key={m} className="circle-mod">{m}</div>)}
-            </div>
-            <div><span className="step-num">01</span><h3 style={{ fontSize: 22, margin: "6px 0" }}>Ingest</h3><p style={{ color: "#4b5563", margin: 0 }}>Validate PDF signatures, render canonical CropBox pages, and extract tables with normalized polygons.</p></div>
-          </div>
-          <div className="step-stack-row reveal">
-            <div className="step-visual-box" style={{ flexDirection: "column" }}>
-              <span className="content-pill-dark" style={{ background: "#1f2937" }}>TABLES</span>
-              <span className="content-pill-dark" style={{ background: "#f2551d" }}>CITATIONS</span>
-              <span className="content-pill-dark" style={{ background: "#1f2937" }}>CHARTS</span>
-            </div>
-            <div><span className="step-num">02</span><h3 style={{ fontSize: 22, margin: "6px 0" }}>Organize</h3><p style={{ color: "#4b5563", margin: 0 }}>Store header-expanded rows, parent-child prose chunks, and exact identifier tokens under pinned snapshots.</p></div>
-          </div>
-          <div className="step-stack-row reveal">
-            <div className="step-visual-box">
-              <div className="chat-pill-bar" style={{ width: "100%", maxWidth: 400 }}>
-                <input readOnly value="Punjab revenue FY2025?" aria-label="Example ask bar" />
-                <span className="at-chip">EN · HI</span>
-                <span className="send-black" aria-hidden="true">↑</span>
+
+          {/* Row 01: Ingest */}
+          <div className="how-row reveal">
+            <div className="how-stage">
+              <div className="how-icon-strip">
+                {[
+                  { lbl: "PDF", icon: <><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5" /></> },
+                  { lbl: "TABLE", icon: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 4v16" /></> },
+                  { lbl: "CHART", icon: <path d="M5 19V11M12 19V5M19 19v-8" /> },
+                  { lbl: "JSON", icon: <path d="M9 5c-2 0-3 1-3 3v2c0 1-1 2-2 2 1 0 2 1 2 2v2c0 2 1 3 3 3M15 5c2 0 3 1 3 3v2c0 1 1 2 2 2-1 0-2 1-2 2v2c0 2-1 3-3 3" /> },
+                ].map((tile) => (
+                  <div key={tile.lbl} className="how-circle-tile">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {tile.icon}
+                    </svg>
+                    <span>{tile.lbl}</span>
+                  </div>
+                ))}
               </div>
             </div>
-            <div><span className="step-num">03</span><h3 style={{ fontSize: 22, margin: "6px 0" }}>Ask</h3><p style={{ color: "#4b5563", margin: 0 }}>Query with protected entities, fiscal years, and units so near-misses cannot substitute for missing rows.</p></div>
+            <div className="how-text">
+              <span className="step-num">01</span>
+              <h3>Ingest</h3>
+              <p>Validate PDF signatures, render canonical CropBox pages, and extract tables with normalized polygons.</p>
+            </div>
           </div>
-          <div className="step-stack-row reveal" style={{ marginBottom: 0 }}>
-            <div className="step-visual-box">
-              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
-                <span className="cite-pill">[p. 3 · #1]</span>
-                <StatusBadge status="verified" label="300 DPI Crop Linked" />
-                <StatusBadge status="not_found" label="not found gate" />
+
+          {/* Row 02: Organize */}
+          <div className="how-row reveal">
+            <div className="how-stage">
+              <div className="how-pill-stack">
+                <span className="how-org-pill">TABLES</span>
+                <span className="how-org-pill active">CITATIONS</span>
+                <span className="how-org-pill">CHARTS</span>
               </div>
             </div>
-            <div><span className="step-num">04</span><h3 style={{ fontSize: 22, margin: "6px 0" }}>Verify</h3><p style={{ color: "#4b5563", margin: 0 }}>Inspect bounding-box overlays, zoomed 300 DPI crops, canonical JSON traces, or 92 active analytical views.</p></div>
+            <div className="how-text">
+              <span className="step-num">02</span>
+              <h3>Organize</h3>
+              <p>Store header-expanded rows, parent-child prose chunks, and exact codes under pinned snapshots.</p>
+            </div>
+          </div>
+
+          {/* Row 03: Ask */}
+          <div className="how-row reveal">
+            <div className="how-stage">
+              <div className="how-ask-widget">
+                <div className="how-ask-input">
+                  <span>Punjab revenue FY2025?</span>
+                  <span className="how-ask-btn" aria-hidden="true">↑</span>
+                </div>
+                <div className="how-ask-drop">
+                  <div>English</div>
+                  <div>Hindi (Glossary Pivot)</div>
+                  <div>Hinglish Pivot</div>
+                  <div className="active">Local 1.5</div>
+                </div>
+              </div>
+            </div>
+            <div className="how-text">
+              <span className="step-num">03</span>
+              <h3>Ask</h3>
+              <p>Query with protected entities, fiscal years, and units so near-misses cannot substitute for missing rows.</p>
+            </div>
+          </div>
+
+          {/* Row 04: Verify */}
+          <div className="how-row reveal" style={{ marginBottom: 0 }}>
+            <div className="how-stage">
+              <div className="how-verify-stack">
+                <div className="how-v-depth back-2" />
+                <div className="how-v-depth back-1" />
+                <div className="how-v-front">
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                    <StatusBadge status="verified" label="Verified" />
+                    <span className="cite-pill">[p. 3]</span>
+                  </div>
+                  <div style={{ fontWeight: 600, fontSize: "0.92rem", color: "#111827", marginBottom: 6 }}>
+                    Punjab revenue: 58 INR crore
+                  </div>
+                  <div style={{ fontSize: "0.76rem", color: "#6b7280" }}>300 DPI Crop Linked · Footnote 1</div>
+                </div>
+              </div>
+            </div>
+            <div className="how-text">
+              <span className="step-num">04</span>
+              <h3>Verify</h3>
+              <p>Inspect bounding-box overlays, zoomed 300 DPI crops, canonical JSON traces, or 92 active views.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Section 12: FULL-BLEED "Run PATRAM QA on every browser" with Real Software Screenshot */}
+      {/* Section 12: FULL-BLEED "Run PATRAM QA on every browser" (Clean Desktop Screenshot, No Stray Mini-Box!) */}
       <section className="browser-fullbleed">
         <div className="browser-bleed-inner">
           <div className="browser-left reveal">
@@ -681,16 +872,13 @@ export function LandingPage({ onNavigate }: Props) {
           </div>
           <div className="browser-right-bleed">
             <div className="laptop-bleed-frame">
-              <img src="/assets/software/workbench-full.webp" alt="Actual PATRAM QA 3-pane local workbench screenshot" />
-            </div>
-            <div className="tablet-bleed-float">
-              <img src="/assets/demo-table-crop.png" alt="300 DPI table crop on tablet view" />
+              <img src="/assets/software/workbench-full.webp" alt="Populated PATRAM QA 3-pane local workbench screenshot" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 13: 3-Row To-and-Fro Marquee */}
+      {/* Section 13: 3-Row To-and-Fro Marquee (Clean Capabilities + Icons) */}
       <section className="band-light" style={{ paddingLeft: 0, paddingRight: 0 }}>
         <div className="container section-center reveal" style={{ padding: "0 24px" }}>
           <div className="eyebrow-dark">Supported Content</div>
@@ -704,22 +892,22 @@ export function LandingPage({ onNavigate }: Props) {
         <div style={{ display: "grid", gap: 12 }}>
           <div className="marquee-viewport">
             <div className="marquee-track" style={{ gap: 12 }}>
-              {[...ROW_1, ...ROW_1, ...ROW_1].map((lbl, i) => (
-                <span key={`r1-${i}`} className="content-pill-dark"><span className="content-pill-dot" />{lbl}</span>
+              {[...ROW_1, ...ROW_1, ...ROW_1, ...ROW_1].map((lbl, i) => (
+                <span key={`r1-${i}`} className="content-pill-dark"><PillIcon label={lbl} />{lbl}</span>
               ))}
             </div>
           </div>
           <div className="marquee-viewport">
             <div className="marquee-track reverse" style={{ gap: 12 }}>
-              {[...ROW_2, ...ROW_2, ...ROW_2].map((lbl, i) => (
-                <span key={`r2-${i}`} className="content-pill-dark"><span className="content-pill-dot" />{lbl}</span>
+              {[...ROW_2, ...ROW_2, ...ROW_2, ...ROW_2].map((lbl, i) => (
+                <span key={`r2-${i}`} className="content-pill-dark"><PillIcon label={lbl} />{lbl}</span>
               ))}
             </div>
           </div>
           <div className="marquee-viewport">
             <div className="marquee-track fast" style={{ gap: 12 }}>
-              {[...ROW_3, ...ROW_3, ...ROW_3].map((lbl, i) => (
-                <span key={`r3-${i}`} className="content-pill-dark"><span className="content-pill-dot" />{lbl}</span>
+              {[...ROW_3, ...ROW_3, ...ROW_3, ...ROW_3].map((lbl, i) => (
+                <span key={`r3-${i}`} className="content-pill-dark"><PillIcon label={lbl} />{lbl}</span>
               ))}
             </div>
           </div>
@@ -766,7 +954,7 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 15: Ready to Get Started + Real Workbench Screenshot inside MacBook Pro + Dark Footer */}
+      {/* Section 15: Ready to Get Started + Scroll-Rising MacBook Pro Frame + Footer */}
       <section className="band-dark" style={{ paddingBottom: 0, textAlign: "center" }}>
         <div className="container">
           <h2 className="band-h2" style={{ color: "#fff" }}>Ready to get started?</h2>
@@ -780,15 +968,17 @@ export function LandingPage({ onNavigate }: Props) {
             <span style={{ fontSize: "0.84rem", color: "#9ca3af" }}>100% Local · Open Source</span>
           </div>
 
-          <div className="macbook-frame" aria-label="Actual PATRAM QA 3-Pane Workbench screenshot">
-            <div className="macbook-notch" />
-            <img
-              src="/assets/software/workbench-full.webp"
-              alt="Actual PATRAM QA 3-pane workbench displaying Annual_Report_Demo.pdf, Hinglish Q&A, citation pill, and orange bounding box"
-              style={{ width: "100%", display: "block" }}
-            />
+          <div ref={macRef} className={`macbook-rise ${macVisible ? "in-view" : ""}`}>
+            <div className="macbook-frame" aria-label="Populated PATRAM QA 3-Pane Workbench screenshot">
+              <div className="macbook-notch" />
+              <img
+                src="/assets/software/workbench-full.webp"
+                alt="Populated PATRAM QA 3-pane workbench displaying Annual_Report_Demo.pdf, verified Q&A thread, and 300 DPI crop"
+                style={{ width: "100%", display: "block" }}
+              />
+            </div>
+            <div className="macbook-lip" />
           </div>
-          <div className="macbook-lip" />
         </div>
       </section>
 

@@ -47,7 +47,8 @@ describe("PATRAM QA frontend contracts & Recall-parity pages", () => {
     const region = screen.getByRole("region", { name: /Pre-recorded query result/i });
     expect(within(region).getByText('{"answer":"not found","citations":[]}')).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "EXTRACT" }));
-    expect(screen.getByText(/Verified Summary/i)).toBeTruthy();
+    expect(screen.getByText(/Verified Extraction/i)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /View Original/i })).toBeTruthy();
   });
 
   it("renders GetStartedPage with 5 steps and Back to Main Page navigation", () => {
