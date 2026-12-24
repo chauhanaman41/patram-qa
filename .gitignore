@@ -13,3 +13,8 @@ coverage/
 playwright-report/
 test-results/
 *.log
+slides/
+*.pptx
+*.key
+pitch-transcript.md
+project-description.md
