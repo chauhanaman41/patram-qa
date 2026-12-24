@@ -1,0 +1,17 @@
+hits_per_channel: 60
+rrf_k: 60
+rerank_top_k: 40
+expand_top_k: 12
+max_verify_groups: 6
+rescue_lexical_depth: 120
+bm25:
+  k1: 1.2
+  b: 0.75
+  boosts:
+    title: 3.0
+    header_path: 2.0
+    entity_aliases: 2.0
+    body: 1.0
+enable_page_support_bonus: false
+enable_page_diversity: true
+min_distinct_pages: 2

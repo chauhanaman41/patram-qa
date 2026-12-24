@@ -1,0 +1,23 @@
+id: 75
+slug: network
+name: Network / Node-Link Graph
+family: tree
+renderer: tree.network
+aliases:
+- network graph
+- node-link
+intents:
+- relationship
+- network
+required_roles:
+- source
+- target
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '075'

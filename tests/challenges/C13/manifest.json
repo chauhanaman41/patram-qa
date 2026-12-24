@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C13",
+  "milestone": "M6",
+  "description": "Near-miss slot mutation hard gate",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C13_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

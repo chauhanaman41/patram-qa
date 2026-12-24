@@ -1,0 +1,21 @@
+id: 44
+slug: beeswarm
+name: Beeswarm Plot
+family: distribution
+renderer: distribution.beeswarm
+aliases:
+- beeswarm
+intents:
+- distribution
+- points
+required_roles:
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '044'

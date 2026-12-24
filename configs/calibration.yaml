@@ -1,0 +1,17 @@
+method: logistic_isotonic
+features:
+  - reranker_score
+  - conflict_margin
+  - exact_slot_coverage
+  - parser_agreement
+  - verifier_supported
+  - evidence_completeness
+  - modality_table
+  - modality_chart
+  - modality_prose
+confidence_level: 0.95
+target_false_answer_upper: 0.05
+rescue_margin: 0.10
+min_audit_positives: 300
+min_audit_negatives: 300
+ece_bins: 10

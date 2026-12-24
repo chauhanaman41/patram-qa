@@ -1,0 +1,55 @@
+{
+  "view_id": 15,
+  "renderer": "comparison.bullet",
+  "rows": [
+    {
+      "row_id": "r1",
+      "entity": "Punjab",
+      "label": "Punjab",
+      "series": "Actual",
+      "time": "2024-01-01",
+      "value": 2,
+      "x": 1,
+      "y": 4,
+      "weight": 4
+    },
+    {
+      "row_id": "r2",
+      "entity": "Kerala",
+      "label": "Kerala",
+      "series": "Actual",
+      "time": "2025-01-01",
+      "value": 4,
+      "x": 2,
+      "y": 8,
+      "weight": 16
+    },
+    {
+      "row_id": "r3",
+      "entity": "Maharashtra",
+      "label": "Maharashtra",
+      "series": "Budget",
+      "time": "2026-01-01",
+      "value": 10,
+      "x": 3,
+      "y": 6,
+      "weight": 9
+    }
+  ],
+  "parameters": {
+    "weights": {
+      "c1": 0.6,
+      "c2": 0.4
+    },
+    "x_cutoff": 50,
+    "y_cutoff": 50,
+    "min": 0,
+    "max": 100,
+    "target": 100,
+    "unit_per_icon": 100,
+    "band_width": 10
+  },
+  "claim_ids": [
+    "c1"
+  ]
+}

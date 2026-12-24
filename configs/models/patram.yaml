@@ -1,0 +1,11 @@
+name: patram
+repo_id: bharatgenai/Patram1.5-7B
+revision: "02bef1fe7f87ee19288aacca852a7314567e3d96"
+gated: true
+license: apache-2.0
+local_dir: var/models/patram1.5-7b
+dtype: bfloat16
+trust_remote_code: true
+total_token_cap: 32768
+output_token_reserve: 4096
+do_sample: false

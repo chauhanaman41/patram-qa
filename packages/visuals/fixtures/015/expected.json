@@ -1,0 +1,7 @@
+{
+  "view_id": 15,
+  "renderer": "comparison.bullet",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "comparison"
+}

@@ -1,0 +1,22 @@
+id: 47
+slug: cdf
+name: Cumulative Distribution Function (CDF)
+family: distribution
+renderer: distribution.cdf
+aliases:
+- cdf
+- ecdf
+intents:
+- distribution
+- cdf
+required_roles:
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '047'

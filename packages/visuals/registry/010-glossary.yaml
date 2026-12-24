@@ -1,0 +1,23 @@
+id: 10
+slug: glossary
+name: Glossary / Entity Index Table
+family: tables
+renderer: tables.glossary
+aliases:
+- glossary
+- entity index
+intents:
+- glossary
+- definitions
+required_roles:
+- entity
+- text
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '010'

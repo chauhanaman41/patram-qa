@@ -1,0 +1,23 @@
+id: 68
+slug: dfd
+name: Data Flow Diagram (DFD)
+family: flow
+renderer: flow.dfd
+aliases:
+- dfd
+- data flow diagram
+intents:
+- process
+- dataflow
+required_roles:
+- source
+- target
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 068

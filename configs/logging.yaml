@@ -1,0 +1,7 @@
+level: INFO
+format: json
+log_raw_prompts: false
+log_source_text: false
+redact_keys: [hf_token, s3_secret_key, password, authorization, api_key]
+trace_retention_days: 30
+tmp_expiry_hours: 24

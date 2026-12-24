@@ -1,0 +1,22 @@
+id: 70
+slug: sunburst
+name: Sunburst Chart
+family: tree
+renderer: tree.sunburst
+aliases:
+- sunburst
+intents:
+- hierarchy
+required_roles:
+- id
+- parent
+- weight
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '070'

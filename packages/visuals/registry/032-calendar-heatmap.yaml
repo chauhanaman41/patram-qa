@@ -1,0 +1,22 @@
+id: 32
+slug: calendar-heatmap
+name: Calendar Heatmap
+family: time
+renderer: time.calendar_heatmap
+aliases:
+- calendar heatmap
+intents:
+- calendar
+- daily
+required_roles:
+- time
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '032'

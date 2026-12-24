@@ -1,0 +1,23 @@
+id: 98
+slug: spc
+name: Control Chart (SPC)
+family: kpi
+renderer: kpi.spc
+aliases:
+- control chart
+- spc
+intents:
+- spc
+- control_chart
+required_roles:
+- time
+- measure
+min_rows: 20
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 098

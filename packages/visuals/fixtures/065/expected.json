@@ -1,0 +1,7 @@
+{
+  "view_id": 65,
+  "renderer": "flow.state_machine",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "flow"
+}

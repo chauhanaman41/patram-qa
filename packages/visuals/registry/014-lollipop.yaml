@@ -1,0 +1,21 @@
+id: 14
+slug: lollipop
+name: Lollipop Chart
+family: comparison
+renderer: comparison.lollipop
+aliases:
+- lollipop
+intents:
+- rank
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '014'

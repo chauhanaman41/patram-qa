@@ -1,0 +1,58 @@
+{
+  "view_id": 48,
+  "renderer": "distribution.qq",
+  "rows": [
+    {
+      "row_id": "r0",
+      "value": 1.0
+    },
+    {
+      "row_id": "r1",
+      "value": 2.0
+    },
+    {
+      "row_id": "r2",
+      "value": 3.0
+    },
+    {
+      "row_id": "r3",
+      "value": 4.0
+    },
+    {
+      "row_id": "r4",
+      "value": 5.0
+    },
+    {
+      "row_id": "r5",
+      "value": 6.0
+    },
+    {
+      "row_id": "r6",
+      "value": 7.0
+    },
+    {
+      "row_id": "r7",
+      "value": 8.0
+    },
+    {
+      "row_id": "r8",
+      "value": 9.0
+    },
+    {
+      "row_id": "r9",
+      "value": 10.0
+    },
+    {
+      "row_id": "r10",
+      "value": 11.0
+    },
+    {
+      "row_id": "r11",
+      "value": 12.0
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

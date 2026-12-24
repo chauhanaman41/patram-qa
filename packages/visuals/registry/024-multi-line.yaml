@@ -1,0 +1,24 @@
+id: 24
+slug: multi-line
+name: Multi-Line Chart
+family: time
+renderer: time.multi_line
+aliases:
+- multi-line
+- multiple lines
+intents:
+- trend
+- compare
+required_roles:
+- entity
+- time
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '024'

@@ -1,0 +1,34 @@
+{
+  "view_id": 63,
+  "renderer": "flow.alluvial",
+  "rows": [
+    {
+      "row_id": "r1",
+      "source": "Intake",
+      "target": "Review",
+      "weight": 60,
+      "role": "Ops",
+      "label": "submit"
+    },
+    {
+      "row_id": "r2",
+      "source": "Review",
+      "target": "Approve",
+      "weight": 30,
+      "role": "Legal",
+      "label": "valid"
+    },
+    {
+      "row_id": "r3",
+      "source": "Review",
+      "target": "Intake",
+      "weight": 10,
+      "role": "Legal",
+      "label": "return"
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

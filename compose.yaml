@@ -1,0 +1,154 @@
+name: patram-qa
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: patram
+      POSTGRES_USER: patram
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-patram_local_dev}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U patram -d patram"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  opensearch:
+    image: opensearchproject/opensearch:2.17.1
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9200/_cluster/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:RELEASE.2024-10-13T13-34-11Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-patramadmin}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-patramlocaldev}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - minio_data:/data
+
+  bucket:
+    image: minio/mc
+    profiles: ["full"]
+    depends_on: [minio]
+    environment:
+      ACCESS: ${S3_ACCESS_KEY:-patramadmin}
+      SECRET: ${S3_SECRET_KEY:-patramlocaldev}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        for i in $$(seq 1 60); do
+          mc alias set local http://minio:9000 "$$ACCESS" "$$SECRET" && break
+          sleep 2
+        done
+        mc mb --ignore-existing local/patram-evidence
+
+  model:
+    gpus: all
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.model
+    environment:
+      MODEL_ROOT: /models/${PATRAM_MODEL_FOLDER:-patram1.5-7b}
+      PATRAM_PRECISION: ${PATRAM_PRECISION:-bf16}
+      MODEL_REVISION: "02bef1fe7f87ee19288aacca852a7314567e3d96"
+    volumes:
+      - ./var/models:/models:ro
+    ports:
+      - "127.0.0.1:8010:8010"
+    profiles: ["full", "model"]
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.api
+    environment:
+      PATRAM_PROFILE: production
+      DATABASE_URL: postgresql+psycopg://patram:${POSTGRES_PASSWORD:-patram_local_dev}@postgres:5432/patram
+      REDIS_URL: redis://redis:6379/0
+      SEARCH_URL: http://opensearch:9200
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: patram-evidence
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-patramadmin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-patramlocaldev}
+      PATRAM_PRECISION: ${PATRAM_PRECISION:-bf16}
+      MODEL_ENDPOINT: http://model:8010
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      bucket:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    profiles: ["full"]
+
+  worker:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.api
+    command: ["celery", "-A", "apps.worker.main:celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+    environment:
+      PATRAM_PROFILE: production
+      DATABASE_URL: postgresql+psycopg://patram:${POSTGRES_PASSWORD:-patram_local_dev}@postgres:5432/patram
+      REDIS_URL: redis://redis:6379/0
+      SEARCH_URL: http://opensearch:9200
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: patram-evidence
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-patramadmin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-patramlocaldev}
+      PATRAM_PRECISION: ${PATRAM_PRECISION:-bf16}
+      MODEL_ENDPOINT: http://model:8010
+    depends_on:
+      bucket:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    profiles: ["full"]
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.web
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - api
+    profiles: ["full"]
+
+volumes:
+  postgres_data:
+  opensearch_data:
+  minio_data:

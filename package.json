@@ -1,0 +1,15 @@
+{
+  "name": "patram-qa-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/visuals",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm --workspace @patram/visuals run build && npm --workspace @patram/web run build",
+    "test": "npm --workspace @patram/visuals run test && npm --workspace @patram/web run test",
+    "typecheck": "npm --workspace @patram/visuals run typecheck && npm --workspace @patram/web run typecheck",
+    "dev:web": "npm --workspace @patram/web run dev"
+  }
+}

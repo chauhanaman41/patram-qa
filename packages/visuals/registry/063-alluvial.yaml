@@ -1,0 +1,23 @@
+id: 63
+slug: alluvial
+name: Alluvial Diagram
+family: flow
+renderer: flow.alluvial
+aliases:
+- alluvial
+intents:
+- migration
+- flow
+required_roles:
+- source
+- target
+- weight
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '063'

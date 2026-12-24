@@ -1,0 +1,24 @@
+id: 89
+slug: roadmap
+name: Swimlane Roadmap
+family: text
+renderer: text.roadmap
+aliases:
+- roadmap
+- swimlane roadmap
+intents:
+- timeline
+- roadmap
+required_roles:
+- role
+- start
+- end
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 089

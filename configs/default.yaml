@@ -1,0 +1,62 @@
+profile: default
+workspace_id: "00000000-0000-4000-8000-000000000001"
+seed: 42
+decimal_precision: 38
+fiscal_calendar_start_month: 4
+timezone: UTC
+storage:
+  backend: sqlite_local
+  database_url: sqlite:///var/patram.db
+  redis_url: redis://127.0.0.1:6379/0
+  search_url: http://127.0.0.1:9200
+  s3_endpoint: http://127.0.0.1:9000
+  s3_bucket: patram-evidence
+  objects_dir: var/objects
+  rendered_dir: var/rendered
+  indexes_dir: var/indexes
+  cache_dir: var/cache
+  runs_dir: var/runs
+  tmp_dir: var/tmp
+  backups_dir: var/backups
+ingest:
+  max_file_bytes: 262144000
+  max_pages: 5000
+  max_tile_pixels: 40000000
+  cpu_workers: 2
+  page_dpi: 120
+  crop_dpi: 300
+  retry_dpi: 400
+  crop_pad_pt: 24.0
+inference:
+  model_root: var/models/patram1.5-7b
+  model_id: bharatgenai/Patram1.5-7B
+  model_revision: "02bef1fe7f87ee19288aacca852a7314567e3d96"
+  adapter_revision: null
+  model_endpoint: http://127.0.0.1:8010
+  total_token_cap: 32768
+  input_token_cap: 28672
+  output_token_reserve: 4096
+  timeout_seconds: 180
+  max_retries: 1
+  gpu_concurrency: 1
+  do_sample: false
+search:
+  hits_per_channel: 60
+  rrf_k: 60
+  rerank_top_k: 40
+  expand_top_k: 12
+  max_verify_groups: 6
+  rescue_lexical_depth: 120
+  bm25_k1: 1.2
+  bm25_b: 0.75
+  enable_page_support_bonus: false
+  enable_page_diversity: true
+calibration:
+  artifact_path: var/cache/calibrator.json
+  rescue_margin: 0.10
+  target_false_answer_upper: 0.05
+logging:
+  level: INFO
+  log_raw_prompts: false
+  trace_retention_days: 30
+  tmp_expiry_hours: 24

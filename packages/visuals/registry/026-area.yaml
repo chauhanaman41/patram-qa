@@ -1,0 +1,22 @@
+id: 26
+slug: area
+name: Area Chart
+family: time
+renderer: time.area
+aliases:
+- area chart
+intents:
+- trend
+- volume
+required_roles:
+- time
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '026'

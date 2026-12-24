@@ -1,0 +1,22 @@
+id: 88
+slug: milestone-timeline
+name: Milestone Timeline
+family: text
+renderer: text.milestone_timeline
+aliases:
+- milestone timeline
+- timeline
+intents:
+- timeline
+required_roles:
+- time
+- text
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 088

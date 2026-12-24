@@ -1,0 +1,22 @@
+id: 61
+slug: bpmn
+name: BPMN Diagram
+family: flow
+renderer: flow.bpmn
+aliases:
+- bpmn
+- bpmn diagram
+intents:
+- bpmn
+required_roles:
+- source
+- target
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '061'

@@ -1,0 +1,23 @@
+id: 95
+slug: kpi
+name: KPI Scorecard / Stat Card
+family: kpi
+renderer: kpi.scorecard
+aliases:
+- kpi
+- scorecard
+- stat card
+intents:
+- lookup
+- kpi
+required_roles:
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 095

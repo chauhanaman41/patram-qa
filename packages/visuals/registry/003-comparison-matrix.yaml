@@ -1,0 +1,23 @@
+id: 3
+slug: comparison-matrix
+name: Comparison Matrix
+family: tables
+renderer: tables.comparison_matrix
+aliases:
+- comparison matrix
+- feature matrix
+intents:
+- compare
+- matrix
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '003'

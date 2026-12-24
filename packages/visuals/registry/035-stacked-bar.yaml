@@ -1,0 +1,23 @@
+id: 35
+slug: stacked-bar
+name: Stacked Bar Chart
+family: parts
+renderer: parts.stacked_bar
+aliases:
+- stacked bar
+intents:
+- parts
+- compare
+required_roles:
+- dimension
+- series
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '035'

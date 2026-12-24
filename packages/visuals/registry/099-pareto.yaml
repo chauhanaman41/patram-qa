@@ -1,0 +1,22 @@
+id: 99
+slug: pareto
+name: Pareto Chart
+family: kpi
+renderer: kpi.pareto
+aliases:
+- pareto
+intents:
+- rank
+- pareto
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 099

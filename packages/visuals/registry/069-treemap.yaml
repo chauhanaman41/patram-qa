@@ -1,0 +1,23 @@
+id: 69
+slug: treemap
+name: Treemap
+family: tree
+renderer: tree.treemap
+aliases:
+- treemap
+intents:
+- hierarchy
+- parts
+required_roles:
+- id
+- parent
+- weight
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 069

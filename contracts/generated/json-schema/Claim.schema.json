@@ -1,0 +1,118 @@
+{
+  "$defs": {
+    "AnchorRole": {
+      "enum": [
+        "value",
+        "header",
+        "unit",
+        "title",
+        "axis",
+        "legend",
+        "footnote",
+        "operand",
+        "text",
+        "caption",
+        "exception"
+      ],
+      "title": "AnchorRole",
+      "type": "string"
+    },
+    "ClaimStatus": {
+      "enum": [
+        "proposed",
+        "supported",
+        "disputed",
+        "unreadable"
+      ],
+      "title": "ClaimStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "anchor_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Anchor Ids",
+      "type": "array"
+    },
+    "anchor_roles": {
+      "additionalProperties": {
+        "$ref": "#/$defs/AnchorRole"
+      },
+      "title": "Anchor Roles",
+      "type": "object"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "is_subtotal": {
+      "default": false,
+      "title": "Is Subtotal",
+      "type": "boolean"
+    },
+    "predicate": {
+      "title": "Predicate",
+      "type": "string"
+    },
+    "primary_region_id": {
+      "format": "uuid",
+      "title": "Primary Region Id",
+      "type": "string"
+    },
+    "qualifiers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Qualifiers",
+      "type": "array"
+    },
+    "scope": {
+      "additionalProperties": true,
+      "title": "Scope",
+      "type": "object"
+    },
+    "status": {
+      "$ref": "#/$defs/ClaimStatus",
+      "default": "proposed"
+    },
+    "subject_id": {
+      "title": "Subject Id",
+      "type": "string"
+    },
+    "text": {
+      "default": "",
+      "title": "Text",
+      "type": "string"
+    },
+    "value_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Id"
+    },
+    "verifier_revision": {
+      "default": "unverified",
+      "title": "Verifier Revision",
+      "type": "string"
+    }
+  },
+  "required": [
+    "subject_id",
+    "predicate",
+    "primary_region_id"
+  ],
+  "title": "Claim",
+  "type": "object"
+}

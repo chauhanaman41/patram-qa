@@ -1,0 +1,20 @@
+id: 43
+slug: violin
+name: Violin Plot
+family: distribution
+renderer: distribution.violin
+aliases:
+- violin plot
+intents:
+- violin
+required_roles:
+- measure
+min_rows: 20
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '043'

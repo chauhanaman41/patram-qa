@@ -1,0 +1,20 @@
+{
+  "view_id": 33,
+  "renderer": "parts.pie",
+  "rows": [
+    {
+      "row_id": "r1",
+      "label": "A",
+      "value": 1
+    },
+    {
+      "row_id": "r2",
+      "label": "B",
+      "value": 3
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

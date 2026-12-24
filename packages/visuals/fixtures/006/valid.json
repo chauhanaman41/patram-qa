@@ -1,0 +1,28 @@
+{
+  "view_id": 6,
+  "renderer": "tables.raci",
+  "rows": [
+    {
+      "row_id": "r1",
+      "task": "Approve",
+      "actor": "CFO",
+      "role": "A"
+    },
+    {
+      "row_id": "r2",
+      "task": "Approve",
+      "actor": "Lead",
+      "role": "R"
+    },
+    {
+      "row_id": "r3",
+      "task": "Review",
+      "actor": "Legal",
+      "role": "C"
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C02",
+  "milestone": "M3-M4",
+  "description": "Whole-page blur, 300 DPI crop & 400 DPI retry dispute",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C02_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

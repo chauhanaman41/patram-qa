@@ -1,0 +1,16 @@
+{
+  "view_id": 93,
+  "renderer": "text.kwic",
+  "rows": [
+    {
+      "row_id": "r1",
+      "left": "FY2025 domestic",
+      "keyword": "revenue",
+      "right": "excluding returns was 58 crore"
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

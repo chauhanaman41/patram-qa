@@ -1,0 +1,7 @@
+{
+  "view_id": 1,
+  "renderer": "tables.summary",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "tables"
+}

@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C15",
+  "milestone": "M2-M6",
+  "description": "Physical page vs printed folio provenance",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C15_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

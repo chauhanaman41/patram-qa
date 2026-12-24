@@ -1,0 +1,23 @@
+id: 100
+slug: quadrant
+name: Quadrant / 2×2 Matrix
+family: kpi
+renderer: kpi.quadrant
+aliases:
+- quadrant
+- 2x2 matrix
+intents:
+- quadrant
+- 2x2
+required_roles:
+- entity
+- measure
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '100'

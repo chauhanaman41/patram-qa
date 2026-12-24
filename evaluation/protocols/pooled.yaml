@@ -1,0 +1,4 @@
+protocol: pooled
+group_by: unique_source_pdf_page
+retain_table_row_indices: true
+score_gold_inds_after_ranking: true

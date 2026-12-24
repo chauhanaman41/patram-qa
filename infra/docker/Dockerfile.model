@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY pyproject.toml README.md LICENSE ./
+COPY packages/core packages/core
+COPY apps/model apps/model
+COPY configs configs
+COPY prompts prompts
+RUN pip install --no-cache-dir ".[model,nf4]"
+CMD ["uvicorn", "apps.model.main:app", "--host", "0.0.0.0", "--port", "8010"]

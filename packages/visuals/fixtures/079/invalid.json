@@ -1,0 +1,9 @@
+{
+  "view_id": 79,
+  "missing_required_roles": [
+    "geo_code",
+    "measure"
+  ],
+  "rows": [],
+  "invalid_reason": "missing_required_fields_and_empty_dataset"
+}

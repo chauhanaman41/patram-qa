@@ -1,0 +1,9 @@
+{
+  "view_id": 10,
+  "missing_required_roles": [
+    "entity",
+    "text"
+  ],
+  "rows": [],
+  "invalid_reason": "missing_required_fields_and_empty_dataset"
+}

@@ -1,0 +1,10 @@
+protocol: official
+benchmarks:
+  - name: FinQA
+    metric: execution_accuracy
+  - name: DocVQA
+    metric: anls
+  - name: MP-DocVQA
+    metric: joint_page_answer_accuracy
+  - name: ChartQA
+    metric: relaxed_accuracy

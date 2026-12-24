@@ -1,0 +1,23 @@
+id: 34
+slug: donut
+name: Donut Chart
+family: parts
+renderer: parts.donut
+aliases:
+- donut
+- doughnut
+intents:
+- parts
+- share
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '034'

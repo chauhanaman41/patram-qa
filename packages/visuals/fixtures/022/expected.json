@@ -1,0 +1,7 @@
+{
+  "view_id": 22,
+  "renderer": "comparison.radial_bar",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "comparison"
+}

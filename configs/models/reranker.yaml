@@ -1,0 +1,6 @@
+name: reranker
+revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+repo_id: BAAI/bge-reranker-v2-m3
+license: mit
+local_dir: var/models/reranker
+max_length: 1024

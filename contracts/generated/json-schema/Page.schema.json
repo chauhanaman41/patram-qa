@@ -1,0 +1,129 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cropbox": {
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Cropbox",
+      "type": "array"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Code"
+    },
+    "folio": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Folio"
+    },
+    "height_pt": {
+      "exclusiveMinimum": 0.0,
+      "title": "Height Pt",
+      "type": "number"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "is_blank": {
+      "default": false,
+      "title": "Is Blank",
+      "type": "boolean"
+    },
+    "mediabox": {
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Mediabox",
+      "type": "array"
+    },
+    "pdf_index": {
+      "minimum": 0,
+      "title": "Pdf Index",
+      "type": "integer"
+    },
+    "render_sha": {
+      "default": "",
+      "title": "Render Sha",
+      "type": "string"
+    },
+    "rotation": {
+      "default": 0,
+      "title": "Rotation",
+      "type": "integer"
+    },
+    "status": {
+      "default": "ok",
+      "title": "Status",
+      "type": "string"
+    },
+    "transform": {
+      "additionalProperties": true,
+      "title": "Transform",
+      "type": "object"
+    },
+    "version_id": {
+      "format": "uuid",
+      "title": "Version Id",
+      "type": "string"
+    },
+    "width_pt": {
+      "exclusiveMinimum": 0.0,
+      "title": "Width Pt",
+      "type": "number"
+    }
+  },
+  "required": [
+    "version_id",
+    "pdf_index",
+    "cropbox",
+    "mediabox",
+    "width_pt",
+    "height_pt"
+  ],
+  "title": "Page",
+  "type": "object"
+}

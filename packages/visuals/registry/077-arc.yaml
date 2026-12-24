@@ -1,0 +1,22 @@
+id: 77
+slug: arc
+name: Arc Diagram
+family: tree
+renderer: tree.arc
+aliases:
+- arc diagram
+intents:
+- relationship
+- sequence
+required_roles:
+- source
+- target
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '077'

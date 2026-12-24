@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C12",
+  "milestone": "M5-M6",
+  "description": "Translation polarity, role-order & unit drift validation",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C12_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

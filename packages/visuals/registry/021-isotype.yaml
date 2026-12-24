@@ -1,0 +1,23 @@
+id: 21
+slug: isotype
+name: Pictorial Unit Chart (Isotype)
+family: comparison
+renderer: comparison.isotype
+aliases:
+- isotype
+- pictorial unit
+intents:
+- isotype
+- pictorial
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '021'

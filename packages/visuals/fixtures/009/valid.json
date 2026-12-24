@@ -1,0 +1,24 @@
+{
+  "view_id": 9,
+  "renderer": "tables.redline",
+  "rows": [
+    {
+      "row_id": "r1",
+      "id": "cl-1",
+      "old_text": "Payment due in 30 days",
+      "new_text": "Payment due in 45 days",
+      "change": "edited"
+    },
+    {
+      "row_id": "r2",
+      "id": "cl-2",
+      "old_text": "Governing law Delhi",
+      "new_text": "Governing law Delhi",
+      "change": "moved"
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

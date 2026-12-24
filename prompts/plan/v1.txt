@@ -1,0 +1,3 @@
+Task: plan (v1)
+Parse the raw user query using only the provided glossary, allowed fields, and validated prior slots. Extract intent, entities, metric, periods, unit, filters, exclusions, group_by, operation, locale, required_coverage, requested_view, source offsets, protected literals and unresolved slots.
+Return one strict JSON object. Never execute code or invent fields absent from the allowlist.

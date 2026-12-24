@@ -1,0 +1,7 @@
+{
+  "view_id": 57,
+  "renderer": "multivariate.parallel_coords",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "multivariate"
+}

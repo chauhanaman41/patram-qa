@@ -1,0 +1,9 @@
+{
+  "view_id": 84,
+  "missing_required_roles": [
+    "lat",
+    "lon"
+  ],
+  "rows": [],
+  "invalid_reason": "missing_required_fields_and_empty_dataset"
+}

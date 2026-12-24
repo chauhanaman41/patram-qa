@@ -1,0 +1,64 @@
+{
+  "index_patterns": ["patram-chunks-*"],
+  "template": {
+    "settings": {
+      "index": {
+        "knn": true,
+        "number_of_shards": 1,
+        "number_of_replicas": 0,
+        "similarity": {
+          "patram_bm25": {
+            "type": "BM25",
+            "k1": 1.2,
+            "b": 0.75
+          }
+        }
+      },
+      "analysis": {
+        "analyzer": {
+          "exact_id_analyzer": {
+            "type": "custom",
+            "tokenizer": "keyword",
+            "filter": []
+          }
+        }
+      }
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "chunk_id": { "type": "keyword" },
+        "workspace_id": { "type": "keyword" },
+        "collection_id": { "type": "keyword" },
+        "snapshot_id": { "type": "keyword" },
+        "version_id": { "type": "keyword" },
+        "page_index": { "type": "integer" },
+        "record_kind": { "type": "keyword" },
+        "language": { "type": "keyword" },
+        "raw_identifiers": { "type": "keyword" },
+        "exact_codes": { "type": "keyword" },
+        "title": { "type": "text", "similarity": "patram_bm25" },
+        "header_path": { "type": "text", "similarity": "patram_bm25" },
+        "entity_aliases": { "type": "text", "similarity": "patram_bm25" },
+        "body": { "type": "text", "similarity": "patram_bm25" },
+        "normalized_metric": { "type": "keyword" },
+        "normalized_entity": { "type": "keyword" },
+        "fiscal_period": { "type": "keyword" },
+        "unit": { "type": "keyword" },
+        "parent_id": { "type": "keyword" },
+        "region_ids": { "type": "keyword" },
+        "claim_ids": { "type": "keyword" },
+        "is_standalone": { "type": "boolean" },
+        "embedding": {
+          "type": "knn_vector",
+          "dimension": 1024,
+          "method": {
+            "name": "hnsw",
+            "space_type": "cosinesimil",
+            "engine": "nmslib"
+          }
+        }
+      }
+    }
+  }
+}

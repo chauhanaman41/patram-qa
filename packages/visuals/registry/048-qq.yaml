@@ -1,0 +1,22 @@
+id: 48
+slug: qq
+name: Q-Q Plot
+family: distribution
+renderer: distribution.qq
+aliases:
+- q-q plot
+- qq plot
+intents:
+- qq
+- normality
+required_roles:
+- measure
+min_rows: 10
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 048

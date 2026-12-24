@@ -1,0 +1,23 @@
+id: 4
+slug: heatmap-table
+name: Heatmap Table
+family: tables
+renderer: tables.heatmap_table
+aliases:
+- heatmap table
+- matrix heatmap
+intents:
+- compare
+- extremes
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '004'

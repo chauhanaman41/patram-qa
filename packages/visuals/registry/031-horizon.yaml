@@ -1,0 +1,21 @@
+id: 31
+slug: horizon
+name: Horizon Chart
+family: time
+renderer: time.horizon
+aliases:
+- horizon chart
+intents:
+- horizon
+required_roles:
+- time
+- measure
+min_rows: 2
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '031'

@@ -1,0 +1,24 @@
+id: 19
+slug: slopegraph
+name: Slopegraph
+family: comparison
+renderer: comparison.slopegraph
+aliases:
+- slopegraph
+- slope chart
+intents:
+- compare
+- trend
+required_roles:
+- entity
+- time
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 019

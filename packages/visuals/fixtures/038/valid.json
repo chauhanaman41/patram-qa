@@ -1,0 +1,25 @@
+{
+  "view_id": 38,
+  "renderer": "parts.waffle",
+  "rows": [
+    {
+      "row_id": "r1",
+      "label": "A",
+      "value": 1
+    },
+    {
+      "row_id": "r2",
+      "label": "B",
+      "value": 1
+    },
+    {
+      "row_id": "r3",
+      "label": "C",
+      "value": 1
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

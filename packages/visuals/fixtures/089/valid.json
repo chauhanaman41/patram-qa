@@ -1,0 +1,24 @@
+{
+  "view_id": 89,
+  "renderer": "text.roadmap",
+  "rows": [
+    {
+      "row_id": "r1",
+      "label": "Phase 1",
+      "role": "Core",
+      "start": "2025-01-01",
+      "end": "2025-02-15"
+    },
+    {
+      "row_id": "r2",
+      "label": "Milestone",
+      "role": "QA",
+      "start": "2025-02-15",
+      "end": "2025-02-15"
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

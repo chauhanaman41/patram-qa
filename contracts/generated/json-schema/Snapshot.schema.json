@@ -1,0 +1,87 @@
+{
+  "$defs": {
+    "SnapshotState": {
+      "enum": [
+        "building",
+        "active",
+        "superseded",
+        "retired"
+      ],
+      "title": "SnapshotState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "collection_id": {
+      "format": "uuid",
+      "title": "Collection Id",
+      "type": "string"
+    },
+    "config_digest": {
+      "default": "none",
+      "title": "Config Digest",
+      "type": "string"
+    },
+    "coverage": {
+      "additionalProperties": true,
+      "title": "Coverage",
+      "type": "object"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "index_generation": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Index Generation",
+      "type": "integer"
+    },
+    "model_digest": {
+      "default": "none",
+      "title": "Model Digest",
+      "type": "string"
+    },
+    "revision": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "state": {
+      "$ref": "#/$defs/SnapshotState",
+      "default": "building"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "version_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Version Ids",
+      "type": "array"
+    },
+    "workspace_id": {
+      "format": "uuid",
+      "title": "Workspace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "collection_id"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

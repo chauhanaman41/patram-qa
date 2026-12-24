@@ -1,0 +1,23 @@
+id: 2
+slug: pivot
+name: Pivot Table
+family: tables
+renderer: tables.pivot
+aliases:
+- pivot table
+- rollup
+intents:
+- rollup
+- pivot
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '002'

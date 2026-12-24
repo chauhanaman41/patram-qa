@@ -1,0 +1,7 @@
+{
+  "view_id": 32,
+  "renderer": "time.calendar_heatmap",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "time"
+}

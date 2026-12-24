@@ -1,0 +1,21 @@
+id: 54
+slug: correlation-matrix
+name: Correlation Matrix Heatmap
+family: multivariate
+renderer: multivariate.correlation_matrix
+aliases:
+- correlation matrix
+- pearson heatmap
+intents:
+- correlation
+required_roles:
+- measure
+min_rows: 3
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '054'

@@ -1,0 +1,7 @@
+{
+  "view_id": 71,
+  "renderer": "tree.icicle",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "tree"
+}

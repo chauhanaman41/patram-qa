@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C17",
+  "milestone": "M9-M11",
+  "description": "Isolated & cumulative oracle replay attribution",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C17_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

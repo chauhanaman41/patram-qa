@@ -1,0 +1,22 @@
+id: 8
+slug: crosstab
+name: Cross-Tabulation (Contingency Table)
+family: tables
+renderer: tables.crosstab
+aliases:
+- cross-tabulation
+- contingency table
+intents:
+- crosstab
+- count
+required_roles:
+- dimension
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 008

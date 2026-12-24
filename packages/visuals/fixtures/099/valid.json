@@ -1,0 +1,25 @@
+{
+  "view_id": 99,
+  "renderer": "kpi.pareto",
+  "rows": [
+    {
+      "row_id": "r1",
+      "label": "A",
+      "value": 50
+    },
+    {
+      "row_id": "r2",
+      "label": "B",
+      "value": 30
+    },
+    {
+      "row_id": "r3",
+      "label": "C",
+      "value": 20
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "view_id": 17,
+  "renderer": "comparison.dumbbell",
+  "rows": [
+    {
+      "row_id": "r1",
+      "entity": "Punjab",
+      "period": "2024",
+      "value": 10
+    },
+    {
+      "row_id": "r2",
+      "entity": "Punjab",
+      "period": "2025",
+      "value": 7
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

@@ -1,0 +1,4 @@
+Task: translate (v1)
+Translate only free prose into the target locale. Preserve every placeholder token exactly once. Preserve operand order, payer/recipient roles, inequalities ("at least" vs "at most"), negation, units (do not swap crore/lakh without conversion) and legal exceptions.
+Required JSON keys: text, detected_locale, unresolved_terms.
+Never translate the literal sentinel "not found".

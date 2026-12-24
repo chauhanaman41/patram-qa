@@ -1,0 +1,23 @@
+id: 82
+slug: heat-map
+name: Heat / Density Map
+family: geo
+renderer: geo.heat_map
+aliases:
+- heat map
+- density map
+intents:
+- geo_density
+- heat_map
+required_roles:
+- lat
+- lon
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 082

@@ -1,0 +1,22 @@
+id: 71
+slug: icicle
+name: Icicle Chart
+family: tree
+renderer: tree.icicle
+aliases:
+- icicle
+intents:
+- hierarchy
+required_roles:
+- id
+- parent
+- weight
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '071'

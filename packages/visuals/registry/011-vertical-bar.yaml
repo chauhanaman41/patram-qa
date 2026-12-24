@@ -1,0 +1,24 @@
+id: 11
+slug: vertical-bar
+name: Vertical Bar Chart
+family: comparison
+renderer: comparison.vertical_bar
+aliases:
+- vertical bar
+- bar chart
+- column chart
+intents:
+- rank
+- compare
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '011'

@@ -1,0 +1,10 @@
+{
+  "view_id": 56,
+  "missing_required_roles": [
+    "entity",
+    "dimension",
+    "measure"
+  ],
+  "rows": [],
+  "invalid_reason": "missing_required_fields_and_empty_dataset"
+}

@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C10",
+  "milestone": "M5",
+  "description": "Indic inflection parity across 5 scripts & unknown stem rejection",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C10_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

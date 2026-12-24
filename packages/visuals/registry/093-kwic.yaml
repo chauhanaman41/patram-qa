@@ -1,0 +1,21 @@
+id: 93
+slug: kwic
+name: Concordance / KWIC Strip
+family: text
+renderer: text.kwic
+aliases:
+- kwic
+- concordance
+intents:
+- concordance
+required_roles:
+- text
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 093

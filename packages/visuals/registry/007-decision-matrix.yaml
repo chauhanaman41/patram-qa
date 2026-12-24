@@ -1,0 +1,23 @@
+id: 7
+slug: decision-matrix
+name: Decision Matrix (Weighted Scoring)
+family: tables
+renderer: tables.decision_matrix
+aliases:
+- decision matrix
+- weighted scoring
+intents:
+- decision_matrix
+- weighted_scoring
+required_roles:
+- entity
+- measure
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '007'

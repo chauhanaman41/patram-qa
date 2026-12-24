@@ -1,0 +1,22 @@
+id: 28
+slug: streamgraph
+name: Streamgraph
+family: time
+renderer: time.streamgraph
+aliases:
+- streamgraph
+intents:
+- streamgraph
+required_roles:
+- time
+- series
+- measure
+min_rows: 2
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 028

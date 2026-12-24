@@ -1,0 +1,24 @@
+id: 37
+slug: marimekko
+name: Marimekko (Mekko) Chart
+family: parts
+renderer: parts.marimekko
+aliases:
+- marimekko
+- mekko
+intents:
+- marimekko
+- mekko
+required_roles:
+- dimension
+- series
+- measure
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '037'

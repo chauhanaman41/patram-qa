@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C18",
+  "milestone": "M9-M11",
+  "description": "180-pair x 9-language (3,240-query) negative matrix validation",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C18_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

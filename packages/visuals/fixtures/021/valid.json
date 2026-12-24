@@ -1,0 +1,27 @@
+{
+  "view_id": 21,
+  "renderer": "comparison.isotype",
+  "rows": [
+    {
+      "row_id": "r1",
+      "label": "Sites",
+      "value": 250
+    }
+  ],
+  "parameters": {
+    "weights": {
+      "c1": 0.6,
+      "c2": 0.4
+    },
+    "x_cutoff": 50,
+    "y_cutoff": 50,
+    "min": 0,
+    "max": 100,
+    "target": 100,
+    "unit_per_icon": 100,
+    "band_width": 10
+  },
+  "claim_ids": [
+    "c1"
+  ]
+}

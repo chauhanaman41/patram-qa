@@ -1,0 +1,22 @@
+id: 46
+slug: kde
+name: Density (KDE) Plot
+family: distribution
+renderer: distribution.kde
+aliases:
+- density plot
+- kde
+intents:
+- kde
+- density
+required_roles:
+- measure
+min_rows: 20
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '046'

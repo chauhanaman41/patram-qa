@@ -1,0 +1,23 @@
+id: 72
+slug: dendrogram
+name: Dendrogram
+family: tree
+renderer: tree.dendrogram
+aliases:
+- dendrogram
+- cluster tree
+intents:
+- dendrogram
+- clustering
+required_roles:
+- entity
+- measure
+min_rows: 2
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '072'

@@ -1,0 +1,23 @@
+id: 1
+slug: summary
+name: Standard Summary Table
+family: tables
+renderer: tables.summary
+aliases:
+- summary table
+- table
+- तालिका
+intents:
+- lookup
+- list
+required_roles:
+- dimension
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '001'

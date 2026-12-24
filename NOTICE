@@ -1,0 +1,13 @@
+Patram 1.5 Multi-Document Question Answering
+
+This project integrates with BharatGen Patram 1.5 7B (bharatgenai/Patram1.5-7B),
+licensed under Apache License 2.0. Model weights are gated and are not
+redistributed with this repository.
+
+Third-party model licenses must be reviewed individually prior to redistribution:
+- bharatgenai/Patram1.5-7B (Apache 2.0, gated access)
+- Qwen/Qwen2.5-7B-Instruct (Apache 2.0)
+- ai4bharat/indictrans2-* (MIT)
+- BAAI/bge-m3 and BAAI/bge-reranker-v2-m3 (MIT)
+- PyMuPDF (AGPLv3 or commercial license - review prior to redistribution)
+- Noto Fonts (SIL OFL 1.1)

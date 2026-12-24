@@ -1,0 +1,28 @@
+{
+  "view_id": 2,
+  "renderer": "tables.pivot",
+  "rows": [
+    {
+      "row_id": "r1",
+      "dept": "A",
+      "q": "Q1",
+      "value": 2
+    },
+    {
+      "row_id": "r2",
+      "dept": "A",
+      "q": "Q2",
+      "value": 3
+    },
+    {
+      "row_id": "r3",
+      "dept": "B",
+      "q": "Q1",
+      "value": 4
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

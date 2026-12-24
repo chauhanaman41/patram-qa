@@ -1,0 +1,23 @@
+id: 60
+slug: swimlane
+name: Swimlane Diagram
+family: flow
+renderer: flow.swimlane
+aliases:
+- swimlane
+intents:
+- process
+- handoff
+required_roles:
+- role
+- source
+- target
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '060'

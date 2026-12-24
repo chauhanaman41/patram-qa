@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "VersionStatus": {
+      "enum": [
+        "queued",
+        "processing",
+        "active",
+        "partial",
+        "failed",
+        "superseded",
+        "retired"
+      ],
+      "title": "VersionStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "collection_id": {
+      "format": "uuid",
+      "title": "Collection Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "document_id": {
+      "format": "uuid",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Code"
+    },
+    "failed_pages": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Failed Pages",
+      "type": "array"
+    },
+    "filename": {
+      "title": "Filename",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "object_key": {
+      "title": "Object Key",
+      "type": "string"
+    },
+    "page_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Page Count",
+      "type": "integer"
+    },
+    "publication_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Publication Date"
+    },
+    "retired_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Retired At"
+    },
+    "revision": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "revision_label": {
+      "default": "v1",
+      "title": "Revision Label",
+      "type": "string"
+    },
+    "rights": {
+      "default": "owner_local",
+      "title": "Rights",
+      "type": "string"
+    },
+    "source_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Digest",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/VersionStatus",
+      "default": "queued"
+    },
+    "supersedes_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes Id"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "workspace_id": {
+      "format": "uuid",
+      "title": "Workspace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "collection_id",
+    "document_id",
+    "source_digest",
+    "object_key",
+    "filename"
+  ],
+  "title": "Version",
+  "type": "object"
+}

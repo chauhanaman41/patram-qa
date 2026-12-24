@@ -1,0 +1,8 @@
+{
+  "view_id": 1,
+  "missing_required_roles": [
+    "dimension"
+  ],
+  "rows": [],
+  "invalid_reason": "missing_required_fields_and_empty_dataset"
+}

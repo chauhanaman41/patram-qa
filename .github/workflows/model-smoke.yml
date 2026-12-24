@@ -1,0 +1,16 @@
+name: model-smoke
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+jobs:
+  patram-smoke:
+    runs-on: [self-hosted, linux, gpu]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync --extra dev --extra model
+      - run: uv run --no-sync python -m scripts.download_models
+      - run: uv run --no-sync python -m scripts.model_smoke --precision bf16
+      - run: uv run --no-sync python -m scripts.check_reader --reader local --precision bf16

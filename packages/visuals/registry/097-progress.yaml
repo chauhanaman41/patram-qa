@@ -1,0 +1,22 @@
+id: 97
+slug: progress
+name: Progress Bar / Ring
+family: kpi
+renderer: kpi.progress
+aliases:
+- progress bar
+- progress ring
+intents:
+- progress
+- completion
+required_roles:
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 097

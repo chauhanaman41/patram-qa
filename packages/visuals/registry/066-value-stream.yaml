@@ -1,0 +1,23 @@
+id: 66
+slug: value-stream
+name: Value Stream Map
+family: flow
+renderer: flow.value_stream
+aliases:
+- value stream map
+- vsm
+intents:
+- process
+- delay
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '066'

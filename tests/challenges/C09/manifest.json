@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C09",
+  "milestone": "M3-M6",
+  "description": "Chart axis calibration & interval-safe comparisons",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C09_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

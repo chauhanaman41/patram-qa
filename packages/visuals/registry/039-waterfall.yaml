@@ -1,0 +1,23 @@
+id: 39
+slug: waterfall
+name: Waterfall Chart
+family: parts
+renderer: parts.waterfall
+aliases:
+- waterfall
+- bridge chart
+intents:
+- bridge
+- waterfall
+required_roles:
+- dimension
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 039

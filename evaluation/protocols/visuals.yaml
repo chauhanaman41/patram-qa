@@ -1,0 +1,6 @@
+protocol: visuals
+total_views: 100
+require_positive_fixture: true
+require_missing_field_fixture: true
+require_invalid_grain_fixture: true
+require_keyboard_and_a11y: true

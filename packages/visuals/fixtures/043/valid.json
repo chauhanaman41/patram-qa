@@ -1,0 +1,154 @@
+{
+  "view_id": 43,
+  "renderer": "distribution.violin",
+  "rows": [
+    {
+      "row_id": "r0",
+      "time": "2025-01-01",
+      "group": "G1",
+      "value": 10.0
+    },
+    {
+      "row_id": "r1",
+      "time": "2025-01-02",
+      "group": "G1",
+      "value": 11.8
+    },
+    {
+      "row_id": "r2",
+      "time": "2025-01-03",
+      "group": "G1",
+      "value": 13.6
+    },
+    {
+      "row_id": "r3",
+      "time": "2025-01-04",
+      "group": "G1",
+      "value": 15.4
+    },
+    {
+      "row_id": "r4",
+      "time": "2025-01-05",
+      "group": "G1",
+      "value": 17.2
+    },
+    {
+      "row_id": "r5",
+      "time": "2025-01-06",
+      "group": "G1",
+      "value": 19.0
+    },
+    {
+      "row_id": "r6",
+      "time": "2025-01-07",
+      "group": "G1",
+      "value": 20.8
+    },
+    {
+      "row_id": "r7",
+      "time": "2025-01-08",
+      "group": "G1",
+      "value": 12.1
+    },
+    {
+      "row_id": "r8",
+      "time": "2025-01-09",
+      "group": "G1",
+      "value": 13.9
+    },
+    {
+      "row_id": "r9",
+      "time": "2025-01-10",
+      "group": "G1",
+      "value": 15.7
+    },
+    {
+      "row_id": "r10",
+      "time": "2025-01-11",
+      "group": "G2",
+      "value": 17.5
+    },
+    {
+      "row_id": "r11",
+      "time": "2025-01-12",
+      "group": "G2",
+      "value": 19.3
+    },
+    {
+      "row_id": "r12",
+      "time": "2025-01-13",
+      "group": "G2",
+      "value": 21.1
+    },
+    {
+      "row_id": "r13",
+      "time": "2025-01-14",
+      "group": "G2",
+      "value": 22.9
+    },
+    {
+      "row_id": "r14",
+      "time": "2025-01-15",
+      "group": "G2",
+      "value": 14.2
+    },
+    {
+      "row_id": "r15",
+      "time": "2025-01-16",
+      "group": "G2",
+      "value": 16.0
+    },
+    {
+      "row_id": "r16",
+      "time": "2025-01-17",
+      "group": "G2",
+      "value": 17.8
+    },
+    {
+      "row_id": "r17",
+      "time": "2025-01-18",
+      "group": "G2",
+      "value": 19.6
+    },
+    {
+      "row_id": "r18",
+      "time": "2025-01-19",
+      "group": "G2",
+      "value": 21.4
+    },
+    {
+      "row_id": "r19",
+      "time": "2025-01-20",
+      "group": "G2",
+      "value": 23.2
+    },
+    {
+      "row_id": "r20",
+      "time": "2025-01-21",
+      "group": "G2",
+      "value": 25.0
+    },
+    {
+      "row_id": "r21",
+      "time": "2025-01-22",
+      "group": "G2",
+      "value": 16.3
+    },
+    {
+      "row_id": "r22",
+      "time": "2025-01-23",
+      "group": "G2",
+      "value": 18.1
+    },
+    {
+      "row_id": "r23",
+      "time": "2025-01-24",
+      "group": "G2",
+      "value": 19.9
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

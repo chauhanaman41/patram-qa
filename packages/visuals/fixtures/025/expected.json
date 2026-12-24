@@ -1,0 +1,7 @@
+{
+  "view_id": 25,
+  "renderer": "time.step_line",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "time"
+}

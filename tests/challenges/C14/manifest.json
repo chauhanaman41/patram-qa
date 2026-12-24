@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C14",
+  "milestone": "M6",
+  "description": "Calibrated gate with single bounded rescue",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C14_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

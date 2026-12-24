@@ -1,0 +1,193 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "claim_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Claim Ids",
+      "type": "array"
+    },
+    "dependency_chunk_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Dependency Chunk Ids",
+      "type": "array"
+    },
+    "embedding_digest": {
+      "default": "",
+      "title": "Embedding Digest",
+      "type": "string"
+    },
+    "entity_aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Entity Aliases",
+      "type": "array"
+    },
+    "exact_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exact Codes",
+      "type": "array"
+    },
+    "fiscal_period": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fiscal Period"
+    },
+    "header_path": {
+      "default": "",
+      "title": "Header Path",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "index_state": {
+      "default": "pending",
+      "title": "Index State",
+      "type": "string"
+    },
+    "is_standalone": {
+      "default": true,
+      "title": "Is Standalone",
+      "type": "boolean"
+    },
+    "kind": {
+      "default": "paragraph",
+      "title": "Kind",
+      "type": "string"
+    },
+    "language": {
+      "default": "en",
+      "title": "Language",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "normalized_entity": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Normalized Entity"
+    },
+    "normalized_metric": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Normalized Metric"
+    },
+    "page_index": {
+      "minimum": 0,
+      "title": "Page Index",
+      "type": "integer"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Id"
+    },
+    "projection_revision": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Projection Revision",
+      "type": "integer"
+    },
+    "raw_text": {
+      "default": "",
+      "title": "Raw Text",
+      "type": "string"
+    },
+    "region_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Region Ids",
+      "type": "array"
+    },
+    "search_text": {
+      "title": "Search Text",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "format": "uuid",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "title": {
+      "default": "",
+      "title": "Title",
+      "type": "string"
+    },
+    "token_count": {
+      "minimum": 0,
+      "title": "Token Count",
+      "type": "integer"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit"
+    },
+    "version_id": {
+      "format": "uuid",
+      "title": "Version Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "version_id",
+    "page_index",
+    "search_text",
+    "token_count"
+  ],
+  "title": "Chunk",
+  "type": "object"
+}

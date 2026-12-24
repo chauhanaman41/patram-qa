@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C03",
+  "milestone": "M4",
+  "description": "Crop links title/unit/legend/footnote context",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C03_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

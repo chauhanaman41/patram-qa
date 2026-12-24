@@ -1,0 +1,25 @@
+id: 17
+slug: dumbbell
+name: Dumbbell Chart
+family: comparison
+renderer: comparison.dumbbell
+aliases:
+- dumbbell
+- gap chart
+- before after
+intents:
+- compare
+- calculation
+required_roles:
+- entity
+- time
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '017'

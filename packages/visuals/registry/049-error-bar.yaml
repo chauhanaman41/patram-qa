@@ -1,0 +1,25 @@
+id: 49
+slug: error-bar
+name: Error Bar Chart
+family: distribution
+renderer: distribution.error_bar
+aliases:
+- error bar
+- confidence interval
+intents:
+- uncertainty
+- interval
+required_roles:
+- dimension
+- measure
+- low
+- high
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 049

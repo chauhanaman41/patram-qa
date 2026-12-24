@@ -1,0 +1,7 @@
+{
+  "view_id": 55,
+  "renderer": "multivariate.splom",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "multivariate"
+}

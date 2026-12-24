@@ -1,0 +1,22 @@
+id: 59
+slug: flowchart
+name: Flowchart
+family: flow
+renderer: flow.flowchart
+aliases:
+- flowchart
+intents:
+- process
+- flow
+required_roles:
+- source
+- target
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 059

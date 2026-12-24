@@ -1,0 +1,22 @@
+id: 40
+slug: funnel
+name: Funnel Chart
+family: parts
+renderer: parts.funnel
+aliases:
+- funnel
+intents:
+- funnel
+- attrition
+required_roles:
+- dimension
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '040'

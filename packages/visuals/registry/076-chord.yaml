@@ -1,0 +1,22 @@
+id: 76
+slug: chord
+name: Chord Diagram
+family: tree
+renderer: tree.chord
+aliases:
+- chord diagram
+intents:
+- chord
+required_roles:
+- source
+- target
+- weight
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '076'

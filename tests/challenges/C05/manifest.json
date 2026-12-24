@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C05",
+  "milestone": "M4",
+  "description": "Structural chunking & oversized non-standalone locator",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C05_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

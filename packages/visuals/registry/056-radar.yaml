@@ -1,0 +1,24 @@
+id: 56
+slug: radar
+name: Radar (Spider) Chart
+family: multivariate
+renderer: multivariate.radar
+aliases:
+- radar chart
+- spider chart
+intents:
+- radar
+- spider
+required_roles:
+- entity
+- dimension
+- measure
+min_rows: 3
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '056'

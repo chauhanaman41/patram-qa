@@ -1,0 +1,48 @@
+model_id: bharatgenai/Patram1.5-7B
+revision: "02bef1fe7f87ee19288aacca852a7314567e3d96"
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  target_module_suffix: self_attn.qkv_proj
+  qv_slices_only: true
+  k_slice_start: 4096
+  k_slice_end: 8192
+  freeze_vision_tower: true
+  freeze_adapter: true
+  freeze_embeddings: true
+  freeze_lm_head: true
+optimizer:
+  lr: 0.00005
+  weight_decay: 0.01
+  scheduler: cosine
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  micro_batch_size: 1
+  effective_batch_size: 16
+  epochs: 2
+  eval_every_steps: 100
+  bf16: true
+  gradient_checkpointing: true
+  use_cache: false
+inputs:
+  pilot_max_tokens: 8192
+  max_tokens: 32768
+  output_reserve: 4096
+  pack_cross_image: false
+seeds:
+  dev: 42
+  confirm: [17, 73]
+corpus:
+  pilot_examples: 200
+  target_examples: 6000
+  task_counts:
+    layout: 1200
+    table: 1500
+    chart: 1200
+    ground: 1200
+    verify: 900
+  negative_ratio: 0.35
+  indic_ratio: 0.40
+  max_synthetic_ratio: 0.50

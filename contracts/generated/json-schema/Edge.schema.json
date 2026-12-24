@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "EdgeRelation": {
+      "enum": [
+        "contains",
+        "follows",
+        "continues",
+        "qualifies",
+        "defines",
+        "reports_to",
+        "transitions_to",
+        "derived_from",
+        "contradicts"
+      ],
+      "title": "EdgeRelation",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "from_id": {
+      "format": "uuid",
+      "title": "From Id",
+      "type": "string"
+    },
+    "from_kind": {
+      "title": "From Kind",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "proof_anchor_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Proof Anchor Ids",
+      "type": "array"
+    },
+    "relation": {
+      "$ref": "#/$defs/EdgeRelation"
+    },
+    "to_id": {
+      "format": "uuid",
+      "title": "To Id",
+      "type": "string"
+    },
+    "to_kind": {
+      "title": "To Kind",
+      "type": "string"
+    }
+  },
+  "required": [
+    "from_kind",
+    "from_id",
+    "relation",
+    "to_kind",
+    "to_id"
+  ],
+  "title": "Edge",
+  "type": "object"
+}

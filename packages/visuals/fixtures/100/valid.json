@@ -1,0 +1,36 @@
+{
+  "view_id": 100,
+  "renderer": "kpi.quadrant",
+  "rows": [
+    {
+      "row_id": "r1",
+      "entity": "OnCutoff",
+      "x": 50,
+      "y": 50,
+      "value": 50
+    },
+    {
+      "row_id": "r2",
+      "entity": "Low",
+      "x": 20,
+      "y": 30,
+      "value": 20
+    }
+  ],
+  "parameters": {
+    "weights": {
+      "c1": 0.6,
+      "c2": 0.4
+    },
+    "x_cutoff": 50,
+    "y_cutoff": 50,
+    "min": 0,
+    "max": 100,
+    "target": 100,
+    "unit_per_icon": 100,
+    "band_width": 10
+  },
+  "claim_ids": [
+    "c1"
+  ]
+}

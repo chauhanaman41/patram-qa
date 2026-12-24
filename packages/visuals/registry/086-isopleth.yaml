@@ -1,0 +1,24 @@
+id: 86
+slug: isopleth
+name: Isopleth / Contour Map
+family: geo
+renderer: geo.isopleth
+aliases:
+- isopleth
+- contour map
+intents:
+- isopleth
+- contour
+required_roles:
+- lat
+- lon
+- measure
+min_rows: 3
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 086

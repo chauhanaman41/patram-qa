@@ -1,0 +1,168 @@
+{
+  "$defs": {
+    "Polygon": {
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 3,
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "points"
+      ],
+      "title": "Polygon",
+      "type": "object"
+    },
+    "RegionKind": {
+      "enum": [
+        "title",
+        "heading",
+        "paragraph",
+        "list_item",
+        "header",
+        "footer",
+        "table",
+        "figure",
+        "chart",
+        "caption",
+        "legend",
+        "note",
+        "footnote",
+        "equation",
+        "unknown"
+      ],
+      "title": "RegionKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "extraction_revision": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Extraction Revision",
+      "type": "integer"
+    },
+    "geometry_provider": {
+      "default": "native",
+      "title": "Geometry Provider",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "is_repeated_furniture": {
+      "default": false,
+      "title": "Is Repeated Furniture",
+      "type": "boolean"
+    },
+    "is_unique_qualifier": {
+      "default": false,
+      "title": "Is Unique Qualifier",
+      "type": "boolean"
+    },
+    "kind": {
+      "$ref": "#/$defs/RegionKind"
+    },
+    "language": {
+      "default": "en",
+      "title": "Language",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "order_index": {
+      "minimum": 0,
+      "title": "Order Index",
+      "type": "integer"
+    },
+    "page_id": {
+      "format": "uuid",
+      "title": "Page Id",
+      "type": "string"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Id"
+    },
+    "pixel_transform": {
+      "additionalProperties": true,
+      "title": "Pixel Transform",
+      "type": "object"
+    },
+    "polygon": {
+      "$ref": "#/$defs/Polygon"
+    },
+    "raw_object_key": {
+      "default": "",
+      "title": "Raw Object Key",
+      "type": "string"
+    },
+    "raw_text": {
+      "default": "",
+      "title": "Raw Text",
+      "type": "string"
+    },
+    "review_status": {
+      "default": "auto",
+      "title": "Review Status",
+      "type": "string"
+    },
+    "source_task": {
+      "default": "native_page",
+      "title": "Source Task",
+      "type": "string"
+    }
+  },
+  "required": [
+    "page_id",
+    "kind",
+    "order_index",
+    "polygon"
+  ],
+  "title": "Region",
+  "type": "object"
+}

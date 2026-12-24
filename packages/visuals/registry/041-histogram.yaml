@@ -1,0 +1,20 @@
+id: 41
+slug: histogram
+name: Histogram
+family: distribution
+renderer: distribution.histogram
+aliases:
+- histogram
+intents:
+- distribution
+required_roles:
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '041'

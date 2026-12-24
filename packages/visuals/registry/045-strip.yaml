@@ -1,0 +1,22 @@
+id: 45
+slug: strip
+name: Strip Plot (Jittered)
+family: distribution
+renderer: distribution.strip
+aliases:
+- strip plot
+- jittered strip
+intents:
+- distribution
+- points
+required_roles:
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '045'

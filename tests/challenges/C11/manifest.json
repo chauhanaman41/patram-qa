@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C11",
+  "milestone": "M5",
+  "description": "Code mixing, transliteration & acronym protection",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C11_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

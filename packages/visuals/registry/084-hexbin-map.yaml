@@ -1,0 +1,22 @@
+id: 84
+slug: hexbin-map
+name: Hexbin / Grid Map
+family: geo
+renderer: geo.hexbin_map
+aliases:
+- hexbin
+- grid map
+intents:
+- hexbin
+required_roles:
+- lat
+- lon
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 084

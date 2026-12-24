@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C01",
+  "milestone": "M4",
+  "description": "Format projection round-trip identity",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C01_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

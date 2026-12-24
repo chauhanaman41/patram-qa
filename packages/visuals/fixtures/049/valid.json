@@ -1,0 +1,24 @@
+{
+  "view_id": 49,
+  "renderer": "distribution.error_bar",
+  "rows": [
+    {
+      "row_id": "r1",
+      "label": "Punjab",
+      "value": 20,
+      "low": 19.5,
+      "high": 20.5
+    },
+    {
+      "row_id": "r2",
+      "label": "Kerala",
+      "value": 25,
+      "low": 23.0,
+      "high": 27.0
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

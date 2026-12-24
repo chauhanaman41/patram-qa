@@ -1,0 +1,24 @@
+id: 5
+slug: sparkline-table
+name: Sparkline Table
+family: tables
+renderer: tables.sparkline_table
+aliases:
+- sparkline table
+- inline trend
+intents:
+- trend
+- compare
+required_roles:
+- entity
+- time
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '005'

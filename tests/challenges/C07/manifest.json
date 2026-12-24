@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C07",
+  "milestone": "M5",
+  "description": "Exact identifier recall (AB-007 vs AB-07 vs AB-007A)",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C07_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

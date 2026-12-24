@@ -1,0 +1,23 @@
+id: 62
+slug: sankey
+name: Sankey Diagram
+family: flow
+renderer: flow.sankey
+aliases:
+- sankey
+intents:
+- flow
+- sankey
+required_roles:
+- source
+- target
+- weight
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '062'

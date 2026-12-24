@@ -1,0 +1,22 @@
+id: 96
+slug: gauge
+name: Gauge / Dial Chart
+family: kpi
+renderer: kpi.gauge
+aliases:
+- gauge
+- dial
+intents:
+- gauge
+- dial
+required_roles:
+- measure
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 096

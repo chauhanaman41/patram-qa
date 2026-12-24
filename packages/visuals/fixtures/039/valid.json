@@ -1,0 +1,28 @@
+{
+  "view_id": 39,
+  "renderer": "parts.waterfall",
+  "rows": [
+    {
+      "row_id": "r1",
+      "label": "Opening",
+      "value": 100,
+      "kind": "total"
+    },
+    {
+      "row_id": "r2",
+      "label": "Growth",
+      "value": 20,
+      "kind": "delta"
+    },
+    {
+      "row_id": "r3",
+      "label": "Returns",
+      "value": -5,
+      "kind": "delta"
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

@@ -1,0 +1,23 @@
+id: 42
+slug: boxplot
+name: Box-and-Whisker Plot
+family: distribution
+renderer: distribution.boxplot
+aliases:
+- box plot
+- box-and-whisker
+- boxplot
+intents:
+- distribution
+- spread
+required_roles:
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '042'

@@ -1,0 +1,23 @@
+id: 16
+slug: dot-plot
+name: Dot Plot (Cleveland Dot Plot)
+family: comparison
+renderer: comparison.dot_plot
+aliases:
+- dot plot
+- cleveland dot
+intents:
+- compare
+- rank
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '016'

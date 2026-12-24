@@ -1,0 +1,25 @@
+id: 29
+slug: candlestick
+name: Candlestick Chart
+family: time
+renderer: time.candlestick
+aliases:
+- candlestick
+intents:
+- candlestick
+- ohlc
+required_roles:
+- time
+- open
+- high
+- low
+- close
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 029

@@ -1,0 +1,22 @@
+id: 23
+slug: line
+name: Line Chart
+family: time
+renderer: time.line
+aliases:
+- line chart
+- line graph
+intents:
+- trend
+required_roles:
+- time
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '023'

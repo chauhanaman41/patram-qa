@@ -1,0 +1,22 @@
+id: 53
+slug: connected-scatter
+name: Connected Scatter Plot
+family: multivariate
+renderer: multivariate.connected_scatter
+aliases:
+- connected scatter
+intents:
+- trend
+- association
+required_roles:
+- time
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '053'

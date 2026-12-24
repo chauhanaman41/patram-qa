@@ -1,0 +1,23 @@
+id: 33
+slug: pie
+name: Pie Chart
+family: parts
+renderer: parts.pie
+aliases:
+- pie chart
+- pie
+intents:
+- parts
+- share
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '033'

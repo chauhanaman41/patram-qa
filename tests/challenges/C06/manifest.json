@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C06",
+  "milestone": "M5",
+  "description": "Child precision, parent context & 28,672 token budget packing",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C06_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

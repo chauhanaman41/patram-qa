@@ -1,0 +1,43 @@
+{
+  "view_id": 47,
+  "renderer": "distribution.cdf",
+  "rows": [
+    {
+      "row_id": "r1",
+      "entity": "Punjab",
+      "label": "Punjab",
+      "series": "Actual",
+      "time": "2024-01-01",
+      "value": 2,
+      "x": 1,
+      "y": 4,
+      "weight": 4
+    },
+    {
+      "row_id": "r2",
+      "entity": "Kerala",
+      "label": "Kerala",
+      "series": "Actual",
+      "time": "2025-01-01",
+      "value": 4,
+      "x": 2,
+      "y": 8,
+      "weight": 16
+    },
+    {
+      "row_id": "r3",
+      "entity": "Maharashtra",
+      "label": "Maharashtra",
+      "series": "Budget",
+      "time": "2026-01-01",
+      "value": 10,
+      "x": 3,
+      "y": 6,
+      "weight": 9
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

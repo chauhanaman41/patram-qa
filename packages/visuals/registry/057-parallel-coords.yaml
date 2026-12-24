@@ -1,0 +1,21 @@
+id: 57
+slug: parallel-coords
+name: Parallel Coordinates Plot
+family: multivariate
+renderer: multivariate.parallel_coords
+aliases:
+- parallel coordinates
+intents:
+- parallel_coordinates
+required_roles:
+- entity
+- measure
+min_rows: 2
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '057'

@@ -1,0 +1,24 @@
+id: 18
+slug: tornado
+name: Paired Bar Chart (Tornado Chart)
+family: comparison
+renderer: comparison.tornado
+aliases:
+- tornado
+- paired bar
+- butterfly
+intents:
+- tornado
+- paired_bar
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 018

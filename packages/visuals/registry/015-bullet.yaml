@@ -1,0 +1,22 @@
+id: 15
+slug: bullet
+name: Bullet Chart
+family: comparison
+renderer: comparison.bullet
+aliases:
+- bullet chart
+intents:
+- target
+- compare
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '015'

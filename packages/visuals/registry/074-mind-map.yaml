@@ -1,0 +1,22 @@
+id: 74
+slug: mind-map
+name: Mind Map
+family: tree
+renderer: tree.mind_map
+aliases:
+- mind map
+intents:
+- hierarchy
+- topic
+required_roles:
+- id
+- parent
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '074'

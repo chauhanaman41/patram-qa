@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY pyproject.toml uv.lock* README.md LICENSE ./
+COPY packages/core packages/core
+COPY packages/visuals/registry packages/visuals/registry
+COPY evaluation evaluation
+COPY training training
+COPY apps/api apps/api
+COPY apps/worker apps/worker
+COPY configs configs
+COPY prompts prompts
+COPY db db
+RUN pip install --no-cache-dir ".[prod]"
+CMD ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

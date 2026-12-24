@@ -1,0 +1,24 @@
+id: 36
+slug: stacked-bar-100
+name: 100% Normalized Stacked Bar
+family: parts
+renderer: parts.stacked_bar_100
+aliases:
+- 100% stacked bar
+- normalized stacked
+intents:
+- share
+- compare
+required_roles:
+- dimension
+- series
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '036'

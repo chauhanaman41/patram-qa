@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C16",
+  "milestone": "M6-M7",
+  "description": "Exact 'not found' contract across all 9 locales",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C16_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

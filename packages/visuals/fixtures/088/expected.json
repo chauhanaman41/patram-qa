@@ -1,0 +1,7 @@
+{
+  "view_id": 88,
+  "renderer": "text.milestone_timeline",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "text"
+}

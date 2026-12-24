@@ -1,0 +1,23 @@
+id: 58
+slug: glyph
+name: Glyph / Chernoff-Style Multivariate Plot
+family: multivariate
+renderer: multivariate.glyph
+aliases:
+- glyph plot
+- chernoff
+intents:
+- glyph
+- multivariate_glyph
+required_roles:
+- entity
+- measure
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 058

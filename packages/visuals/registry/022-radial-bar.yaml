@@ -1,0 +1,22 @@
+id: 22
+slug: radial-bar
+name: Radial / Circular Bar Chart
+family: comparison
+renderer: comparison.radial_bar
+aliases:
+- radial bar
+- circular bar
+intents:
+- radial_bar
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '022'

@@ -1,0 +1,390 @@
+{
+  "$defs": {
+    "PeriodConstraint": {
+      "additionalProperties": false,
+      "properties": {
+        "calendar": {
+          "default": "issuer",
+          "title": "Calendar",
+          "type": "string"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "PeriodConstraint",
+      "type": "object"
+    },
+    "QueryFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "explicit": {
+          "default": true,
+          "title": "Explicit",
+          "type": "boolean"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "op": {
+          "pattern": "^(eq|neq|in|not_in|gt|gte|lt|lte)$",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "op",
+        "value"
+      ],
+      "title": "QueryFilter",
+      "type": "object"
+    },
+    "QueryIntent": {
+      "enum": [
+        "lookup",
+        "compare",
+        "trend",
+        "rank",
+        "rollup",
+        "calculation",
+        "diff",
+        "distribution",
+        "correlation",
+        "process",
+        "hierarchy",
+        "geo",
+        "timeline",
+        "concordance",
+        "exact_check",
+        "clause",
+        "clarify"
+      ],
+      "title": "QueryIntent",
+      "type": "string"
+    },
+    "SlotValue": {
+      "additionalProperties": false,
+      "properties": {
+        "alternatives": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "explicit": {
+          "default": true,
+          "title": "Explicit",
+          "type": "boolean"
+        },
+        "normalized": {
+          "title": "Normalized",
+          "type": "string"
+        },
+        "offsets": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offsets"
+        },
+        "raw": {
+          "title": "Raw",
+          "type": "string"
+        },
+        "source": {
+          "default": "rule",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "raw",
+        "normalized"
+      ],
+      "title": "SlotValue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ambiguous_choices": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Ambiguous Choices",
+      "type": "array"
+    },
+    "comparison_mode": {
+      "default": "strict_all",
+      "title": "Comparison Mode",
+      "type": "string"
+    },
+    "entities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "exact_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exact Codes",
+      "type": "array"
+    },
+    "exclusions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exclusions",
+      "type": "array"
+    },
+    "filters": {
+      "items": {
+        "$ref": "#/$defs/QueryFilter"
+      },
+      "title": "Filters",
+      "type": "array"
+    },
+    "group_by": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Group By",
+      "type": "array"
+    },
+    "intent": {
+      "$ref": "#/$defs/QueryIntent",
+      "default": "lookup"
+    },
+    "jurisdiction": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Jurisdiction"
+    },
+    "locale": {
+      "default": "en",
+      "title": "Locale",
+      "type": "string"
+    },
+    "metric": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metric"
+    },
+    "operation": {
+      "default": "lookup",
+      "title": "Operation",
+      "type": "string"
+    },
+    "order": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Order"
+    },
+    "parameters": {
+      "additionalProperties": true,
+      "title": "Parameters",
+      "type": "object"
+    },
+    "periods": {
+      "items": {
+        "$ref": "#/$defs/PeriodConstraint"
+      },
+      "title": "Periods",
+      "type": "array"
+    },
+    "planner_provider": {
+      "default": "rule_glossary_planner",
+      "title": "Planner Provider",
+      "type": "string"
+    },
+    "precision_requirement": {
+      "default": "any",
+      "title": "Precision Requirement",
+      "type": "string"
+    },
+    "prior_answer_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prior Answer Id"
+    },
+    "protected_literals": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Protected Literals",
+      "type": "object"
+    },
+    "requested_view": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "auto",
+      "title": "Requested View"
+    },
+    "required_coverage": {
+      "default": "all_requested",
+      "title": "Required Coverage",
+      "type": "string"
+    },
+    "response_locale": {
+      "default": "en",
+      "title": "Response Locale",
+      "type": "string"
+    },
+    "slots": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SlotValue"
+      },
+      "title": "Slots",
+      "type": "object"
+    },
+    "threshold_op": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Threshold Op"
+    },
+    "threshold_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Threshold Value"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit"
+    },
+    "unresolved_slots": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unresolved Slots",
+      "type": "array"
+    },
+    "version_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Version Ids",
+      "type": "array"
+    }
+  },
+  "title": "QueryPlan",
+  "type": "object"
+}

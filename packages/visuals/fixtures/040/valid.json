@@ -1,0 +1,25 @@
+{
+  "view_id": 40,
+  "renderer": "parts.funnel",
+  "rows": [
+    {
+      "row_id": "r1",
+      "label": "Leads",
+      "value": 100
+    },
+    {
+      "row_id": "r2",
+      "label": "Qualified",
+      "value": 80
+    },
+    {
+      "row_id": "r3",
+      "label": "Won",
+      "value": 40
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

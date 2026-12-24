@@ -1,0 +1,40 @@
+{
+  "view_id": 86,
+  "renderer": "geo.isopleth",
+  "rows": [
+    {
+      "row_id": "r1",
+      "label": "Chandigarh",
+      "lat": 30.73,
+      "lon": 76.78,
+      "weight": 16,
+      "value": 16,
+      "dest_lat": 19.08,
+      "dest_lon": 72.88
+    },
+    {
+      "row_id": "r2",
+      "label": "Mumbai",
+      "lat": 19.08,
+      "lon": 72.88,
+      "weight": 64,
+      "value": 64,
+      "dest_lat": 9.93,
+      "dest_lon": 76.27
+    },
+    {
+      "row_id": "r3",
+      "label": "Kochi",
+      "lat": 9.93,
+      "lon": 76.27,
+      "weight": 25,
+      "value": 25,
+      "dest_lat": 30.73,
+      "dest_lon": 76.78
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

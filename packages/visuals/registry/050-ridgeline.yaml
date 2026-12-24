@@ -1,0 +1,23 @@
+id: 50
+slug: ridgeline
+name: Ridgeline Plot (Joyplot)
+family: distribution
+renderer: distribution.ridgeline
+aliases:
+- ridgeline
+- joyplot
+intents:
+- ridgeline
+- joyplot
+required_roles:
+- group
+- measure
+min_rows: 20
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '050'

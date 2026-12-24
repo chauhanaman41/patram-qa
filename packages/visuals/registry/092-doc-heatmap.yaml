@@ -1,0 +1,23 @@
+id: 92
+slug: doc-heatmap
+name: Document Heat / Citation Map
+family: text
+renderer: text.doc_heatmap
+aliases:
+- citation map
+- document heatmap
+intents:
+- coverage
+- citation_map
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 092

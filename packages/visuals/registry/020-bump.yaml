@@ -1,0 +1,24 @@
+id: 20
+slug: bump
+name: Bump Chart
+family: comparison
+renderer: comparison.bump
+aliases:
+- bump chart
+- rank over time
+intents:
+- rank
+- trend
+required_roles:
+- entity
+- time
+- measure
+min_rows: 3
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '020'

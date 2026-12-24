@@ -1,0 +1,7 @@
+{
+  "view_id": 26,
+  "renderer": "time.area",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "time"
+}

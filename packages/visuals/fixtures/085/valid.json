@@ -1,0 +1,31 @@
+{
+  "view_id": 85,
+  "renderer": "geo.cartogram",
+  "rows": [
+    {
+      "row_id": "r1",
+      "geo_code": "PB",
+      "label": "Punjab",
+      "value": 58,
+      "weight": 58
+    },
+    {
+      "row_id": "r2",
+      "geo_code": "KL",
+      "label": "Kerala",
+      "value": 42,
+      "weight": 42
+    },
+    {
+      "row_id": "r3",
+      "geo_code": "MH",
+      "label": "Maharashtra",
+      "value": 90,
+      "weight": 90
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

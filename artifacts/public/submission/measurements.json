@@ -1,0 +1,85 @@
+{
+  "retrieval": {
+    "dataset": "FinQA dev",
+    "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+    "questions": 883,
+    "pages": 299,
+    "records": 9177,
+    "metric": "Pooled supplied-record retrieval only",
+    "scores": {
+      "row": {
+        "complete": 270,
+        "complete_at_5": 0.3057757644394111,
+        "page_at_5": 0.8086070215175538
+      },
+      "header_row": {
+        "complete": 347,
+        "complete_at_5": 0.3929784824462061,
+        "page_at_5": 0.8154020385050963
+      },
+      "markdown": {
+        "complete": 347,
+        "complete_at_5": 0.3929784824462061,
+        "page_at_5": 0.8154020385050963
+      },
+      "html": {
+        "complete": 277,
+        "complete_at_5": 0.31370328425821065,
+        "page_at_5": 0.7916194790486977
+      },
+      "json": {
+        "complete": 347,
+        "complete_at_5": 0.3929784824462061,
+        "page_at_5": 0.8154020385050963
+      }
+    },
+    "header_vs_row": {
+      "delta": 0.087203,
+      "ci_low": 0.063854,
+      "ci_high": 0.111786,
+      "families": 97,
+      "resamples": 10000,
+      "seed": 42
+    }
+  },
+  "training": {
+    "status": "synthetic_smoke_only",
+    "precision": "nf4",
+    "seed": 42,
+    "steps": 2,
+    "examples": 4,
+    "base_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+    "losses": [
+      1.7987329959869385,
+      1.795373797416687,
+      1.7815967798233032,
+      1.7355878353118896,
+      1.724051594734192,
+      1.7704648971557617,
+      1.7862237691879272,
+      1.7885304689407349
+    ],
+    "peak_bytes": 5909769728
+  },
+  "checks": {
+    "check-native-nf4": [
+      true,
+      true,
+      true
+    ],
+    "check-local-nf4": [
+      true,
+      true,
+      true
+    ],
+    "check-local-nf4-adapter": [
+      true,
+      true,
+      true
+    ]
+  },
+  "ocr_pages": [
+    2,
+    0
+  ]
+}

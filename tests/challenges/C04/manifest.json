@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C04",
+  "milestone": "M4",
+  "description": "Reading order, spanning table & repeated furniture suppression",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C04_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

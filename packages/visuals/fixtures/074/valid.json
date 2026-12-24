@@ -1,0 +1,31 @@
+{
+  "view_id": 74,
+  "renderer": "tree.mind_map",
+  "rows": [
+    {
+      "row_id": "r1",
+      "id": "root",
+      "parent": null,
+      "label": "Corp",
+      "weight": 0
+    },
+    {
+      "row_id": "r2",
+      "id": "a",
+      "parent": "root",
+      "label": "North",
+      "weight": 2
+    },
+    {
+      "row_id": "r3",
+      "id": "b",
+      "parent": "root",
+      "label": "South",
+      "weight": 6
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

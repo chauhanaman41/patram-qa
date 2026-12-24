@@ -1,0 +1,7 @@
+{
+  "view_id": 45,
+  "renderer": "distribution.strip",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "distribution"
+}

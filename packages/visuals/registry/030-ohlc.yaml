@@ -1,0 +1,25 @@
+id: 30
+slug: ohlc
+name: OHLC Bar Chart
+family: time
+renderer: time.ohlc
+aliases:
+- ohlc
+- open high low close
+intents:
+- ohlc
+required_roles:
+- time
+- open
+- high
+- low
+- close
+min_rows: 1
+restricted_complex: true
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '030'

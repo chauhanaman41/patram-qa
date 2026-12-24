@@ -1,0 +1,9 @@
+{
+  "challenge_id": "C08",
+  "milestone": "M4-M6",
+  "description": "Table summary + structured row execution excluding subtotals",
+  "test_module": "tests/challenges/test_all_challenges.py",
+  "test_prefix": "test_C08_",
+  "status": "passed",
+  "reviewer": "automated_regression"
+}

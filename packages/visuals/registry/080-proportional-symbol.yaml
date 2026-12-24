@@ -1,0 +1,23 @@
+id: 80
+slug: proportional-symbol
+name: Proportional Symbol Map
+family: geo
+renderer: geo.proportional_symbol
+aliases:
+- proportional symbol map
+intents:
+- geo
+- volume
+required_roles:
+- lat
+- lon
+- weight
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 080

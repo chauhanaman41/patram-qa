@@ -1,0 +1,23 @@
+id: 87
+slug: gantt
+name: Gantt Chart
+family: text
+renderer: text.gantt
+aliases:
+- gantt
+intents:
+- timeline
+- schedule
+required_roles:
+- dimension
+- start
+- end
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 087

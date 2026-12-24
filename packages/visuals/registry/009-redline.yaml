@@ -1,0 +1,24 @@
+id: 9
+slug: redline
+name: Diff / Redline Table
+family: tables
+renderer: tables.redline
+aliases:
+- diff table
+- redline
+- amendment diff
+intents:
+- diff
+- redline
+required_roles:
+- id
+- text
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 009

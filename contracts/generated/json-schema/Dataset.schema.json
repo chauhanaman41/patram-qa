@@ -1,0 +1,229 @@
+{
+  "$defs": {
+    "DatasetField": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregation_policy": {
+          "default": "none",
+          "title": "Aggregation Policy",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "nullable": {
+          "default": true,
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "ordering": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ordering",
+          "type": "array"
+        },
+        "origin": {
+          "default": "evidence",
+          "title": "Origin",
+          "type": "string"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision"
+        },
+        "role": {
+          "$ref": "#/$defs/FieldRole"
+        },
+        "scale": {
+          "default": "linear",
+          "title": "Scale",
+          "type": "string"
+        },
+        "semantic_type": {
+          "$ref": "#/$defs/FieldType"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "key",
+        "semantic_type",
+        "role"
+      ],
+      "title": "DatasetField",
+      "type": "object"
+    },
+    "FieldRole": {
+      "enum": [
+        "dimension",
+        "measure",
+        "time",
+        "entity",
+        "group",
+        "series",
+        "source",
+        "target",
+        "weight",
+        "parent",
+        "lat",
+        "lon",
+        "geo_code",
+        "geometry",
+        "text",
+        "id",
+        "status",
+        "role",
+        "start",
+        "end",
+        "low",
+        "high",
+        "open",
+        "close",
+        "order"
+      ],
+      "title": "FieldRole",
+      "type": "string"
+    },
+    "FieldType": {
+      "enum": [
+        "category",
+        "ordinal",
+        "integer",
+        "decimal",
+        "duration",
+        "timestamp",
+        "interval",
+        "text",
+        "location",
+        "polygon",
+        "node",
+        "edge",
+        "parent",
+        "event",
+        "quantile",
+        "relation"
+      ],
+      "title": "FieldType",
+      "type": "string"
+    },
+    "TransformStep": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "title": "Op",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "TransformStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "coverage": {
+      "additionalProperties": true,
+      "title": "Coverage",
+      "type": "object"
+    },
+    "digest": {
+      "default": "",
+      "title": "Digest",
+      "type": "string"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/DatasetField"
+      },
+      "title": "Fields",
+      "type": "array"
+    },
+    "grain": {
+      "default": "record",
+      "title": "Grain",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "lineage": {
+      "items": {
+        "$ref": "#/$defs/TransformStep"
+      },
+      "title": "Lineage",
+      "type": "array"
+    },
+    "row_claim_ids": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Row Claim Ids",
+      "type": "object"
+    },
+    "row_count": {
+      "minimum": 0,
+      "title": "Row Count",
+      "type": "integer"
+    },
+    "rows": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Rows",
+      "type": "array"
+    },
+    "source_scope": {
+      "additionalProperties": true,
+      "title": "Source Scope",
+      "type": "object"
+    },
+    "user_parameters": {
+      "additionalProperties": true,
+      "title": "User Parameters",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "row_count"
+  ],
+  "title": "Dataset",
+  "type": "object"
+}

@@ -1,0 +1,10 @@
+{
+  "view_id": 70,
+  "missing_required_roles": [
+    "id",
+    "parent",
+    "weight"
+  ],
+  "rows": [],
+  "invalid_reason": "missing_required_fields_and_empty_dataset"
+}

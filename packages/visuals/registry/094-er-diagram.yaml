@@ -1,0 +1,24 @@
+id: 94
+slug: er-diagram
+name: Entity-Relationship (ER) Diagram
+family: text
+renderer: text.er_diagram
+aliases:
+- er diagram
+- entity relationship
+intents:
+- schema
+- er
+required_roles:
+- entity
+- source
+- target
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 094

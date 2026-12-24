@@ -1,0 +1,24 @@
+id: 91
+slug: phrase-net
+name: Phrase Net / Co-Occurrence Graph
+family: text
+renderer: text.phrase_net
+aliases:
+- phrase net
+- co-occurrence
+intents:
+- concordance
+- relationship
+required_roles:
+- source
+- target
+- weight
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 091

@@ -1,0 +1,9 @@
+profile: benchmark
+storage:
+  backend: sqlite_local
+  database_url: sqlite:///var/benchmark.db
+inference:
+  do_sample: false
+  timeout_seconds: 180
+search:
+  enable_page_support_bonus: false

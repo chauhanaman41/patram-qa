@@ -1,0 +1,12 @@
+profile: production
+inference:
+  reader: http
+storage:
+  backend: postgres
+  database_url: postgresql+psycopg://patram:patram@127.0.0.1:5432/patram
+  redis_url: redis://127.0.0.1:6379/0
+  search_url: http://127.0.0.1:9200
+  s3_endpoint: http://127.0.0.1:9000
+  s3_bucket: patram-evidence
+logging:
+  log_raw_prompts: false

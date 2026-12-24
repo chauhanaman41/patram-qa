@@ -1,0 +1,26 @@
+{
+  "view_id": 29,
+  "renderer": "time.candlestick",
+  "rows": [
+    {
+      "row_id": "r1",
+      "time": "2025-01-01",
+      "open": 4,
+      "high": 8,
+      "low": 3,
+      "close": 7
+    },
+    {
+      "row_id": "r2",
+      "time": "2025-01-02",
+      "open": 7,
+      "high": 7,
+      "low": 7,
+      "close": 7
+    }
+  ],
+  "parameters": {},
+  "claim_ids": [
+    "c1"
+  ]
+}

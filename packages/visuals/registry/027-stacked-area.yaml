@@ -1,0 +1,23 @@
+id: 27
+slug: stacked-area
+name: Stacked Area Chart
+family: time
+renderer: time.stacked_area
+aliases:
+- stacked area
+intents:
+- trend
+- parts
+required_roles:
+- time
+- series
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '027'

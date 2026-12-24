@@ -1,0 +1,22 @@
+id: 51
+slug: scatter
+name: Scatter Plot
+family: multivariate
+renderer: multivariate.scatter
+aliases:
+- scatter plot
+- scatter
+intents:
+- correlation
+- association
+required_roles:
+- measure
+min_rows: 2
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '051'

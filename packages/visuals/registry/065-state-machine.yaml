@@ -1,0 +1,23 @@
+id: 65
+slug: state-machine
+name: State Machine / State Transition Diagram
+family: flow
+renderer: flow.state_machine
+aliases:
+- state machine
+- state transition
+intents:
+- lifecycle
+- state
+required_roles:
+- source
+- target
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '065'

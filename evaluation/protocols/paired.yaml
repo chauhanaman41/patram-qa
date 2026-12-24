@@ -1,0 +1,22 @@
+protocol: paired
+seed: 42
+bootstrap_resamples: 10000
+primary_metric: primary_supported_accuracy
+contrasts:
+  - name: tuned_patram_vs_native
+    arm_a: native_pymupdf
+    arm_b: patram_tuned
+  - name: tuned_patram_vs_frozen
+    arm_a: patram_frozen
+    arm_b: patram_tuned
+budgets:
+  input_token_cap: 28672
+  output_token_reserve: 4096
+  max_verify_groups: 6
+  rerank_top_k: 40
+  expand_top_k: 12
+gates:
+  target_false_answer_upper: 0.05
+  target_false_rejection_max: 0.10
+  target_language_gap_pp: 5.0
+  promote_max_lang_regression_pp: 2.0

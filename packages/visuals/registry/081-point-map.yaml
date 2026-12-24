@@ -1,0 +1,23 @@
+id: 81
+slug: point-map
+name: Point / Pin Map
+family: geo
+renderer: geo.point_map
+aliases:
+- pin map
+- point map
+intents:
+- geo
+- location
+required_roles:
+- lat
+- lon
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 081

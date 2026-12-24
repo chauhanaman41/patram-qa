@@ -1,0 +1,22 @@
+id: 12
+slug: horizontal-bar
+name: Horizontal Bar Chart
+family: comparison
+renderer: comparison.horizontal_bar
+aliases:
+- horizontal bar
+- ranked bar
+intents:
+- rank
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: '012'

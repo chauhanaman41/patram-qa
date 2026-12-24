@@ -1,0 +1,10 @@
+palette:
+  categorical: ["#0072B2", "#D55E00", "#009E73", "#6A51A3", "#8C510A", "#374151"]
+  primary_highlight: "#0072B2"
+  qualifier_highlight: "#D55E00"
+canvas_threshold_marks: 2000
+horizontal_label_threshold_chars: 14
+small_multiples_threshold_series: 6
+pagination_threshold_bars: 30
+complex_restricted_ids: [7, 18, 21, 22, 28, 29, 30, 31, 37, 43, 46, 48, 50, 55, 56, 57, 58, 61, 72, 76, 82, 84, 85, 86, 90, 96, 98, 100]
+default_layout_seed: 42

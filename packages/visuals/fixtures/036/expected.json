@@ -1,0 +1,7 @@
+{
+  "view_id": 36,
+  "renderer": "parts.stacked_bar_100",
+  "must_render_svg_or_html": true,
+  "must_reject_invalid": true,
+  "oracle_family": "parts"
+}

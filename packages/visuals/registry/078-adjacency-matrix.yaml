@@ -1,0 +1,22 @@
+id: 78
+slug: adjacency-matrix
+name: Adjacency Matrix
+family: tree
+renderer: tree.adjacency_matrix
+aliases:
+- adjacency matrix
+intents:
+- relationship
+- matrix
+required_roles:
+- source
+- target
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 078

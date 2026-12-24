@@ -1,0 +1,23 @@
+id: 38
+slug: waffle
+name: Waffle Chart
+family: parts
+renderer: parts.waffle
+aliases:
+- waffle chart
+- waffle
+intents:
+- parts
+- waffle
+required_roles:
+- dimension
+- measure
+min_rows: 1
+restricted_complex: false
+export_formats:
+- svg
+- png
+- csv
+- json
+- pdf
+fixture_id: 038
