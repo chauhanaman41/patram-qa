@@ -15,6 +15,13 @@ def test_snapshot_pinning_and_operand_coverage(tmp_path: Path) -> None:
     a = svc.ingest_pdf(col.id, seed_demo(tmp_path).read_bytes(), "a.pdf")
     assert a.snapshot.coverage["page_count"] == 3
     before = svc.repo.get_chunks_for_snapshot(a.snapshot.id)
+    assert svc.reindex(col.id)["snapshot_id"] == str(a.snapshot.id)
+    assert svc.reindex(col.id, swap=True)["snapshot_id"] != str(a.snapshot.id)
+    with pytest.raises(ApiError):
+        svc.repo.activate_snapshot_atomic(
+            svc.settings.workspace_id, col.id, a.snapshot.id, expected_revision=col.revision
+        )
+    assert svc.answer_question(col.id, "Punjab revenue FY2025").claims[0].value == "58"
     import pymupdf
 
     with pymupdf.open() as other:

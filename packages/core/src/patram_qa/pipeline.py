@@ -325,6 +325,75 @@ class PatramService:
             model_revisions={"reader": self.patram_reader.model_revision},
         )
 
+    def reindex(self, collection_id: UUID, *, swap: bool = False) -> dict[str, Any]:
+        """Rebuild the searchable projection without reparsing or changing evidence IDs."""
+        ws = self.settings.workspace_id
+        col = self.repo.get_collection(ws, collection_id)
+        if not col.active_snapshot_id:
+            raise ApiError(409, "empty_index", "Collection has no active snapshot")
+        old = self.repo.get_snapshot(ws, col.active_snapshot_id)
+        for version_id in old.version_ids:
+            self.repo.get_version(ws, version_id)
+        source = self.repo.get_chunks_for_snapshot(old.id)
+        remap = {c.id: new_uuid() for c in source}
+        if (
+            not source
+            or len(remap) != len(source)
+            or any(
+                c.version_id not in old.version_ids
+                or not c.search_text.strip()
+                or (c.parent_id and c.parent_id not in remap)
+                or set(c.dependency_chunk_ids) - remap.keys()
+                for c in source
+            )
+        ):
+            raise ApiError(409, "invalid_index", "Empty projection or broken chunk links")
+        active = old.id
+        if swap:
+            fresh = Snapshot(
+                workspace_id=ws,
+                collection_id=collection_id,
+                version_ids=old.version_ids,
+                index_generation=old.index_generation + 1,
+                model_digest=old.model_digest,
+                config_digest=old.config_digest,
+                state=SnapshotState.BUILDING,
+            )
+            self.repo.create_snapshot(fresh)
+            rows = [
+                c.model_copy(
+                    update={
+                        "id": remap[c.id],
+                        "snapshot_id": fresh.id,
+                        "parent_id": remap[c.parent_id] if c.parent_id else None,
+                        "dependency_chunk_ids": [remap[i] for i in c.dependency_chunk_ids],
+                    }
+                )
+                for c in source
+            ]
+            for version_id in old.version_ids:
+                self.repo.save_evidence_bundle(
+                    version_id, chunks=[c for c in rows if c.version_id == version_id]
+                )
+            actual = self.repo.get_chunks_for_snapshot(fresh.id)
+            if {c.id: c for c in actual} != {c.id: c for c in rows}:
+                raise ApiError(409, "invalid_index", "Persisted projection differs")
+            self.repo.activate_snapshot_atomic(
+                ws,
+                collection_id,
+                fresh.id,
+                coverage={**old.coverage, "chunk_count": len(actual)},
+                expected_revision=col.revision,
+            )
+            active = fresh.id
+        return {
+            "collection": col.name,
+            "snapshot_id": str(active),
+            "chunk_count": len(source),
+            "verified": True,
+            "swapped": swap,
+        }
+
     def ingest_pdf(
         self,
         collection_id: UUID,
@@ -679,7 +748,9 @@ class PatramService:
                 }
             }
         )
-        self.repo.activate_snapshot_atomic(ws, collection_id, snap_updated.id, coverage=snap_updated.coverage)
+        self.repo.activate_snapshot_atomic(
+            ws, collection_id, snap_updated.id, coverage=snap_updated.coverage, expected_revision=col.revision
+        )
         snap_updated = self.repo.get_snapshot(ws, snap_updated.id)
         return IngestOutcome(
             ver, snap_updated, len(pages), len(all_regions), len(all_claims), len(all_chunks), val.warnings

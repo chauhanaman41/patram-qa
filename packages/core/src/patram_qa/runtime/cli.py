@@ -155,17 +155,7 @@ def reindex(
     if col is None:
         _emit({"error": "collection_not_found"})
         raise typer.Exit(1)
-    snap_id = col.active_snapshot_id
-    chunks = svc.repo.get_chunks_for_snapshot(snap_id) if snap_id else []
-    _emit(
-        {
-            "collection": collection,
-            "snapshot_id": str(snap_id) if snap_id else None,
-            "chunk_count": len(chunks),
-            "verified": verify,
-            "swapped": swap,
-        }
-    )
+    _emit(svc.reindex(col.id, swap=swap))
 
 
 @contracts_app.command("generate")

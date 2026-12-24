@@ -266,6 +266,7 @@ class LocalRepository:
         snapshot_id: UUID,
         *,
         coverage: dict[str, Any] | None = None,
+        expected_revision: int | None = None,
     ) -> None:
         """Atomically supersede prior snapshot and point collection.active_snapshot_id to snapshot_id."""
         now = utc_now().isoformat()
@@ -286,10 +287,12 @@ class LocalRepository:
                         str(collection_id),
                     ),
                 )
-                self._conn.execute(
-                    "UPDATE collections SET active_snapshot_id=?, updated_at=?, revision=revision+1 WHERE id=? AND workspace_id=?",
-                    (str(snapshot_id), now, str(collection_id), str(workspace_id)),
+                changed = self._conn.execute(
+                    "UPDATE collections SET active_snapshot_id=?, updated_at=?, revision=revision+1 WHERE id=? AND workspace_id=? AND revision=COALESCE(?,revision)",
+                    (str(snapshot_id), now, str(collection_id), str(workspace_id), expected_revision),
                 )
+                if changed.rowcount != 1:
+                    raise ApiError(409, "stale_snapshot", "Collection changed during indexing")
                 self._conn.commit()
             except Exception:
                 self._conn.rollback()
