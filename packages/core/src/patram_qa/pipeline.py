@@ -33,6 +33,7 @@ from patram_qa.contracts.events import StageTraceEvent
 from patram_qa.contracts.evidence import (
     Anchor,
     AnchorRole,
+    Cell,
     Chunk,
     Claim,
     ClaimStatus,
@@ -198,7 +199,7 @@ class PatramService:
             index,
             anchor.polygon.bbox(),
             dpi=self.settings.ingest.crop_dpi,
-            pad_pt=self.settings.ingest.crop_pad_pt,
+            pad_pt=0 if claim.verifier_revision == "scan_grid_v1" else self.settings.ingest.crop_pad_pt,
         )
         if self.settings.inference.precision == "nf4" and value and value.decimal_string is not None:
             reread = self.patram_reader.read(
@@ -478,6 +479,7 @@ class PatramService:
         pages_regions: dict[int, list[Region]] = {}
         all_edges: list[Edge] = []
         all_values: list[Value] = []
+        all_cells: list[Cell] = []
         all_anchors: list[Anchor] = []
         all_claims: list[Claim] = []
         all_chunks: list[Chunk] = []
@@ -519,6 +521,13 @@ class PatramService:
             native = self.native_reader.extract_page(
                 pdf_bytes, page_id, idx, dpi=self.settings.ingest.page_dpi
             )
+            if not rendered.is_blank and not any(r.raw_text.strip() for r in native.regions):
+                from patram_qa.readers.scan import scan_regions
+
+                grid_regions = scan_regions(render_page(pdf_bytes, idx, dpi=300).png_bytes, page_id)
+                if grid_regions:
+                    native.regions.extend(grid_regions)
+                    val.warnings.append(f"page {idx + 1}: tesseract_grid")
             if self.patram_reader and not rendered.is_blank:
                 visual = self._visual_regions(rendered.png_bytes, page_id)
                 # Preserve one grid representation per table. Native grids provide independent geometry.
@@ -612,12 +621,15 @@ class PatramService:
                                         col0=ci,
                                         raw_value=cell_txt.strip(),
                                         is_header=(ri == 0),
-                                        box=r.polygon.bbox(),
+                                        box=NormalizedBox.from_list(r.metadata["cell_boxes"][ri][ci])
+                                        if r.source_task == "scan_grid"
+                                        else r.polygon.bbox(),
                                     )
                                 )
                         parsed = build_table_occupancy(
                             r.id, doc.title, specs, table_unit=self._detect_unit(full_page_text)
                         )
+                        all_cells.extend(parsed.cells)
                         all_values.extend(parsed.values.values())
                         all_chunks.extend(
                             chunk_table_rows(
@@ -653,7 +665,7 @@ class PatramService:
                                     region_id=r.id,
                                     cell_id=cell.id,
                                     quote=f"{ent_cand} {cell.raw_value}".strip(),
-                                    polygon=r.polygon,
+                                    polygon=cell.polygon if r.source_task == "scan_grid" else r.polygon,
                                     role=AnchorRole.VALUE,
                                 )
                             ]
@@ -688,7 +700,9 @@ class PatramService:
                                         )[0],
                                     },
                                     status=ClaimStatus.SUPPORTED,
-                                    verifier_revision="native_table_v1",
+                                    verifier_revision="scan_grid_v1"
+                                    if r.source_task == "scan_grid"
+                                    else "native_table_v1",
                                     primary_region_id=r.id,
                                     anchor_ids=[a.id for a in anchors_for_claim],
                                     anchor_roles={str(a.id): a.role for a in anchors_for_claim},
@@ -720,6 +734,7 @@ class PatramService:
             ver.id,
             pages=pages,
             regions=all_regions,
+            cells=all_cells,
             values=all_values,
             anchors=all_anchors,
             claims=all_claims,
@@ -917,6 +932,8 @@ class PatramService:
                 if self._verify_image(by_version[anchor.version_id], anchor, raw_question, claim, value):
                     verified.append((claim, value))
             if len(verified) != len(matched_claims) and plan.operation in {
+                "difference",
+                "growth",
                 "sum",
                 "min",
                 "max",

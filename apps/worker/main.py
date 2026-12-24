@@ -14,5 +14,18 @@ try:
     )
     celery_app.conf.task_acks_late = True
     celery_app.conf.worker_prefetch_multiplier = 1
+
+    @celery_app.task(name="patram.verify_projection")
+    def verify_projection(collection_id: str) -> dict[str, object]:
+        """Validate links in an existing snapshot without activating a new generation."""
+        from uuid import UUID
+
+        from apps.api.dependencies import build_container
+
+        container = build_container()
+        try:
+            return container.service.reindex(UUID(collection_id), swap=False)
+        finally:
+            container.repo.close()
 except ImportError:
     celery_app = None

@@ -48,6 +48,8 @@ def live() -> dict[str, object]:
         "model_id": _registry.model_id,
         "model_revision": _registry.model_revision,
         "weights_ready": _registry.verify_files(),
+        "precision": os.getenv("PATRAM_PRECISION", "bf16"),
+        "adapter_revision": _registry.adapter_revision,
     }
 
 

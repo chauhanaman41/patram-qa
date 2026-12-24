@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import demoTracesRaw from "../data/demoTraces.json";
 import {
   apiFetch,
@@ -61,6 +61,20 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
   const [health, setHealth] = useState<HealthReadyDTO | null>(null);
   const [backendOffline, setBackendOffline] = useState<string | null>(null);
 
+  const scope = useRef(0);
+  const viewRequest = useRef(0);
+  const [uploadNotice, setUploadNotice] = useState("");
+  const [viewError, setViewError] = useState("");
+  const resetEvidence = () => {
+    scope.current++;
+    viewRequest.current++;
+    setActiveAnswerId(null);
+    setActiveAnswer(null);
+    setActiveCite(null);
+    setThread([]);
+    setViewError("");
+  };
+
   const loadCollections = async () => {
     try {
       const [h, data] = await Promise.all([
@@ -89,6 +103,7 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
   };
 
   const loadVersions = async (colId: string) => {
+    const token = scope.current;
     if (!colId) {
       setVersions([]);
       setSelectedVerIds(new Set());
@@ -96,6 +111,7 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
     }
     try {
       const data = await apiFetch<{ versions: VersionDTO[] }>(`/v1/collections/${colId}/documents`);
+      if (token !== scope.current) return;
       const activeOnly = data.versions.filter((v) => v.status !== "retired");
       setVersions(activeOnly);
       setSelectedVerIds(new Set(activeOnly.map((v) => v.id)));
@@ -109,10 +125,21 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
   }, []);
 
   useEffect(() => {
+    if (activeColId) {
+      resetEvidence();
+      setUploadNotice("");
+      setVersions([]);
+      setSelectedVerIds(new Set());
+    }
     void loadVersions(activeColId);
   }, [activeColId]);
 
   useEffect(() => {
+    viewRequest.current++;
+    setViewError("");
+    setViewDescriptors([]);
+    setViewRows([]);
+    setDatasetDigest(null);
     if (!activeAnswerId || !activeAnswer || activeAnswer.answer === "not found" || !activeAnswer.dataset_id) {
       setViewDescriptors([]);
       setViewRows([]);
@@ -141,16 +168,18 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
   }, [activeAnswerId, activeAnswer]);
 
   const handleSwitchView = async (nextViewId: number) => {
-    setViewId(nextViewId);
     if (!activeAnswerId || !datasetDigest) return;
+    const token = ++viewRequest.current;
+    setViewError("");
     try {
       await apiFetch(`/v1/answers/${activeAnswerId}/views`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ view_id: nextViewId, dataset_digest: datasetDigest }),
       });
+      if (token === viewRequest.current) setViewId(nextViewId);
     } catch {
-      // Keep UI state honest: revert will happen if server rejects or user switches back.
+      if (token === viewRequest.current) setViewError("Could not switch views. The previous view is still selected.");
     }
   };
 
@@ -183,12 +212,14 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
     fd.append("file", file);
     fd.append("title", title);
     fd.append("issuer", issuer);
-    await apiFetch(`/v1/collections/${colId}/documents`, { method: "POST", body: fd });
+    const result = await apiFetch<{status: string; page_count: number; warnings: string[]}>(`/v1/collections/${colId}/documents`, { method: "POST", body: fd });
+    setUploadNotice([file.name, result.status, result.page_count + " pages", ...result.warnings].join(" · "));
     await loadVersions(colId);
   };
 
   const handleRetire = async (verId: string) => {
     await apiFetch(`/v1/versions/${verId}`, { method: "DELETE" });
+    resetEvidence();
     await loadVersions(activeColId);
   };
 
@@ -204,12 +235,13 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
   const handleAsk = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const q = question.trim();
-    if (!q || !activeColId) return;
+    if (!q || !activeColId || !selectedVerIds.size || backendOffline) return;
+    const token = scope.current;
     const itemId = `${Date.now()}`;
     setThread((prev) => [...prev, { id: itemId, question: q, locale, loading: true }]);
     setQuestion("");
     try {
-      const versionIds = selectedVerIds.size > 0 && selectedVerIds.size < versions.length ? [...selectedVerIds] : undefined;
+      const versionIds = [...selectedVerIds];
       const submitted = await apiFetch<{ answer_id: string }>(`/v1/collections/${activeColId}/questions`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -221,6 +253,7 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
         }),
       });
       const ans = await apiFetch<AnswerDTO>(`/v1/answers/${submitted.answer_id}`);
+      if (token !== scope.current) return;
       setThread((prev) =>
         prev.map((it) => (it.id === itemId ? { ...it, answerId: submitted.answer_id, loading: false, answer: ans } : it)),
       );
@@ -242,15 +275,6 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
   const filteredVersions = versions.filter((v) =>
     `${v.filename} ${v.revision_label} ${v.status}`.toLowerCase().includes(sourceFilter.toLowerCase()),
   );
-
-  const chartRows = (activeAnswer?.claims ?? [])
-    .filter((c) => c.value !== undefined && c.value !== null && Number.isFinite(Number(c.value)))
-    .map((c, idx) => ({
-      row_id: c.id,
-      label: `C${idx + 1}`,
-      entity: `C${idx + 1}`,
-      value: Number(c.value),
-    }));
 
   return (
     <div className="wb-shell">
@@ -388,7 +412,7 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
               {backendOffline ? (
                 <StatusBadge status="warning" label="Demo Mode (Offline)" />
               ) : health ? (
-                <StatusBadge status={health.patram_weights_present ? "verified" : "warning"} label={health.patram_weights_present ? `${health.storage_backend} · Ready` : "Weights Missing"} />
+                <StatusBadge status="verified" label={health.reader === "native" ? "Native PDF control" : `Patram 1.5 · ${health.precision?.toUpperCase() ?? health.reader} · ${health.storage_backend}`} />
               ) : null}
             </div>
           </div>
@@ -406,6 +430,7 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
 
           <div className="wb-scroll">
 
+            {uploadNotice && <p role="status">{uploadNotice}</p>}
             {thread.length === 0 && !backendOffline && (
               <div style={{ maxWidth: 560, margin: "48px auto", textAlign: "center", color: "var(--muted)" }}>
                 <h1 style={{ color: "var(--text)", fontSize: "1.5rem", marginBottom: 8 }}>Ask across your verified PDFs</h1>
@@ -442,12 +467,13 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
               </div>
             ))}
 
-            {activeAnswer && activeAnswer.answer !== "not found" && (viewRows.length > 0 || chartRows.length > 0) && viewDescriptors.length > 0 && (
+            {activeAnswer && activeAnswer.answer !== "not found" && viewRows.length > 0 && viewDescriptors.length > 0 && (
               <div className="msg-card">
+                {viewError && <p role="alert">{viewError}</p>}
                 <ViewPicker
                   activeViewId={viewId}
                   descriptors={viewDescriptors}
-                  rows={viewRows.length > 0 ? viewRows : chartRows}
+                  rows={viewRows}
                   onSwitchView={(nextId) => void handleSwitchView(nextId)}
                 />
               </div>
@@ -471,7 +497,7 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
               <button
                 type="submit"
                 className="send-circle"
-                disabled={!question.trim() || !activeColId}
+                disabled={!question.trim() || !activeColId || !selectedVerIds.size || !!backendOffline}
                 aria-label="Submit question"
                 title={!activeColId ? "Create a collection and add a PDF first" : "Send"}
               >

@@ -13,9 +13,22 @@ from .bootstrap import paired_family_bootstrap
 
 
 def evaluate_finqa(source: Path, output: Path) -> dict[str, Any]:
+    return _evaluate(source, output, held_out=False)
+
+
+def confirm_finqa() -> dict[str, Any]:
+    """Single authorized local run. Never overwrite or retry a started test."""
+    output = Path("var/runs/finqa-test")
+    return _evaluate(Path("var/datasets/finqa-test.json"), output, held_out=True)
+
+
+def _evaluate(source: Path, output: Path, *, held_out: bool) -> dict[str, Any]:
     raw = source.read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
-    if sha != "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51":
+    if held_out:
+        if sha != "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc":
+            raise ValueError("Expected FinQA test at 0f16e2867befa6840783e58be38c9efb9229d742")
+    elif sha != "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51":
         raise ValueError("Expected the pinned FinQA dev.json split")
     items = json.loads(raw)
     pages: dict[str, Any] = {}
@@ -25,6 +38,20 @@ def evaluate_finqa(source: Path, output: Path) -> dict[str, Any]:
         if pages.setdefault(page, data) != data:
             raise ValueError("Inconsistent duplicate page")
     output.mkdir(exist_ok=True, parents=True)
+    if held_out:
+        with (output / "started.json").open("x") as f:
+            json.dump(
+                {
+                    "split": "test",
+                    "sha256": sha,
+                    "baseline": "363cb0a",
+                    "k": 5,
+                    "seed": 42,
+                    "resamples": 10000,
+                    "primary": "header_row vs row",
+                },
+                f,
+            )
     records = [{"id": x["id"], "family_id": x["id"].split("/")[0]} for x in items]
     scores = {}
     for mode in ["row", "header_row", "markdown", "html", "json"]:
@@ -73,7 +100,7 @@ def evaluate_finqa(source: Path, output: Path) -> dict[str, Any]:
             "page_at_5": page_hits / len(items),
         }
     result = dict(
-        dataset="FinQA dev",
+        dataset="FinQA test" if held_out else "FinQA dev",
         sha256=sha,
         questions=len(items),
         pages=len(pages),

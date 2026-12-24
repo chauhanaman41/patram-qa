@@ -50,7 +50,9 @@ def main() -> None:
         health = client.get(f"{os_url}/_cluster/health").json()
         assert health["status"] in ("green", "yellow")
         tpl = json.loads(opensearch_index_template_path().read_text(encoding="utf-8"))
-        tpl_resp = client.put(f"{os_url}/_index_template/patram-chunks-verify", json=tpl)
+        tpl["index_patterns"] = [idx_name]
+        tpl["priority"] = 999
+        tpl_resp = client.put(f"{os_url}/_index_template/{idx_name}", json=tpl)
         assert tpl_resp.status_code == 200, tpl_resp.text
         try:
             create_resp = client.put(f"{os_url}/{idx_name}")
@@ -90,6 +92,7 @@ def main() -> None:
             }
         finally:
             client.delete(f"{os_url}/{idx_name}")
+            client.delete(f"{os_url}/_index_template/{idx_name}").raise_for_status()
 
     # 3. Live PostgreSQL 16 + SeaweedFS S3 via production AppContainer
     pg_port = os.environ.get("POSTGRES_HOST_PORT", "5433")
@@ -109,8 +112,9 @@ def main() -> None:
     try:
         try:
             container.objects.client.create_bucket(Bucket=container.objects.bucket)
-        except Exception:
+        except container.objects.client.exceptions.BucketAlreadyOwnedByYou:
             pass
+        container.objects.client.head_bucket(Bucket=container.objects.bucket)
         with TemporaryDirectory() as tmp:
             pdf = seed_demo(Path(tmp)).read_bytes()
             col = container.service.create_collection(f"docker-verify-{uuid.uuid4().hex[:6]}")
@@ -125,8 +129,12 @@ def main() -> None:
                 ("What was Gujarat revenue in FY2025?", "not found"),
             ]:
                 ans = container.service.answer_question(col.id, q)
-                assert expected in ans.answer, f"{q} -> {ans.answer}"
+                if expected == "not found":
+                    assert ans.to_public_payload() == {"answer": "not found", "citations": []}
+                else:
+                    assert ans.claims and ans.claims[0].value == expected and ans.citations, ans
                 qa_checks.append({"question": q, "expected": expected, "matched": True})
+        report["reader"] = "native"
         report["postgres_16_and_seaweedfs_s3"] = {
             "status": "passed",
             "postgres_port": int(pg_port),

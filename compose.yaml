@@ -52,7 +52,7 @@ services:
     volumes:
       - s3_data:/data
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8333/ || exit 0"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8333/ || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 6
@@ -73,11 +73,13 @@ services:
     profiles: ["full", "model"]
 
   api:
+    image: patram-qa-api
     build:
       context: .
       dockerfile: infra/docker/Dockerfile.api
     environment:
       PATRAM_PROFILE: production
+      PATRAM_READER: ${COMPOSE_READER:-http}
       DATABASE_URL: postgresql+psycopg://patram:${POSTGRES_PASSWORD:-patram_local_dev}@postgres:5432/patram
       REDIS_URL: redis://redis:6379/0
       SEARCH_URL: http://opensearch:9200
@@ -86,12 +88,12 @@ services:
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-patramadmin}
       S3_SECRET_KEY: ${S3_SECRET_KEY:-patramlocaldev}
       PATRAM_PRECISION: ${PATRAM_PRECISION:-bf16}
-      MODEL_ENDPOINT: http://model:8010
+      MODEL_ENDPOINT: ${COMPOSE_MODEL_ENDPOINT:-http://model:8010}
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${API_HOST_PORT:-8000}:8000"
     depends_on:
       s3:
-        condition: service_started
+        condition: service_healthy
       postgres:
         condition: service_healthy
       redis:
@@ -101,6 +103,7 @@ services:
     profiles: ["full"]
 
   worker:
+    image: patram-qa-api
     build:
       context: .
       dockerfile: infra/docker/Dockerfile.api
@@ -115,10 +118,11 @@ services:
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-patramadmin}
       S3_SECRET_KEY: ${S3_SECRET_KEY:-patramlocaldev}
       PATRAM_PRECISION: ${PATRAM_PRECISION:-bf16}
-      MODEL_ENDPOINT: http://model:8010
+      MODEL_ENDPOINT: ${COMPOSE_MODEL_ENDPOINT:-http://model:8010}
+      PATRAM_READER: ${COMPOSE_READER:-http}
     depends_on:
       s3:
-        condition: service_started
+        condition: service_healthy
       postgres:
         condition: service_healthy
       redis:
@@ -130,7 +134,7 @@ services:
       context: .
       dockerfile: infra/docker/Dockerfile.web
     ports:
-      - "127.0.0.1:5173:80"
+      - "127.0.0.1:${WEB_HOST_PORT:-5173}:80"
     depends_on:
       - api
     profiles: ["full"]

@@ -1,0 +1,11 @@
+# Local CPU integration profile. Build apps/web/dist before starting.
+services:
+  api:
+    environment:
+      PATRAM_READER: native
+  worker:
+    environment:
+      PATRAM_READER: native
+  web:
+    volumes:
+      - ./apps/web/dist:/usr/share/nginx/html:ro

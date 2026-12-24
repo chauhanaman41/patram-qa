@@ -6,7 +6,7 @@ interface Props {
   onUpload: (file: File, title: string, issuer: string) => Promise<void>;
 }
 
-const STAGES = ["Validating PDF", "Layout & Crops", "Indexing Chunks", "Ready"];
+const STAGES = ["Uploading and processing PDF", "Server responded"];
 
 export function EvidenceModal({ open, onClose, onUpload }: Props) {
   const [file, setFile] = useState<File | null>(null);
@@ -38,13 +38,9 @@ export function EvidenceModal({ open, onClose, onUpload }: Props) {
     if (!file) return;
     setError(null);
     setStageIdx(0);
-    const timer = window.setInterval(() => {
-      setStageIdx((prev) => (prev < 2 ? prev + 1 : prev));
-    }, 550);
     try {
       await onUpload(file, title || file.name.replace(/\.pdf$/i, ""), issuer);
-      window.clearInterval(timer);
-      setStageIdx(3);
+      setStageIdx(1);
       window.setTimeout(() => {
         setStageIdx(-1);
         setFile(null);
@@ -53,7 +49,6 @@ export function EvidenceModal({ open, onClose, onUpload }: Props) {
         onClose();
       }, 350);
     } catch (err) {
-      window.clearInterval(timer);
       setStageIdx(-1);
       setError(err instanceof Error ? err.message : "Upload failed");
     }
@@ -64,7 +59,7 @@ export function EvidenceModal({ open, onClose, onUpload }: Props) {
       <div className="modal-card">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
           <h2 style={{ margin: 0, fontSize: "1.2rem" }}>Add PDF Source</h2>
-          <button type="button" className="btn-ghost" onClick={onClose} disabled={stageIdx >= 0 && stageIdx < 3}>
+          <button type="button" className="btn-ghost" onClick={onClose} disabled={stageIdx >= 0}>
             Close
           </button>
         </div>
@@ -149,7 +144,7 @@ export function EvidenceModal({ open, onClose, onUpload }: Props) {
         )}
 
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
-          <button type="button" className="btn-ghost" onClick={onClose} disabled={stageIdx >= 0 && stageIdx < 3}>Cancel</button>
+          <button type="button" className="btn-ghost" onClick={onClose} disabled={stageIdx >= 0}>Cancel</button>
           <button type="button" className="btn-accent" disabled={!file || stageIdx >= 0} onClick={submit}>
             {stageIdx >= 0 ? "Ingesting…" : "Ingest PDF"}
           </button>

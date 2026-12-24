@@ -312,14 +312,22 @@ def release_verify(regression: Path = typer.Option(Path("var/runs/regression.xml
     cases = report.findall(".//testcase")
     files = list(reg_files)
     renderers = set()
+    disabled = []
     ok = len(reg_files) == 100 and ch_dirs == [f"C{i:02}" for i in range(1, 19)]
     for n, file in enumerate(reg_files, 1):
         spec = yaml.safe_load(file.read_text(encoding="utf-8-sig"))
         ok &= spec["id"] == n and file.name.startswith(f"{n:03}-")
         renderers.add(spec["renderer"])
+        if spec.get("unavailable_reason"):
+            disabled.append(n)
         for kind in ("valid", "invalid", "expected"):
             fixture = Path("packages/visuals/fixtures") / f"{n:03}" / f"{kind}.json"
-            json.loads(fixture.read_text(encoding="utf-8-sig"))
+            fixture_data = json.loads(fixture.read_text(encoding="utf-8-sig"))
+            if kind == "expected":
+                ok &= fixture_data.get("renderer") == spec["renderer"] and fixture_data.get("view_id") == n
+                ok &= fixture_data.get("must_render_svg_or_html") is (n not in disabled)
+                ok &= fixture_data.get("eligible", True) is (n not in disabled)
+                ok &= fixture_data.get("unavailable_reason") == spec.get("unavailable_reason")
             files.append(fixture)
     ok &= len(renderers) == 100
     test = Path("tests/challenges/test_all_challenges.py")
@@ -350,6 +358,9 @@ def release_verify(regression: Path = typer.Option(Path("var/runs/regression.xml
         {
             "status": "passed" if ok else "failed",
             "visual_registry_count": len(reg_files),
+            "eligible_registry_count": len(reg_files) - len(disabled),
+            "disabled_ids": disabled,
+            "certifies_production": False,
             "challenge_count": len(ch_dirs),
             "scope": "registry structure and supplied deterministic regression report",
             "regression_cases": len(cases),

@@ -42,7 +42,7 @@ const DEV_STACK = [
 const CHALLENGES = [
   { num: "01", title: "Cross-Lingual Entity Drift", body: "Preserving exact English tickers, fiscal years, and legal terms when planning Indic or code-mixed queries.", tag: "EN ↔ HI PIVOT" },
   { num: "02", title: "Table Structure Collapse", body: "Stopping Markdown flatteners from destroying merged headers, rowspan/colspan, and qualifying footnotes.", tag: "HEADER-EXPANDED GRID" },
-  { num: "03", title: "Chart Blindness", body: "Pairing VLM transcription with 300 DPI cropped chart images so axis scales and legends stay auditable.", tag: "300 DPI VLM CROP" },
+  { num: "03", title: "Chart Blindness", body: "Inspect chart labels in a 300 DPI crop. Missing legends can leave a comparison unresolved.", tag: "300 DPI VLM CROP" },
   { num: "04", title: "Near-Miss Hallucinations", body: "Blocking plausible-sounding wrong-year or wrong-state answers with a deterministic \"not found\" abstention gate.", tag: "ABSTENTION GATE" },
   { num: "05", title: "Whole-Page vs. Cropped Loss", body: "Combining 120 DPI whole-page layout geometry with 300 DPI padded crops so neither scope nor fine print is lost.", tag: "HYBRID WHOLE + CROP" },
   { num: "06", title: "Brittle Page Provenance", body: "Mapping every claim to both physical PDF page index and printed folio number with clickable bounding boxes.", tag: "FOLIO + INDEX MAP" },
@@ -51,7 +51,7 @@ const CHALLENGES = [
 const COVERFLOW = [
   { img: "/assets/editorial/financial-ledger.webp", label: "Financial Tables", desc: "Header-expanded occupancy grids keeping units and footnotes linked." },
   { img: "/assets/editorial/rbi-report.webp", label: "Policy PDFs", desc: "Immutable content-addressed snapshots with version retirement." },
-  { img: "/assets/editorial/energy-trends.webp", label: "Chart Crops", desc: "300 DPI padded crops with linear/log tick uncertainty checks." },
+  { img: "/assets/editorial/energy-trends.webp", label: "Chart Crops", desc: "Review the source image and labels in a padded crop." },
   { img: "/assets/editorial/attention-paper.webp", label: "Research Papers", desc: "Two-column reading order preserving spanning tables & captions." },
 ];
 
@@ -110,7 +110,7 @@ const ROW_1 = ["PDFs", "Tables", "Charts", "Footnotes", "Annual Reports", "Polic
 const ROW_2 = ["Hinglish Pivot", "Entity Glossary", "Exact Codes", "Fiscal Periods", "Unit Checks", "Reading Order"];
 const ROW_3 = ["300 DPI Crops", "JSON Traces", "Bounding Boxes", "Abstention Gate", "Snapshot Pinning", "92 Active Views"];
 
-const MODES = ["Patram 1.5 Local", "Hybrid + Rerank", "Strict Abstention", "Table/Chart Vision", "Slot-Protected Pivot"];
+const MODES = TRACES.map(t => t.label);
 
 function StackLogo({ name }: { name: string }) {
   const s = 18;
@@ -214,7 +214,7 @@ export function LandingPage({ onNavigate }: Props) {
   const [queryInput, setQueryInput] = useState(TRACES[0].question);
   const [sandboxOpen, setSandboxOpen] = useState(false);
   const [modeOpen, setModeOpen] = useState(false);
-  const [activeMode, setActiveMode] = useState(MODES[0]);
+  const [noRecording, setNoRecording] = useState(false);
   const [cfIdx, setCfIdx] = useState(0);
   const [extracted, setExtracted] = useState(false);
   const [litNode, setLitNode] = useState<string | null>(null);
@@ -231,6 +231,14 @@ export function LandingPage({ onNavigate }: Props) {
   const macRef = useRef<HTMLDivElement | null>(null);
 
   const activeTrace = TRACES.find((t) => t.id === selectedTraceId) ?? TRACES[0];
+  const activeMode = activeTrace.label;
+  const replay = (t: DemoTrace) => {
+    setNoRecording(false);
+    setSelectedTraceId(t.id);
+    setQueryInput(t.question);
+    setSandboxOpen(true);
+    setModeOpen(false);
+  };
 
   useEffect(() => {
     const onScroll = () => setHeroScroll(Math.min(1, window.scrollY / 680));
@@ -280,10 +288,13 @@ export function LandingPage({ onNavigate }: Props) {
   const handleSandboxSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const q = queryInput.trim().toLowerCase();
-    if (q.includes("gujarat") || q.includes("absent")) setSelectedTraceId("absent-nearmiss");
-    else if (q.includes("badha") || q.includes("delta") || q.includes("2024")) setSelectedTraceId("delta-hinglish");
-    else setSelectedTraceId("lookup-en");
-    setSandboxOpen(true);
+    const match = TRACES.find(t => t.question.trim().toLowerCase() === q);
+    if (match) replay(match);
+    else {
+      setSandboxOpen(false);
+      setNoRecording(true);
+      setModeOpen(false);
+    }
   };
 
   const cfPrev = () => setCfIdx((i) => (i - 1 + COVERFLOW.length) % COVERFLOW.length);
@@ -429,23 +440,23 @@ export function LandingPage({ onNavigate }: Props) {
             ))}
           </div>
           <div style={{ textAlign: "center", fontSize: "0.78rem", color: "#6b7280", marginBottom: 16, fontWeight: 500 }}>
-            6 source types from your local PDFs · Mode: <strong style={{ color: "#111827" }}>{activeMode}</strong>
+            Recorded PDF demo · Example: <strong style={{ color: "#111827" }}>{activeMode}</strong>
           </div>
 
           <form className="chat-pill-bar" onSubmit={handleSandboxSubmit}>
             <input
               aria-label="Ask a pre-recorded query"
-              placeholder="Ask in Hinglish or English… and your"
+              placeholder="Select a recorded question below"
               value={queryInput}
-              onChange={(e) => setQueryInput(e.target.value)}
+              onChange={(e) => {setQueryInput(e.target.value); setSandboxOpen(false); setNoRecording(false);}}
             />
             <span className="at-chip">@documents</span>
-            <button type="button" className="circle-arrow" style={{ width: 32, height: 32 }} onClick={() => setModeOpen((v) => !v)} aria-label="Choose query mode">▾</button>
+            <button type="button" className="circle-arrow" style={{ width: 32, height: 32 }} onClick={() => setModeOpen((v) => !v)} aria-label="Choose recorded example">▾</button>
             <button type="submit" className="send-black" aria-label="Run pre-recorded demo">↑</button>
             {modeOpen && (
               <div className="mode-menu" role="menu">
-                {MODES.map((m) => (
-                  <button key={m} type="button" role="menuitem" className={activeMode === m ? "active" : ""} onClick={() => { setActiveMode(m); setModeOpen(false); }}>
+                {MODES.map((m, index) => (
+                  <button key={m} type="button" role="menuitem" className={activeMode === m ? "active" : ""} onClick={() => { replay(TRACES[index]); }}>
                     {m}
                   </button>
                 ))}
@@ -459,13 +470,14 @@ export function LandingPage({ onNavigate }: Props) {
                 key={t.id}
                 type="button"
                 className={`prompt-chip ${selectedTraceId === t.id && sandboxOpen ? "active" : ""}`}
-                onClick={() => { setSelectedTraceId(t.id); setQueryInput(t.question); setSandboxOpen(true); }}
+                onClick={() => { replay(t); }}
               >
                 {t.label}
               </button>
             ))}
           </div>
 
+          {noRecording && <p role="status">No recording matches this question. Select an example or <a href="/app">use the local workbench</a> to ask your own.</p>}
           {sandboxOpen && (
             <div className="sandbox-result" role="region" aria-label="Pre-recorded query result">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
@@ -702,8 +714,8 @@ export function LandingPage({ onNavigate }: Props) {
                 cls: "slot-1",
                 status: "verified" as const,
                 badge: "TABLE AUDIT",
-                q: "Does Punjab FY2025 revenue exclude returns?",
-                sub: "Yes — linked to Footnote 1 on PDF p. 3",
+                q: TRACES[0].question,
+                sub: TRACES[0].answer.answer,
               },
               {
                 cls: "slot-2",
@@ -715,9 +727,9 @@ export function LandingPage({ onNavigate }: Props) {
               {
                 cls: "slot-3",
                 status: "verified" as const,
-                badge: "SLOT GLOSSARY",
-                q: "पंजाब में FY2025 revenue?",
-                sub: "Resolved entity: Punjab → Table p. 3 (₹58 Cr)",
+                badge: "CROSS-PAGE CHANGE",
+                q: TRACES[1].question,
+                sub: TRACES[1].answer.answer,
               },
             ].map((card, i) => (
               <div
@@ -739,7 +751,7 @@ export function LandingPage({ onNavigate }: Props) {
             <div className="eyebrow-dark">Evaluation &amp; Audit</div>
             <h2 className="band-h2">Turn dense PDFs into auditable truth</h2>
             <p className="band-lead" style={{ marginBottom: 22 }}>
-              Inspect bundled real run artifacts—including FinQA dev retrieval (+8.72 pp, 95% CI [6.39, 11.18]), OCR table notes, and NF4 smoke checks.
+              On 1,147 held-out FinQA questions, indexing headers raised complete top-five evidence retrieval from 28.68% to 39.93%. See the retrieval, scan and reader checks.
             </p>
             <a href="/eval" className="btn-pill-white" onClick={(e) => { e.preventDefault(); onNavigate("/eval"); }}>
               <span className="pill-dot" /> Discover

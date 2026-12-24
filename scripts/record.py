@@ -36,8 +36,8 @@ def record(tmp: Path) -> None:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel="chrome", headless=True)
             page = browser.new_page(viewport={"width": 1440, "height": 960})
-            page.goto(url)
-            page.set_default_timeout(240000)
+            page.goto(url + "/app")
+            page.set_default_timeout(20000)
             frames = []
 
             def capture(caption: str, secs: int = 6) -> None:
@@ -45,7 +45,7 @@ def record(tmp: Path) -> None:
                     """label=>{
                     let e=document.getElementById('caption');
                     if(!e){e=document.createElement('div');e.id='caption';document.body.appendChild(e)}
-                    e.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#13354a;color:#fff;padding:21px 34px;font-size:22px;z-index:9999';
+                    e.style.cssText='position:fixed;pointer-events:none;bottom:0;left:0;right:0;background:#13354a;color:#fff;padding:21px 34px;font-size:22px;z-index:9999';
                     e.textContent=label
                 }""",
                     caption,
@@ -57,42 +57,55 @@ def record(tmp: Path) -> None:
                 page.get_by_role("button", name=name, exact=True).click()
 
             def ask(q: str) -> None:
-                click("Ask")
-                page.get_by_label("Question", exact=True).fill(q)
+                page.get_by_label("Ask a question").fill(q)
                 capture(q, 4)
-                click("Submit Question")
-                page.locator(".workspace").wait_for()
+                click("Submit question")
 
-            click("Create Collection")
-            page.locator("#pdf-upload").set_input_files(seed_demo(tmp))
-            expect(page.get_by_role("status")).to_contain_text("3 page", timeout=240000)
-            capture(f"{reader}   /   One synthetic annual report, two financial years and a missing state.")
-            ask("What was Punjab revenue in FY2025?")
-            expect(page.get_by_label("Verified answer")).to_contain_text("58")
-            page.locator(".viewer-stage img").evaluate("e=>e.decode()")
-            capture("The value is 58 crore. PDF page 3 is printed as page 1. The footnote excludes returns.")
-            ask("Punjab ka revenue FY2024 se FY2025 tak kitna badha?")
-            expect(page.get_by_label("Verified answer")).to_contain_text("16")
-            expect(page.get_by_label("Choose visualization")).to_have_value("17")
-            page.locator(".viewer-stage img").evaluate("e=>e.decode()")
-            click("Show formula details")
-            capture(
-                "A Hinglish comparison links 42 and 58 to their source pages. The increase is 16 crore.", 7
+            click("+ Collection")
+            page.get_by_label("New collection name").fill("Annual reports")
+            click("Save")
+            expect(page.get_by_label("Workspace collection")).to_contain_text("Annual reports")
+            click("+ Add PDF")
+            page.locator("input[type=file]").set_input_files(seed_demo(tmp))
+            click("Ingest PDF")
+            expect(page.get_by_text("Annual_Report_Demo.pdf · active", exact=False)).to_be_visible(
+                timeout=240000
             )
-            page.locator(".cite-chip").nth(2).click()
-            page.locator(".viewer-stage img").evaluate("e=>e.decode()")
+            expect(page.get_by_role("button", name="Cancel")).to_have_count(0)
+            source = page.locator(".source-item input[type=checkbox]").first
+            source.uncheck()
+            page.get_by_label("Ask a question").fill("test")
+            expect(page.get_by_label("Submit question")).to_be_disabled()
+            source.check()
+            page.get_by_label("Ask a question").fill("")
+            capture(f"{reader} / Generated annual report. Two financial years and one missing state.")
+            ask("What was Punjab revenue in FY2025?")
+            expect(page.get_by_label("Verified answer").last).to_contain_text(
+                "58", timeout=120000 if c.settings.inference.reader != "native" else 12000
+            )
+            page.get_by_role("tab", name="Crop / Table").click()
+            page.locator('img[alt^="High-DPI crop"]').evaluate("e=>e.decode()")
+            capture("The value is 58 crore on PDF page 3. The footnote excludes returns.")
+            page.get_by_role("tab", name="PDF Page").click()
+            ask("Punjab ka revenue FY2024 se FY2025 tak kitna badha?")
+            expect(page.get_by_label("Verified answer").last).to_contain_text(
+                "16", timeout=120000 if c.settings.inference.reader != "native" else 12000
+            )
+            expect(page.get_by_label("Choose visualization")).to_have_value("17", timeout=15000)
+            page.get_by_label("Verified answer").last.get_by_role("button", name="Trace & Formula").click()
+            capture("The Hinglish comparison cites 42 and 58. The increase is 16 crore.", 7)
             page.get_by_label("Choose visualization").select_option("1")
             expect(page.get_by_label("Choose visualization")).to_have_value("1")
             expect(page.locator('[aria-label="Rendered visualization"]')).to_contain_text("42")
-            capture(
-                "Switch to a table and inspect the second source. Both operands stay attached to the answer."
-            )
+            capture("Both source values remain visible in the table.")
             ask("What was Gujarat revenue in FY2025?")
-            expect(page.get_by_test_id("missing-answer")).to_have_text("not found")
-            assert not page.locator(".cite-chip").count()
-            capture("The year matches, but the state does not. The app abstains and clears prior citations.")
-            click("Runs")
-            expect(page.locator("meter")).to_have_count(5)
+            expect(page.get_by_test_id("missing-answer")).to_have_text(
+                "not found", timeout=120000 if c.settings.inference.reader != "native" else 12000
+            )
+            expect(page.get_by_label("Choose visualization")).to_have_count(0)
+            capture("The state is absent. The app abstains. Earlier answers remain in the thread.")
+            page.goto(url + "/eval")
+            expect(page.get_by_text("FinQA test", exact=True)).to_be_visible()
             data = json.loads(Path("var/runs/finqa/scores.json").read_text())
             delta = data["header_vs_row"]["delta"] * 100
             capture(

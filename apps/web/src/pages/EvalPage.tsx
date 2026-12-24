@@ -21,7 +21,7 @@ export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
     let cancelled = false;
     apiFetch<RunsResponseDTO>("/v1/runs")
       .then((live) => {
-        if (!cancelled) {
+        if (!cancelled && (live.measurements || Object.keys(live.experiments ?? {}).length > 0)) {
           setData(live);
           setMode("live");
         }
@@ -39,6 +39,7 @@ export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
 
   const ret = data?.measurements?.retrieval;
   const tr = data?.measurements?.training;
+  const { finqa, chart, scan_native: scan, scan_local: verified, xlit } = data.experiments ?? {};
 
   return (
     <div className="docs-shell">
@@ -68,7 +69,7 @@ export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
         <p style={{ color: "var(--muted)", maxWidth: 760, margin: "0 0 20px" }}>
           {mode === "live"
             ? "Loaded live from your local FastAPI /v1/runs endpoint."
-            : "Loaded from statically bundled real run artifacts captured locally (zero API required). Unmeasured benchmarks and human audits remain explicitly marked outstanding—no fabricated numbers."}
+            : "Bundled snapshot of local measurements. The benchmark results below measure different tasks."}
         </p>
 
         {ret && (
@@ -127,18 +128,29 @@ export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
             </p>
           </div>
           <div className="metric-card">
-            <StatusBadge status="not_found" label="Outstanding" />
-            <h3 style={{ margin: "10px 0 6px" }}>Held-Out FinQA Test, ChartQA &amp; Indic</h3>
-            <p style={{ fontSize: "0.88rem", color: "var(--muted)", margin: 0 }}>
-              FinQA test.json confirmation, ChartQA 200-item NF4 subset, scanned-table OCR tuning, and Indic translation/transliteration fluent-speaker checks remain open.
-            </p>
+            <StatusBadge status={finqa ? "verified" : "warning"} label={finqa ? "Held-out retrieval" : "No saved score"} />
+            <h3>FinQA test</h3>
+            {finqa && <><p>Complete evidence in the first five hits rose from {finqa.scores.row.complete} to {finqa.scores.header_row.complete} of {finqa.questions} questions when row headers were included.</p>
+              <p className="tabular">+{(100 * finqa.header_vs_row.delta).toFixed(2)} percentage points · 95% interval {(100 * finqa.header_vs_row.ci_low).toFixed(2)} to {(100 * finqa.header_vs_row.ci_high).toFixed(2)}</p>
+              <small>This measures retrieval of supplied records. Answer generation was excluded.</small></>}
           </div>
           <div className="metric-card">
-            <StatusBadge status="warning" label="Known Failure" />
-            <h3 style={{ margin: "10px 0 6px" }}>OCR Table Body &amp; Pie Chart Diagnosis</h3>
-            <p style={{ fontSize: "0.88rem", color: "var(--muted)", margin: 0 }}>
-              Tesseract dropped table body rows on both control pages (0/2). <code>budget-pie-2025-26.png</code> contains only <code>[पै. p.]</code> numeric labels and no category legend in the image.
-            </p>
+            <StatusBadge status={chart ? "verified" : "warning"} label={chart ? "NF4 reader subset" : "No completed run"} />
+            <h3>ChartQA test sample</h3>
+            {chart && <><p>{chart.scores.combined.correct} / {chart.scores.combined.total} correct using 5% numeric tolerance.</p>
+              <p>Human questions {chart.scores.human.correct}/{chart.scores.human.total} · Machine questions {chart.scores.machine.correct}/{chart.scores.machine.total}</p>
+              <small>Seed 42. Direct chart images, without PDF retrieval. This sample does not establish a full benchmark score.</small></>}
+          </div>
+          <div className="metric-card">
+            <h3>Indic language checks</h3>
+            <p>{xlit ? <>IndicXlit greedy decoding matched {xlit.exact} of {xlit.total} hand-selected spellings across five scripts.</> : "No saved transliteration result."}</p>
+            <small>IndicTrans2 access and independent fluent-speaker review remain outstanding.</small>
+          </div>
+          <div className="metric-card">
+            <h3>Image-only table checks</h3>
+            {scan ? <><p>Whole-page OCR found all expected body tokens on {scan.baseline}/{scan.pages} generated scans. Cell crops bound the expected rows on {scan.bound}/{scan.pages}.</p>
+            <p>OCR pipeline {scan.passed}/{scan.total} checks. {verified && <>Patram NF4 verification {verified.passed}/{verified.total} checks.</>}</p></> : <p>No completed scan check.</p>}
+            <small>These fixtures contain one ruled grid per page. A separate budget pie image has paise labels but no visible category legend.</small>
           </div>
         </div>
 

@@ -85,7 +85,12 @@ def _export_demo_traces_and_images() -> None:
             c.service.ingest_pdf(col.id, pdf_bytes, "Annual_Report_Demo.pdf", title="Annual Report Demo")
             queries = [
                 ("lookup-en", "EN · Table Lookup", "en", "What was Punjab revenue in FY2025?"),
-                ("delta-hinglish", "Hinglish · 2-Page Delta", "hi-Latn", "Punjab ka revenue FY2024 se FY2025 tak kitna badha?"),
+                (
+                    "delta-hinglish",
+                    "Hinglish · 2-Page Delta",
+                    "hi-Latn",
+                    "Punjab ka revenue FY2024 se FY2025 tak kitna badha?",
+                ),
                 ("absent-nearmiss", "EN · Absent Near-Miss", "en", "What was Gujarat revenue in FY2025?"),
             ]
             traces = []
@@ -116,7 +121,9 @@ def _export_demo_traces_and_images() -> None:
             if not crop_saved:
                 crop = render_crop(pdf_bytes, 2, NormalizedBox(x0=0.1, y0=0.14, x1=0.72, y1=0.28), dpi=300)
                 (PUBLIC_ASSETS / "demo-table-crop.png").write_bytes(crop.png_bytes)
-            (WEB_DATA / "demoTraces.json").write_text(json.dumps(traces, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            (WEB_DATA / "demoTraces.json").write_text(
+                json.dumps(traces, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
         finally:
             c.repo.close()
 
@@ -135,10 +142,14 @@ def _export_static_docs() -> None:
                     "content": p.read_text(encoding="utf-8"),
                 }
             )
-    (WEB_DATA / "staticDocs.json").write_text(json.dumps({"docs": items}, ensure_ascii=False) + "\n", encoding="utf-8")
+    (WEB_DATA / "staticDocs.json").write_text(
+        json.dumps({"docs": items}, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
 
 def _export_static_eval() -> None:
+    from evaluation.summary import summary
+
     def load_opt(path: Path) -> object | None:
         if path.is_file():
             return json.loads(path.read_text(encoding="utf-8"))
@@ -152,12 +163,15 @@ def _export_static_eval() -> None:
             runs.append({"id": name.removesuffix(".json"), "filename": name, "summary": data})
     payload = {
         "measurements": measurements,
+        "experiments": summary(REPO_ROOT / "var" / "runs"),
         "runs": runs,
         "has_blind_qa_scores": False,
         "source_mode": "static_snapshot",
         "note": "Statically bundled snapshot of real local run artifacts. Official blind QA scores remain outstanding.",
     }
-    (WEB_DATA / "staticEval.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (WEB_DATA / "staticEval.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
 
 def main() -> None:

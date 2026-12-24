@@ -1,5 +1,6 @@
 FROM python:3.11-slim
 WORKDIR /app
+RUN pip install --no-cache-dir uv==0.12.5
 COPY pyproject.toml uv.lock* README.md LICENSE ./
 COPY packages/core packages/core
 COPY packages/visuals/registry packages/visuals/registry
@@ -11,5 +12,6 @@ COPY configs configs
 COPY docs docs
 COPY prompts prompts
 COPY db db
-RUN pip install --no-cache-dir ".[prod]"
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --extra prod --no-editable && .venv/bin/python -c "import kombu.transport.redis; from apps.worker.main import celery_app; assert celery_app is not None"
+ENV PATH="/app/.venv/bin:$PATH"
 CMD ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

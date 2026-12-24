@@ -13,7 +13,7 @@ describe("PATRAM QA frontend contracts & Recall-parity pages", () => {
   it("renders exact literal 'not found' neutrally with no citations on absent answers", () => {
     render(<ClaimList answer={{ answer: "not found", citations: [] }} onSelectCitation={() => {}} />);
     const el = screen.getByTestId("missing-answer");
-    expect(el.textContent).toContain("not found");
+    expect(el.textContent).toBe("not found");
     expect(screen.queryByRole("button", { name: /\[p\./ })).toBeNull();
   });
 
@@ -71,4 +71,13 @@ describe("PATRAM QA frontend contracts & Recall-parity pages", () => {
     expect(screen.getByText(/Bundled Static Snapshot/i)).toBeTruthy();
     expect(screen.getAllByText(/39\.30%/).length).toBeGreaterThanOrEqual(1);
   });
+});
+
+it("never substitutes a saved Punjab lookup for an unrelated question", () => {
+  render(<LandingPage onNavigate={vi.fn()} />);
+  const input = screen.getByRole("textbox", { name: /Ask a pre-recorded query/i });
+  fireEvent.change(input, {target: { value: "How many exports were there in 2024?" }});
+  fireEvent.click(screen.getByRole("button", {name: /Run pre-recorded demo/i}));
+  expect(screen.getByText(/No recording matches/i)).toBeTruthy();
+  expect(screen.queryByRole("region", {name: /Pre-recorded query result/i})).toBeNull();
 });

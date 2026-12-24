@@ -24,12 +24,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+chart = ["pyarrow==20.0.0"]
 nf4 = ["bitsandbytes==0.51.0"]
 media = ["playwright>=1.50,<2", "imageio-ffmpeg>=0.6,<1", "tesserocr>=2.8,<3"]
 storage-test = ["moto[s3]>=5,<6"]
 prod = [
+    "packaging>=24",
     "psycopg[binary]>=3.2,<4",
-    "redis>=5.1,<6",
+    "redis>=6.1,<7",
     "celery>=5.4,<6",
     "opensearch-py>=2.7,<3",
     "boto3>=1.35,<2",

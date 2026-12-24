@@ -94,7 +94,16 @@ export interface HealthReadyDTO {
   config_hash: string;
 }
 
+interface ScanCheck { pages: number; baseline: number; bound: number; passed: number; total: number }
+interface ChartScore { correct: number; total: number; relaxed: number }
 export interface RunsResponseDTO {
+  experiments?: {
+    finqa?: NonNullable<RunsResponseDTO["measurements"]>["retrieval"];
+    chart?: { scores: Record<"human" | "machine" | "combined", ChartScore> };
+    scan_native?: ScanCheck;
+    scan_local?: ScanCheck;
+    xlit?: { exact: number; total: number };
+  };
   measurements: {
     retrieval?: {
       dataset: string;

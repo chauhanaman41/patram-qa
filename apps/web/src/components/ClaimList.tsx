@@ -16,13 +16,7 @@ export function ClaimList({ answer, activeCitationId, onSelectCitation }: Props)
   if (answer.answer === "not found" && answer.citations.length === 0) {
     return (
       <div role="region" aria-label="Answer" className="not-found-box" data-testid="missing-answer">
-        <div style={{ marginBottom: 8 }}>
-          <StatusBadge status="not_found" label="not found" />
-        </div>
-        <div style={{ fontSize: "1.125rem", fontWeight: 600 }}>not found</div>
-        <div style={{ fontSize: "0.82rem", color: "var(--muted)", marginTop: 6 }}>
-          Abstention gate verified that no selected source contains complete supporting evidence for this constraint.
-        </div>
+        not found
       </div>
     );
   }
