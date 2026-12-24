@@ -7,9 +7,31 @@ from uuid import UUID
 from fastapi import APIRouter, File, Form, Header, Query, Request, Response, UploadFile
 
 from patram_qa.contracts.common import canonical_digest, new_uuid
+from patram_qa.contracts.errors import ApiError
 from patram_qa.contracts.events import Job, JobStage, JobState, OutboxEvent
 
 router = APIRouter(tags=["documents"])
+
+_UPLOAD_CHUNK_BYTES = 1024 * 1024
+
+
+async def read_upload_bounded(file: UploadFile, max_bytes: int, *, chunk_size: int = _UPLOAD_CHUNK_BYTES) -> bytes:
+    """Stream an upload in fixed chunks and abort with HTTP 413 before buffering oversized payloads."""
+    chunks: list[bytes] = []
+    total = 0
+    step = max(1, min(chunk_size, max_bytes + 1))
+    try:
+        while True:
+            chunk = await file.read(step)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > max_bytes:
+                raise ApiError(413, "file_too_large", f"PDF exceeds limit of {max_bytes} bytes")
+            chunks.append(chunk)
+        return b"".join(chunks)
+    finally:
+        await file.close()
 
 
 @router.post("/collections/{collection_id}/documents", status_code=202)
@@ -26,7 +48,7 @@ async def upload_document(
 ) -> dict[str, object]:
     c = request.app.state.container
     ws = c.settings.workspace_id
-    pdf_bytes = await file.read()
+    pdf_bytes = await read_upload_bounded(file, c.settings.ingest.max_file_bytes)
     idem_payload = {
         "collection_id": str(collection_id),
         "digest": canonical_digest(pdf_bytes),
@@ -105,9 +127,11 @@ def list_documents(
 @router.delete("/versions/{version_id}", status_code=202)
 def retire_document_version(version_id: UUID, request: Request) -> dict[str, object]:
     c = request.app.state.container
-    ver = c.repo.retire_version(c.settings.workspace_id, version_id)
+    ver, purge_keys = c.repo.retire_version_with_purge_plan(c.settings.workspace_id, version_id)
+    purged = sum(1 for key in purge_keys if c.objects.delete(key))
     return {
         "version_id": str(ver.id),
         "status": ver.status.value,
         "retired_at": ver.retired_at.isoformat() if ver.retired_at else None,
+        "purged_objects": purged,
     }

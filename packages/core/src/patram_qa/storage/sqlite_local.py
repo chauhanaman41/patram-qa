@@ -402,11 +402,24 @@ class LocalRepository:
 
     def retire_version(self, workspace_id: UUID, version_id: UUID) -> Version:
         """Immediately tombstone version, block reads, purge index chunks & invalidate derived answers."""
+        ver, _ = self.retire_version_with_purge_plan(workspace_id, version_id)
+        return ver
+
+    def retire_version_with_purge_plan(
+        self, workspace_id: UUID, version_id: UUID
+    ) -> tuple[Version, list[str]]:
+        """Tombstone version, remove dependent DB rows, and return object keys safe to purge."""
         ver = self.get_version(workspace_id, version_id, allow_retired=True)
         now = utc_now()
+        candidate_keys: set[str] = {ver.object_key} if ver.object_key else set()
         with self._lock:
             self._conn.execute("BEGIN")
             try:
+                page_rows = self._conn.execute(
+                    "SELECT pdf_index FROM pages WHERE version_id=?", (str(version_id),)
+                ).fetchall()
+                for pr in page_rows:
+                    candidate_keys.add(f"rendered/{version_id}/p{int(pr['pdf_index']):04d}.png")
                 self._conn.execute(
                     "UPDATE versions SET status=?, retired_at=?, updated_at=?, revision=revision+1 WHERE id=? AND workspace_id=?",
                     (
@@ -418,21 +431,47 @@ class LocalRepository:
                     ),
                 )
                 self._conn.execute("DELETE FROM chunks WHERE version_id=?", (str(version_id),))
-                # Invalidate answers referencing retired version
+                # Invalidate answers & exports referencing retired version
                 ans_rows = self._conn.execute(
                     "SELECT id, version_ids_json FROM answers WHERE workspace_id=?", (str(workspace_id),)
                 ).fetchall()
                 for ar in ans_rows:
                     vids = json.loads(ar["version_ids_json"])
                     if str(version_id) in vids:
+                        exp_rows = self._conn.execute(
+                            "SELECT object_key FROM exports WHERE answer_id=?", (ar["id"],)
+                        ).fetchall()
+                        for er in exp_rows:
+                            if er["object_key"]:
+                                candidate_keys.add(str(er["object_key"]))
                         self._conn.execute("DELETE FROM view_plans WHERE answer_id=?", (ar["id"],))
                         self._conn.execute("DELETE FROM exports WHERE answer_id=?", (ar["id"],))
                         self._conn.execute("DELETE FROM answers WHERE id=?", (ar["id"],))
+                # Catch any orphaned export rows referencing this version directly
+                direct_exports = self._conn.execute(
+                    "SELECT id, object_key, version_ids_json FROM exports WHERE workspace_id=?",
+                    (str(workspace_id),),
+                ).fetchall()
+                for er in direct_exports:
+                    if str(version_id) in json.loads(er["version_ids_json"]):
+                        if er["object_key"]:
+                            candidate_keys.add(str(er["object_key"]))
+                        self._conn.execute("DELETE FROM exports WHERE id=?", (er["id"],))
+                still_used: set[str] = set()
+                for lr in self._conn.execute(
+                    "SELECT object_key FROM versions WHERE status != ?", (VersionStatus.RETIRED.value,)
+                ).fetchall():
+                    if lr["object_key"]:
+                        still_used.add(str(lr["object_key"]))
+                for er in self._conn.execute("SELECT object_key FROM exports").fetchall():
+                    if er["object_key"]:
+                        still_used.add(str(er["object_key"]))
                 self._conn.commit()
             except Exception:
                 self._conn.rollback()
                 raise
-        return ver.model_copy(update={"status": VersionStatus.RETIRED, "retired_at": now})
+        purge_keys = sorted(k for k in candidate_keys if k and k not in still_used)
+        return ver.model_copy(update={"status": VersionStatus.RETIRED, "retired_at": now}), purge_keys
 
     @staticmethod
     def _row_to_version(r: sqlite3.Row) -> Version:

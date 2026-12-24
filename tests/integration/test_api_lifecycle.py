@@ -139,6 +139,105 @@ def test_full_api_lifecycle_and_retirement(tmp_path: Path) -> None:
 
     ret = client.delete(f"/v1/versions/{ver_id}")
     assert ret.status_code == 202
+    assert ret.json()["purged_objects"] >= 4
     assert client.get(f"/v1/versions/{ver_id}/pages/3").status_code == 404
     assert client.get(f"/v1/answers/{ans_id}").status_code == 404
     assert client.get(f"/v1/exports/{exp.json()['export_id']}").status_code == 404
+
+
+def test_oversized_upload_aborts_while_streaming_and_retire_respects_shared_objects(tmp_path: Path) -> None:
+    import asyncio
+    import io
+
+    from apps.api.routes.documents import read_upload_bounded
+
+    from patram_qa.contracts.errors import ApiError
+
+    class _CountingUpload:
+        def __init__(self, total_bytes: int) -> None:
+            self.remaining = total_bytes
+            self.read_bytes = 0
+            self.closed = False
+
+        async def read(self, size: int = -1) -> bytes:
+            if self.remaining <= 0:
+                return b""
+            n = self.remaining if size < 0 else min(size, self.remaining)
+            self.remaining -= n
+            self.read_bytes += n
+            return b"x" * n
+
+        async def close(self) -> None:
+            self.closed = True
+
+    fake = _CountingUpload(100_000)
+    try:
+        asyncio.run(read_upload_bounded(fake, max_bytes=1024, chunk_size=256))  # type: ignore[arg-type]
+        raise AssertionError("Expected 413 ApiError")
+    except ApiError as exc:
+        assert exc.status_code == 413 and exc.code == "file_too_large"
+    assert fake.closed is True
+    assert fake.read_bytes < 10_000, f"Read too much before rejecting: {fake.read_bytes}"
+
+    objects_dir = tmp_path / "objects"
+    container = build_container(
+        profile="local",
+        db_path=str(tmp_path / "safety.db"),
+        objects_dir=str(objects_dir),
+    )
+    container.settings.ingest.max_file_bytes = 2048
+    client = TestClient(create_app(container))
+    col1 = client.post("/v1/collections", json={"name": "Col1"}).json()["id"]
+    col2 = client.post("/v1/collections", json={"name": "Col2"}).json()["id"]
+    pdf = _make_annual_pdf()
+
+    # Reject oversized PDF over HTTP with 413 before ingest
+    big = client.post(
+        f"/v1/collections/{col1}/documents",
+        files={"file": ("big.pdf", io.BytesIO(pdf), "application/pdf")},
+    )
+    assert big.status_code == 413 and big.json()["error"]["code"] == "file_too_large"
+
+    # Raise limit and upload identical PDF bytes into two separate collections (shared SHA-256 object)
+    container.settings.ingest.max_file_bytes = 5_000_000
+    up1 = client.post(
+        f"/v1/collections/{col1}/documents",
+        files={"file": ("Annual.pdf", pdf, "application/pdf")},
+    )
+    up2 = client.post(
+        f"/v1/collections/{col2}/documents",
+        files={"file": ("Annual.pdf", pdf, "application/pdf")},
+    )
+    assert up1.status_code == 202 and up2.status_code == 202
+    v1_id = up1.json()["version_id"]
+    v2_id = up2.json()["version_id"]
+    ws = container.settings.workspace_id
+    shared_key = container.repo.get_version(ws, v1_id).object_key
+    assert container.repo.get_version(ws, v2_id).object_key == shared_key
+    assert container.objects.exists(shared_key) is True
+
+    # Create an answer + PDF export bound only to v1
+    ans_id = client.post(
+        f"/v1/collections/{col1}/questions",
+        json={"question": "What was Gujarat revenue in 2025?"},
+    ).json()["answer_id"]
+    exp_id = client.post(
+        f"/v1/answers/{ans_id}/exports",
+        json={"view_revision": 1, "format": "pdf", "include_evidence": True},
+    ).json()["export_id"]
+    exp_key = container.repo.get_export(ws, exp_id)["object_key"]
+    assert container.objects.exists(exp_key) is True
+
+    # Retire v1: rendered PNGs & unique export vanish, shared PDF stays because v2 is live
+    r1 = client.delete(f"/v1/versions/{v1_id}")
+    assert r1.status_code == 202
+    assert container.objects.exists(f"rendered/{v1_id}/p0000.png") is False
+    assert container.objects.exists(exp_key) is False
+    assert container.objects.exists(shared_key) is True
+
+    # Retire v2: rendered PNGs & now-unshared PDF vanish completely (zero orphaned files)
+    r2 = client.delete(f"/v1/versions/{v2_id}")
+    assert r2.status_code == 202
+    assert container.objects.exists(shared_key) is False
+    leftover = [p for p in objects_dir.rglob("*") if p.is_file()]
+    assert leftover == [], f"Orphaned objects remain: {leftover}"
