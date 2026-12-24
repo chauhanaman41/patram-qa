@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface Props {
   onNavigate: (path: string) => void;
@@ -6,6 +6,14 @@ interface Props {
 
 export function PillNavbar({ onNavigate }: Props) {
   const [openMenu, setOpenMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const go = (e: React.MouseEvent, path: string) => {
     if (path.startsWith("#")) return;
@@ -16,7 +24,7 @@ export function PillNavbar({ onNavigate }: Props) {
 
   return (
     <div className="pill-nav-wrap">
-      <header className="pill-nav" aria-label="Primary navigation">
+      <header className={`pill-nav ${scrolled ? "scrolled" : ""}`} aria-label="Primary navigation">
         <a href="/" className="pill-nav-brand" onClick={(e) => go(e, "/")}>
           <span className="brand-mark" aria-hidden="true">P</span>
           <span>Patram 1.5</span>
@@ -37,13 +45,17 @@ export function PillNavbar({ onNavigate }: Props) {
           </button>
           {openMenu && (
             <div className="mega-menu" role="menu">
-              <a href="/app/eval" role="menuitem" onClick={(e) => go(e, "/app/eval")}>
+              <a href="/get-started" role="menuitem" onClick={(e) => go(e, "/get-started")}>
+                <strong>Setup Guide</strong>
+                <span>Run FastAPI &amp; Patram 1.5 locally</span>
+              </a>
+              <a href="/eval" role="menuitem" onClick={(e) => go(e, "/eval")}>
                 <strong>Evaluation Audit</strong>
-                <span>Measured FinQA dev retrieval &amp; smoke proofs</span>
+                <span>Measured FinQA dev retrieval &amp; run snapshots</span>
               </a>
               <a href="/docs" role="menuitem" onClick={(e) => go(e, "/docs")}>
                 <strong>Documentation Portal</strong>
-                <span>Specs 01–12, build log &amp; release blockers</span>
+                <span>Bundled specs 01–12, build log &amp; limitations</span>
               </a>
               <a href="https://github.com/chauhanaman41/patram-qa" target="_blank" rel="noreferrer" role="menuitem">
                 <strong>GitHub Repository</strong>
@@ -52,7 +64,7 @@ export function PillNavbar({ onNavigate }: Props) {
             </div>
           )}
         </nav>
-        <a href="/app" className="btn-accent" onClick={(e) => go(e, "/app")}>
+        <a href="/get-started" className="btn-accent" onClick={(e) => go(e, "/get-started")}>
           Get Started →
         </a>
       </header>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { apiFetch, type DocDetailDTO, type DocMetaDTO } from "../api/client";
+import staticDocs from "../data/staticDocs.json";
+import type { DocDetailDTO } from "../api/client";
 import { ThemeToggle } from "../components/ThemeToggle";
 
 interface Props {
@@ -8,8 +9,23 @@ interface Props {
   onNavigate: (path: string) => void;
 }
 
+const BUNDLED_DOCS = staticDocs.docs as DocDetailDTO[];
+
 function slugify(h: string): string {
   return h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function renderInline(text: string): React.ReactNode {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, idx) =>
+    part.startsWith("`") && part.endsWith("`") ? (
+      <code key={idx} style={{ background: "var(--surface-hover)", padding: "1px 5px", borderRadius: 4, fontSize: "0.88em" }}>
+        {part.slice(1, -1)}
+      </code>
+    ) : (
+      part
+    ),
+  );
 }
 
 function renderMarkdown(md: string) {
@@ -32,13 +48,13 @@ function renderMarkdown(md: string) {
     }
     if (line.startsWith("### ")) {
       const txt = line.slice(4);
-      nodes.push(<h3 key={i} id={slugify(txt)}>{txt}</h3>);
+      nodes.push(<h3 key={i} id={slugify(txt)}>{renderInline(txt)}</h3>);
     } else if (line.startsWith("## ")) {
       const txt = line.slice(3);
-      nodes.push(<h2 key={i} id={slugify(txt)}>{txt}</h2>);
+      nodes.push(<h2 key={i} id={slugify(txt)}>{renderInline(txt)}</h2>);
     } else if (line.startsWith("# ")) {
       const txt = line.slice(2);
-      nodes.push(<h1 key={i} id={slugify(txt)}>{txt}</h1>);
+      nodes.push(<h1 key={i} id={slugify(txt)}>{renderInline(txt)}</h1>);
     } else if (line.startsWith("|")) {
       const rows: string[][] = [];
       while (i < lines.length && lines[i].startsWith("|")) {
@@ -49,8 +65,8 @@ function renderMarkdown(md: string) {
       if (rows.length > 0) {
         nodes.push(
           <table key={`tbl-${i}`}>
-            <thead><tr>{rows[0].map((c, ci) => <th key={ci}>{c}</th>)}</tr></thead>
-            <tbody>{rows.slice(1).map((r, ri) => <tr key={ri}>{r.map((c, ci) => <td key={ci}>{c}</td>)}</tr>)}</tbody>
+            <thead><tr>{rows[0].map((c, ci) => <th key={ci}>{renderInline(c)}</th>)}</tr></thead>
+            <tbody>{rows.slice(1).map((r, ri) => <tr key={ri}>{r.map((c, ci) => <td key={ci}>{renderInline(c)}</td>)}</tr>)}</tbody>
           </table>,
         );
       }
@@ -61,10 +77,10 @@ function renderMarkdown(md: string) {
         items.push(lines[i].trim().slice(2));
         i += 1;
       }
-      nodes.push(<ul key={`ul-${i}`}>{items.map((it, idx) => <li key={idx}>{it}</li>)}</ul>);
+      nodes.push(<ul key={`ul-${i}`}>{items.map((it, idx) => <li key={idx}>{renderInline(it)}</li>)}</ul>);
       continue;
     } else if (line.trim()) {
-      nodes.push(<p key={i}>{line}</p>);
+      nodes.push(<p key={i}>{renderInline(line)}</p>);
     }
     i += 1;
   }
@@ -72,11 +88,8 @@ function renderMarkdown(md: string) {
 }
 
 export function DocsPage({ theme, onToggleTheme, onNavigate }: Props) {
-  const [docs, setDocs] = useState<DocMetaDTO[]>([]);
-  const [activeSlug, setActiveSlug] = useState("overview");
-  const [detail, setDetail] = useState<DocDetailDTO | null>(null);
+  const [activeSlug, setActiveSlug] = useState(BUNDLED_DOCS[0]?.slug ?? "overview");
   const [search, setSearch] = useState("");
-  const [error, setError] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -90,30 +103,20 @@ export function DocsPage({ theme, onToggleTheme, onNavigate }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  useEffect(() => {
-    apiFetch<{ docs: DocMetaDTO[] }>("/v1/docs")
-      .then((res) => {
-        setDocs(res.docs);
-        if (res.docs.length > 0 && !res.docs.some((d) => d.slug === activeSlug)) {
-          setActiveSlug(res.docs[0].slug);
-        }
-      })
-      .catch((err) => setError(err instanceof Error ? err.message : "Docs API unavailable"));
-  }, []);
-
-  useEffect(() => {
-    if (!activeSlug) return;
-    apiFetch<DocDetailDTO>(`/v1/docs/${activeSlug}`)
-      .then(setDetail)
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load doc"));
-  }, [activeSlug]);
+  const detail = useMemo(
+    () => BUNDLED_DOCS.find((d) => d.slug === activeSlug) ?? BUNDLED_DOCS[0],
+    [activeSlug],
+  );
 
   const groups = useMemo(() => {
-    const filtered = docs.filter((d) => `${d.title} ${d.group}`.toLowerCase().includes(search.toLowerCase()));
-    const map = new Map<string, DocMetaDTO[]>();
+    const q = search.trim().toLowerCase();
+    const filtered = q
+      ? BUNDLED_DOCS.filter((d) => `${d.title} ${d.group} ${d.content}`.toLowerCase().includes(q))
+      : BUNDLED_DOCS;
+    const map = new Map<string, DocDetailDTO[]>();
     filtered.forEach((d) => map.set(d.group, [...(map.get(d.group) ?? []), d]));
     return [...map.entries()];
-  }, [docs, search]);
+  }, [search]);
 
   const headings = useMemo(() => {
     if (!detail) return [];
@@ -132,7 +135,8 @@ export function DocsPage({ theme, onToggleTheme, onNavigate }: Props) {
             <span>Patram 1.5 Docs</span>
           </a>
           <a href="/" className="btn-ghost" style={{ padding: "5px 10px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/"); }}>Home</a>
-          <a href="/app" className="btn-ghost" style={{ padding: "5px 10px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/app"); }}>Workbench</a>
+          <a href="/get-started" className="btn-ghost" style={{ padding: "5px 10px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/get-started"); }}>Setup Guide</a>
+          <a href="/eval" className="btn-ghost" style={{ padding: "5px 10px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/eval"); }}>Eval</a>
         </div>
         <div className="wb-topbar-group">
           <input
@@ -169,8 +173,10 @@ export function DocsPage({ theme, onToggleTheme, onNavigate }: Props) {
         </aside>
 
         <article className="docs-article">
-          {error && <p style={{ color: "var(--status-error)" }}>{error}</p>}
-          {detail ? renderMarkdown(detail.content) : !error && <p style={{ color: "var(--muted)" }}>Loading documentation…</p>}
+          <div style={{ marginBottom: 14 }}>
+            <span className="mini-badge">Statically bundled from repository docs/ · Zero API required</span>
+          </div>
+          {detail ? renderMarkdown(detail.content) : <p style={{ color: "var(--muted)" }}>No documentation matched your filter.</p>}
         </article>
 
         <aside className="docs-toc" aria-label="On this page">

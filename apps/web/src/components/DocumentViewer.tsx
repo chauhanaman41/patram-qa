@@ -31,9 +31,11 @@ export function DocumentViewer({ citation, allCitations, onSelect }: Props) {
   }
 
   const pageCites = allCitations.filter((c) => c.version_id === active.version_id && c.page === active.page);
-  const imgUrl = `/v1/versions/${active.version_id}/pages/${active.page}`;
+  const imgUrl = active.static_page_img ?? `/v1/versions/${active.version_id}/pages/${active.page}`;
   const [x0, y0, x1, y1] = active.box;
-  const cropUrl = `/v1/versions/${active.version_id}/pages/${active.page}/crop?x0=${x0.toFixed(4)}&y0=${y0.toFixed(4)}&x1=${x1.toFixed(4)}&y1=${y1.toFixed(4)}&dpi=300`;
+  const cropUrl =
+    active.static_crop_img ??
+    `/v1/versions/${active.version_id}/pages/${active.page}/crop?x0=${x0.toFixed(4)}&y0=${y0.toFixed(4)}&x1=${x1.toFixed(4)}&y1=${y1.toFixed(4)}&dpi=300`;
   const jsonTrace = JSON.stringify(active, null, 2);
 
   const copyJson = async () => {

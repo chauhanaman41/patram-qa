@@ -1,0 +1,226 @@
+[
+  {
+    "id": "lookup-en",
+    "label": "EN · Table Lookup",
+    "locale": "en",
+    "question": "What was Punjab revenue in FY2025?",
+    "source": "Pre-recorded local run on Annual_Report_Demo.pdf (native PyMuPDF reader)",
+    "answer": {
+      "status": "answered",
+      "answer": "Punjab Revenue FY2025: 58 (INR crore), 1. Excludes returns.",
+      "snapshot_id": "34305bf5-d99c-4c94-9d02-4b59b85c320f",
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Punjab Revenue FY2025: 58 (INR crore), 1. Excludes returns.",
+          "value": "58",
+          "unit": "INR crore",
+          "exactness": "exact",
+          "formula": {
+            "op": "lookup",
+            "args": [
+              "887ea320-0c38-4657-a01e-07911336a48d"
+            ],
+            "value": "58",
+            "unit": "INR crore",
+            "operand_ids": [
+              "887ea320-0c38-4657-a01e-07911336a48d"
+            ]
+          },
+          "citation_ids": [
+            "82eef3d3-1a9c-4bd3-885e-24abd622a9d2",
+            "9589d536-2bc3-49a8-b276-5d00c30dfeca"
+          ],
+          "warnings": []
+        }
+      ],
+      "citations": [
+        {
+          "id": "82eef3d3-1a9c-4bd3-885e-24abd622a9d2",
+          "version_id": "1ca4c7d3-46df-4b74-8838-5f41bfb01ad6",
+          "file": "Annual_Report_Demo.pdf",
+          "page": 3,
+          "folio": "1",
+          "box": [
+            0.11764705882352941,
+            0.15151515151515152,
+            0.6862745098039216,
+            0.2398989898989899
+          ],
+          "role": "value",
+          "quote": "Punjab 58",
+          "region_id": "09d176c2-a8d7-4adc-a0d5-c8741a285808",
+          "cell_id": "77c61da5-71e6-422a-a5c1-bf16992e6f80",
+          "static_page_img": "/assets/demo-page-3.png",
+          "static_crop_img": "/assets/demo-table-crop.png"
+        },
+        {
+          "id": "9589d536-2bc3-49a8-b276-5d00c30dfeca",
+          "version_id": "1ca4c7d3-46df-4b74-8838-5f41bfb01ad6",
+          "file": "Annual_Report_Demo.pdf",
+          "page": 3,
+          "folio": "1",
+          "box": [
+            0.11764705882352941,
+            0.8968750154129183,
+            0.24351466559117135,
+            0.912488609853417
+          ],
+          "role": "footnote",
+          "quote": "1. Excludes returns",
+          "region_id": "7a8015fd-73b6-4291-822c-1a5432760766",
+          "static_page_img": "/assets/demo-page-3.png",
+          "static_crop_img": "/assets/demo-table-crop.png"
+        }
+      ],
+      "dataset_id": "d556e47c-835a-4dd4-aa8a-eaac7bbefeaf",
+      "view": {
+        "id": 95,
+        "revision": 1,
+        "dataset_id": "d556e47c-835a-4dd4-aa8a-eaac7bbefeaf",
+        "mark_ids": [
+          "m1"
+        ],
+        "reason": "validated_binding"
+      }
+    }
+  },
+  {
+    "id": "delta-hinglish",
+    "label": "Hinglish · 2-Page Delta",
+    "locale": "hi-Latn",
+    "question": "Punjab ka revenue FY2024 se FY2025 tak kitna badha?",
+    "source": "Pre-recorded local run on Annual_Report_Demo.pdf (native PyMuPDF reader)",
+    "answer": {
+      "status": "answered",
+      "answer": "Punjab revenue changed by 16 INR crore from FY2024 (42) to FY2025 (58).",
+      "snapshot_id": "34305bf5-d99c-4c94-9d02-4b59b85c320f",
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Punjab revenue changed by 16 INR crore from FY2024 (42) to FY2025 (58).",
+          "value": "16",
+          "unit": "INR crore",
+          "exactness": "exact",
+          "formula": {
+            "op": "difference",
+            "args": [
+              "42",
+              "58"
+            ],
+            "value": "16",
+            "unit": "INR crore",
+            "operand_ids": [
+              "b414658a-7a7e-48c5-bb7e-bc2ecb133306",
+              "887ea320-0c38-4657-a01e-07911336a48d"
+            ]
+          },
+          "citation_ids": [
+            "41ecc05b-66a4-4bdf-8e29-d3de9de421f9",
+            "816d24f0-1850-4adb-85dd-25ae3440bab8",
+            "82eef3d3-1a9c-4bd3-885e-24abd622a9d2",
+            "9589d536-2bc3-49a8-b276-5d00c30dfeca"
+          ],
+          "warnings": []
+        }
+      ],
+      "citations": [
+        {
+          "id": "41ecc05b-66a4-4bdf-8e29-d3de9de421f9",
+          "version_id": "1ca4c7d3-46df-4b74-8838-5f41bfb01ad6",
+          "file": "Annual_Report_Demo.pdf",
+          "page": 2,
+          "box": [
+            0.11764705882352941,
+            0.15151515151515152,
+            0.6862745098039216,
+            0.2398989898989899
+          ],
+          "role": "value",
+          "quote": "Punjab 42",
+          "region_id": "ca97d1f7-1a47-4933-8e7b-f7dccc90a56f",
+          "cell_id": "98fc6b2c-c461-4ff8-88e2-cb840019d49f",
+          "static_page_img": "/assets/demo-page-2.png",
+          "static_crop_img": "/assets/demo-table-crop.png"
+        },
+        {
+          "id": "816d24f0-1850-4adb-85dd-25ae3440bab8",
+          "version_id": "1ca4c7d3-46df-4b74-8838-5f41bfb01ad6",
+          "file": "Annual_Report_Demo.pdf",
+          "page": 2,
+          "box": [
+            0.11764705882352941,
+            0.8968750154129183,
+            0.24351466559117135,
+            0.912488609853417
+          ],
+          "role": "footnote",
+          "quote": "1. Excludes returns",
+          "region_id": "6c875c00-aa1f-4b8f-a91b-671e7a22ef2b",
+          "static_page_img": "/assets/demo-page-2.png",
+          "static_crop_img": "/assets/demo-table-crop.png"
+        },
+        {
+          "id": "82eef3d3-1a9c-4bd3-885e-24abd622a9d2",
+          "version_id": "1ca4c7d3-46df-4b74-8838-5f41bfb01ad6",
+          "file": "Annual_Report_Demo.pdf",
+          "page": 3,
+          "folio": "1",
+          "box": [
+            0.11764705882352941,
+            0.15151515151515152,
+            0.6862745098039216,
+            0.2398989898989899
+          ],
+          "role": "value",
+          "quote": "Punjab 58",
+          "region_id": "09d176c2-a8d7-4adc-a0d5-c8741a285808",
+          "cell_id": "77c61da5-71e6-422a-a5c1-bf16992e6f80",
+          "static_page_img": "/assets/demo-page-3.png",
+          "static_crop_img": "/assets/demo-table-crop.png"
+        },
+        {
+          "id": "9589d536-2bc3-49a8-b276-5d00c30dfeca",
+          "version_id": "1ca4c7d3-46df-4b74-8838-5f41bfb01ad6",
+          "file": "Annual_Report_Demo.pdf",
+          "page": 3,
+          "folio": "1",
+          "box": [
+            0.11764705882352941,
+            0.8968750154129183,
+            0.24351466559117135,
+            0.912488609853417
+          ],
+          "role": "footnote",
+          "quote": "1. Excludes returns",
+          "region_id": "7a8015fd-73b6-4291-822c-1a5432760766",
+          "static_page_img": "/assets/demo-page-3.png",
+          "static_crop_img": "/assets/demo-table-crop.png"
+        }
+      ],
+      "dataset_id": "d035ace8-fa40-4f52-aa02-f1408baf30c1",
+      "view": {
+        "id": 17,
+        "revision": 1,
+        "dataset_id": "d035ace8-fa40-4f52-aa02-f1408baf30c1",
+        "mark_ids": [
+          "m1",
+          "m2"
+        ],
+        "reason": "validated_binding"
+      },
+      "localization_notice": "Neural translator unavailable for locale 'hi-Latn'; displaying verified English wording."
+    }
+  },
+  {
+    "id": "absent-nearmiss",
+    "label": "EN · Absent Near-Miss",
+    "locale": "en",
+    "question": "What was Gujarat revenue in FY2025?",
+    "source": "Pre-recorded local run on Annual_Report_Demo.pdf (native PyMuPDF reader)",
+    "answer": {
+      "answer": "not found",
+      "citations": []
+    }
+  }
+]

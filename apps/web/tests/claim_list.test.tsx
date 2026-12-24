@@ -1,9 +1,14 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ClaimList } from "../src/components/ClaimList";
+import { DocsPage } from "../src/pages/DocsPage";
+import { EvalPage } from "../src/pages/EvalPage";
+import { GetStartedPage } from "../src/pages/GetStartedPage";
 import { LandingPage } from "../src/pages/LandingPage";
 
-describe("DESIGN.md frontend contracts", () => {
+afterEach(cleanup);
+
+describe("Frontend contracts & static showcase pages", () => {
   it("renders exact literal 'not found' neutrally with no citations on absent answers", () => {
     render(<ClaimList answer={{ answer: "not found", citations: [] }} onSelectCitation={() => {}} />);
     const el = screen.getByTestId("missing-answer");
@@ -30,10 +35,33 @@ describe("DESIGN.md frontend contracts", () => {
     expect(onSelect.mock.calls[0][0].page).toBe(3);
   });
 
-  it("renders LandingPage with floating nav, Get Started CTA, and Docs link", () => {
+  it("routes LandingPage Get Started buttons to /get-started and runs inline pre-recorded sandbox", () => {
     const nav = vi.fn();
     render(<LandingPage onNavigate={nav} />);
-    expect(screen.getAllByText(/Get Started/i).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText(/Honest abstention beats plausible fiction/i)).toBeTruthy();
+    const ctas = screen.getAllByText(/Get Started/i);
+    expect(ctas.length).toBeGreaterThanOrEqual(2);
+    fireEvent.click(ctas[0]);
+    expect(nav).toHaveBeenCalledWith("/get-started");
+    fireEvent.click(screen.getByRole("button", { name: /Absent Near-Miss/i }));
+    const region = screen.getByRole("region", { name: /Pre-recorded query result/i });
+    expect(within(region).getByText('{"answer":"not found","citations":[]}')).toBeTruthy();
+  });
+
+  it("renders GetStartedPage with 5 steps and Back to Main Page navigation", () => {
+    const nav = vi.fn();
+    render(<GetStartedPage theme="dark" onToggleTheme={() => {}} onNavigate={nav} />);
+    expect(screen.getByText(/Step 01/i)).toBeTruthy();
+    expect(screen.getByText(/Step 05/i)).toBeTruthy();
+    fireEvent.click(screen.getByText(/Back to Main Page/i));
+    expect(nav).toHaveBeenCalledWith("/");
+  });
+
+  it("renders DocsPage and EvalPage from statically bundled data without API calls", () => {
+    render(<DocsPage theme="dark" onToggleTheme={() => {}} onNavigate={() => {}} />);
+    expect(screen.getByText(/Statically bundled from repository docs/i)).toBeTruthy();
+    cleanup();
+    render(<EvalPage theme="dark" onToggleTheme={() => {}} onNavigate={() => {}} />);
+    expect(screen.getByText(/Bundled Static Snapshot/i)).toBeTruthy();
+    expect(screen.getAllByText(/39\.30%/).length).toBeGreaterThanOrEqual(1);
   });
 });

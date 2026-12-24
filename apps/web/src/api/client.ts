@@ -10,6 +10,8 @@ export interface CitationDTO {
   region_id?: string;
   cell_id?: string;
   point_id?: string;
+  static_page_img?: string;
+  static_crop_img?: string;
 }
 
 export interface ClaimDTO {

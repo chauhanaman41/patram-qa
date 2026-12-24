@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import demoTracesRaw from "../data/demoTraces.json";
 import { PillNavbar } from "../components/PillNavbar";
 import { StatusBadge } from "../components/StatusBadge";
 
@@ -6,72 +7,137 @@ interface Props {
   onNavigate: (path: string) => void;
 }
 
-export function LandingPage({ onNavigate }: Props) {
-  const [previewQuery, setPreviewQuery] = useState("");
-  const [previewLang, setPreviewLang] = useState("auto");
-
-  const launchQuery = (e: React.FormEvent) => {
-    e.preventDefault();
-    const params = new URLSearchParams();
-    if (previewQuery.trim()) params.set("q", previewQuery.trim());
-    if (previewLang !== "auto") params.set("lang", previewLang);
-    const qs = params.toString();
-    onNavigate(qs ? `/app?${qs}` : "/app");
+interface DemoTrace {
+  id: string;
+  label: string;
+  locale: string;
+  question: string;
+  source: string;
+  answer: {
+    status?: string;
+    answer: string;
+    localization_notice?: string;
+    citations: { id: string; page: number; folio?: string | null; role: string; quote: string; box: number[]; static_page_img?: string; static_crop_img?: string }[];
   };
+}
+
+const TRACES = demoTracesRaw as DemoTrace[];
+
+const SYNC_TOKENS = [
+  { id: "entity", label: "Entity: Punjab" },
+  { id: "period", label: "Period: FY2025" },
+  { id: "value", label: "Value: 58" },
+  { id: "unit", label: "Unit: INR crore" },
+];
+
+export function LandingPage({ onNavigate }: Props) {
+  const [selectedTraceId, setSelectedTraceId] = useState<string>(TRACES[0].id);
+  const [queryInput, setQueryInput] = useState<string>(TRACES[0].question);
+  const [sandboxOpen, setSandboxOpen] = useState(false);
+  const [syncKey, setSyncKey] = useState<string>("value");
+  const [cropOpen, setCropOpen] = useState(true);
+  const [parallax, setParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+
+  const activeTrace = TRACES.find((t) => t.id === selectedTraceId) ?? TRACES[0];
+
+  useEffect(() => {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("in-view"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("in-view");
+        });
+      },
+      { threshold: 0.12 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const handleSandboxSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = queryInput.trim().toLowerCase();
+    if (q.includes("gujarat") || q.includes("absent")) {
+      setSelectedTraceId("absent-nearmiss");
+    } else if (q.includes("badha") || q.includes("delta") || q.includes("2024")) {
+      setSelectedTraceId("delta-hinglish");
+    } else {
+      setSelectedTraceId("lookup-en");
+    }
+    setSandboxOpen(true);
+  };
+
+  const chooseChip = (t: DemoTrace) => {
+    setSelectedTraceId(t.id);
+    setQueryInput(t.question);
+    setSandboxOpen(true);
+  };
+
+  const hlClass = (key: string) => `tok-hl ${syncKey === key ? "active" : ""}`;
 
   return (
     <div className="landing">
       <PillNavbar onNavigate={onNavigate} />
 
-      {/* 1. Hero Atmospheric Gradient */}
-      <section className="hero-band">
+      {/* 1. Hero Atmospheric Gradient + Interactive Visual Deck */}
+      <section
+        className="hero-band"
+        onMouseMove={(e) => {
+          const x = (e.clientX / window.innerWidth - 0.5) * 10;
+          const y = (e.clientY / window.innerHeight - 0.5) * 8;
+          setParallax({ x, y });
+        }}
+        onMouseLeave={() => setParallax({ x: 0, y: 0 })}
+      >
         <div className="container hero-grid">
           <div>
-            <div className="eyebrow">Multilingual Document Intelligence</div>
-            <h1 className="hero-h1">Ask English PDFs in any Indian language. Verify every claim.</h1>
+            <div className="eyebrow">Evidence-Grounded Document QA</div>
+            <h1 className="hero-h1">Ask English PDFs. Verify every claim down to the crop.</h1>
             <p className="hero-sub">
-              Powered by pinned BharatGen Patram 1.5 with high-DPI table &amp; chart crops, normalized bounding-box citations, 100 analytical views, and a deterministic <code>&quot;not found&quot;</code> abstention gate.
+              Built around pinned BharatGen Patram 1.5 (local NF4 baseline) with native PyMuPDF geometry, 300 DPI table crops, normalized bounding-box citations, and a deterministic <code>&quot;not found&quot;</code> abstention gate.
             </p>
             <div className="hero-actions">
-              <a href="/app" className="btn-accent" onClick={(e) => { e.preventDefault(); onNavigate("/app"); }}>
+              <a href="/get-started" className="btn-accent" onClick={(e) => { e.preventDefault(); onNavigate("/get-started"); }}>
                 Get Started →
               </a>
               <a href="/docs" className="hero-link" onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>
                 Read Docs
               </a>
+              <a href="/eval" className="hero-link" onClick={(e) => { e.preventDefault(); onNavigate("/eval"); }}>
+                View Measured Runs
+              </a>
             </div>
           </div>
 
-          <div className="preview-shell" aria-label="Workbench capability preview">
-            <div className="preview-head">
-              <span className="mono">patram-qa · /app</span>
-              <StatusBadge status="verified" label="Pinned Evidence Mode" />
-            </div>
-            <div className="preview-card">
-              <div>
-                <div style={{ fontWeight: 600, fontSize: "0.92rem" }}>Canonical Page Geometry</div>
-                <div style={{ color: "#9ca3af", fontSize: "0.78rem" }}>Physical page vs printed folio · 0/90/180/270° CropBox</div>
+          <div
+            className="hero-deck"
+            aria-label="Real artifact preview deck"
+            style={{ transform: `translate3d(${parallax.x.toFixed(1)}px, ${parallax.y.toFixed(1)}px, 0)` }}
+          >
+            <div className="hero-visual-card">
+              <div className="preview-head" style={{ marginBottom: 10 }}>
+                <span className="mono">Annual_Report_Demo.pdf · p.3 (folio 1)</span>
+                <StatusBadge status="verified" label="Real Local Artifact" />
               </div>
-              <span className="type-tag">PDF</span>
-            </div>
-            <div className="preview-card">
-              <div>
-                <div style={{ fontWeight: 600, fontSize: "0.92rem" }}>Header-Expanded Occupancy Grids</div>
-                <div style={{ color: "#9ca3af", fontSize: "0.78rem" }}>300 DPI padded crops · subtotal exclusion</div>
+              <div className="hero-thumb-row">
+                <div>
+                  <img src="/assets/demo-page-3.png" alt="Rendered PDF page 3 of Annual Report Demo" className="hero-thumb-img" />
+                  <div style={{ fontSize: "0.72rem", color: "#9ca3af", marginTop: 6 }}>120 DPI Whole-Page Overview</div>
+                </div>
+                <div>
+                  <img src="/assets/demo-table-crop.png" alt="300 DPI table crop of Punjab revenue FY2025" className="hero-thumb-img" style={{ borderColor: "#f2551d" }} />
+                  <div style={{ fontSize: "0.72rem", color: "#f2551d", marginTop: 6, fontWeight: 600 }}>300 DPI Padded Crop</div>
+                </div>
               </div>
-              <span className="type-tag">TABLE</span>
             </div>
-            <div className="preview-card">
+            <div className="hero-visual-card" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
               <div>
-                <div style={{ fontWeight: 600, fontSize: "0.92rem" }}>Calibrated Axis Uncertainty</div>
-                <div style={{ color: "#9ca3af", fontSize: "0.78rem" }}>Linear/log tick checks · legend &amp; footnote links</div>
-              </div>
-              <span className="type-tag">CHART</span>
-            </div>
-            <div className="preview-card" style={{ marginBottom: 0 }}>
-              <div>
-                <div style={{ fontWeight: 600, fontSize: "0.92rem" }}>Deterministic Abstention</div>
-                <div style={{ color: "#9ca3af", fontSize: "0.78rem" }}>Absent claims serialize literally as <code>not found</code></div>
+                <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>Deterministic Abstention Gate</div>
+                <div className="mono" style={{ fontSize: "0.76rem", color: "#9ca3af" }}>{`{"answer":"not found","citations":[]}`}</div>
               </div>
               <StatusBadge status="not_found" label="not found" />
             </div>
@@ -79,161 +145,241 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* 2. Trust / Formats Strip */}
-      <section className="trust-strip" aria-label="Supported languages and modalities">
+      {/* 2. Honest Capability Strip */}
+      <section className="trust-strip" aria-label="Verified capabilities and scope">
         <div className="trust-items">
-          <span>English PDFs</span>
-          <span>हिन्दी Hindi</span>
-          <span>తెలుగు Telugu</span>
-          <span>தமிழ் Tamil</span>
-          <span>বাংলা Bengali</span>
-          <span>मराठी Marathi</span>
-          <span>Tables &amp; Charts</span>
-          <span>100 Analytical Views</span>
+          <span>English PDFs (Native Geometry)</span>
+          <span>Patram 1.5 NF4 Local</span>
+          <span>300 DPI Crops</span>
+          <span>92 Active Analytical Views</span>
+          <span>FinQA Dev Retrieval Measured</span>
+          <span>Indic Translation Pending Gate</span>
         </div>
       </section>
 
       {/* 3. Core Capabilities (Light) */}
       <section className="band-light" id="features">
         <div className="container">
-          <h2 className="band-h2">Built so near-misses cannot masquerade as facts.</h2>
-          <p className="band-lead">
-            Every design choice prevents silent context loss: wrong fiscal years, detached footnotes, misread chart axes, and hallucinated answers on absent rows.
+          <h2 className="band-h2 reveal">Built so near-misses cannot masquerade as facts.</h2>
+          <p className="band-lead reveal">
+            Every design choice prevents silent context loss: wrong fiscal years, detached footnotes, misread table headers, and hallucinated answers on absent rows.
           </p>
           <div className="carousel-row">
-            <article className="cap-card">
+            <article className="cap-card reveal">
               <span className="step-num">01</span>
               <h3>Canonical JSON Parsing</h3>
               <p>Stores reading order, normalized polygons, merged cell spans, units, and printed folios losslessly for computation and audit.</p>
             </article>
-            <article className="cap-card">
+            <article className="cap-card reveal">
               <span className="step-num">02</span>
               <h3>Whole-Page + High-DPI Crops</h3>
-              <p>120 DPI overview preserves document scope while 300 DPI padded crops verify dense tables, superscripts, and chart legends.</p>
+              <p>120 DPI overview preserves document scope while 300 DPI padded crops verify dense tables, superscripts, and footnotes.</p>
             </article>
-            <article className="cap-card">
+            <article className="cap-card reveal">
               <span className="step-num">03</span>
-              <h3>Cross-Lingual Pivot Retrieval</h3>
-              <p>Protects codes, years, units, and negation across Hindi, Telugu, Tamil, Bengali, Marathi, Hinglish, Tanglish, and Tenglish.</p>
+              <h3>Protected Slot Retrieval</h3>
+              <p>Preserves exact codes, fiscal years, and units. Full Indic translation &amp; transliteration remain gated pending model access and human checks.</p>
             </article>
-            <article className="cap-card">
+            <article className="cap-card reveal">
               <span className="step-num">04</span>
               <h3>Deterministic Abstention Gate</h3>
-              <p>Hard slot checks precede statistical scoring. Absent answers emit exact <code>{`{"answer":"not found","citations":[]}`}</code>.</p>
+              <p>Hard entity, metric, and period checks run before output. Absent answers emit exact <code>{`{"answer":"not found","citations":[]}`}</code>.</p>
             </article>
           </div>
         </div>
       </section>
 
-      {/* 4. Interactive Query Preview (Light Subtle) */}
+      {/* 4. Inline Client-Side Interactive Demo Sandbox */}
       <section className="band-subtle">
         <div className="container">
-          <div className="query-showcase">
-            <div style={{ fontSize: "0.78rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#6b7280", marginBottom: 10 }}>
-              Launch into the live workbench
+          <div className="query-showcase reveal">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
+              <span style={{ fontSize: "0.78rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#6b7280" }}>
+                Interactive Pre-Recorded Demo Sandbox
+              </span>
+              <span className="mini-badge">No backend crash · Real local traces</span>
             </div>
-            <form className="query-bar-landing" onSubmit={launchQuery}>
+            <form className="query-bar-landing" onSubmit={handleSandboxSubmit}>
               <input
-                aria-label="Preview question"
-                placeholder="Ask in Hindi, Telugu, Tamil, or English… @documents"
-                value={previewQuery}
-                onChange={(e) => setPreviewQuery(e.target.value)}
+                aria-label="Try a pre-recorded query"
+                placeholder="Pick a preset below or press Ask →"
+                value={queryInput}
+                onChange={(e) => setQueryInput(e.target.value)}
               />
-              <select
-                aria-label="Query language"
-                value={previewLang}
-                onChange={(e) => setPreviewLang(e.target.value)}
-                style={{ border: "1px solid #e5e7eb", borderRadius: 9999, padding: "6px 12px", background: "#fff", color: "#111827", fontSize: "0.85rem" }}
-              >
-                <option value="auto">Auto</option>
-                <option value="en">EN</option>
-                <option value="hi">HI</option>
-                <option value="te">TE</option>
-                <option value="ta">TA</option>
-                <option value="bn">BN</option>
-                <option value="mr">MR</option>
-              </select>
               <button type="submit" className="btn-accent" style={{ padding: "8px 16px" }}>Ask →</button>
             </form>
-            <div style={{ fontSize: "0.78rem", color: "#6b7280", marginTop: 10 }}>
-              Runs strictly against uploaded PDFs in your active collection—zero mock or fabricated answers.
+            <div className="prompt-chips">
+              {TRACES.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`prompt-chip ${selectedTraceId === t.id && sandboxOpen ? "active" : ""}`}
+                  onClick={() => chooseChip(t)}
+                >
+                  {t.label}
+                </button>
+              ))}
             </div>
+
+            {sandboxOpen && (
+              <div className="sandbox-result" role="region" aria-label="Pre-recorded query result">
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+                  <StatusBadge
+                    status={activeTrace.answer.answer === "not found" ? "not_found" : "verified"}
+                    label={activeTrace.answer.answer === "not found" ? "not found" : "Pre-Recorded Verified Trace"}
+                  />
+                  <span style={{ fontSize: "0.74rem", color: "#6b7280" }}>{activeTrace.source}</span>
+                </div>
+                {activeTrace.answer.answer === "not found" ? (
+                  <div className="mono" style={{ fontSize: "0.86rem", color: "#374151" }}>
+                    {`{"answer":"not found","citations":[]}`}
+                  </div>
+                ) : (
+                  <>
+                    <div style={{ fontWeight: 600, fontSize: "1rem", marginBottom: 6 }}>{activeTrace.answer.answer}</div>
+                    {activeTrace.answer.localization_notice && (
+                      <div style={{ fontSize: "0.8rem", color: "#b45309", marginBottom: 6 }}>
+                        {activeTrace.answer.localization_notice}
+                      </div>
+                    )}
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                      {activeTrace.answer.citations.map((c) => (
+                        <button key={c.id} type="button" className="cite-pill" onClick={() => setCropOpen(true)}>
+                          [p. {c.page}{c.folio ? ` · #${c.folio}` : ""}] ({c.role})
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+                <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid #e5e7eb", fontSize: "0.84rem" }}>
+                  Want to run this on your own PDFs?{" "}
+                  <a href="/get-started" style={{ color: "#f2551d", fontWeight: 700, textDecoration: "none" }} onClick={(e) => { e.preventDefault(); onNavigate("/get-started"); }}>
+                    Set up locally →
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* 5A. Feature Deep-Dive — Light: Format Strategy */}
+      {/* 5A. Interactive 3-Projection Sync Tabs */}
       <section className="band-light" id="architecture">
         <div className="container">
-          <h2 className="band-h2">Three projections. One canonical truth.</h2>
-          <p className="band-lead">
-            Measured on 883 FinQA dev questions (9,177 supplied records): header-expanded rows improved complete top-5 retrieval from 270 to 347 hits (+8.72 pp, paired 95% CI [6.39, 11.18]).
+          <h2 className="band-h2 reveal">Three projections. One canonical truth.</h2>
+          <p className="band-lead reveal">
+            Measured on 883 FinQA dev questions (9,177 supplied records, retrieval only): header-expanded rows improved complete top-5 retrieval from 270 to 347 hits (+8.72 pp, paired 95% CI [6.39, 11.18]).
           </p>
+          <div className="proj-tabs" role="tablist" aria-label="Highlight linked field">
+            {SYNC_TOKENS.map((tok) => (
+              <button
+                key={tok.id}
+                type="button"
+                role="tab"
+                aria-selected={syncKey === tok.id}
+                className={`proj-tab ${syncKey === tok.id ? "active" : ""}`}
+                onClick={() => setSyncKey(tok.id)}
+                onMouseEnter={() => setSyncKey(tok.id)}
+              >
+                {tok.label}
+              </button>
+            ))}
+          </div>
           <div className="code-compare">
-            <div className="code-box">
+            <div className="code-box synced">
               <strong>Canonical JSON (Truth)</strong>
-              {`{\n  "cell_id": "c_03_02",\n  "header_path": ["FY2025", "Punjab"],\n  "decimal": "58",\n  "unit": "INR crore",\n  "page": 3, "folio": "1"\n}`}
+              <div>{`{`}</div>
+              <div>{`  "header_path": [`}<span className={hlClass("period")} onClick={() => setSyncKey("period")}>&quot;FY2025&quot;</span>, <span className={hlClass("entity")} onClick={() => setSyncKey("entity")}>&quot;Punjab&quot;</span>{`],`}</div>
+              <div>{`  "decimal": `}<span className={hlClass("value")} onClick={() => setSyncKey("value")}>&quot;58&quot;</span>{`,`}</div>
+              <div>{`  "unit": `}<span className={hlClass("unit")} onClick={() => setSyncKey("unit")}>&quot;INR crore&quot;</span>{`,`}</div>
+              <div>{`  "page": 3, "folio": "1"`}</div>
+              <div>{`}`}</div>
             </div>
-            <div className="code-box">
+            <div className="code-box synced">
               <strong>Semantic HTML (Inspect)</strong>
-              {`<table>\n  <tr><th scope="col">FY2025</th></tr>\n  <tr><td headers="h1">58</td></tr>\n</table>`}
+              <div>{`<table>`}</div>
+              <div>{`  <tr><th scope="col">`}<span className={hlClass("period")} onClick={() => setSyncKey("period")}>FY2025</span>{`</th></tr>`}</div>
+              <div>{`  <tr><td>`}<span className={hlClass("entity")} onClick={() => setSyncKey("entity")}>Punjab</span>{`</td><td data-unit="`}<span className={hlClass("unit")} onClick={() => setSyncKey("unit")}>INR crore</span>{`">`}<span className={hlClass("value")} onClick={() => setSyncKey("value")}>58</span>{`</td></tr>`}</div>
+              <div>{`</table>`}</div>
             </div>
-            <div className="code-box">
+            <div className="code-box synced">
               <strong>Header + Row (Search)</strong>
-              {`Annual Report | FY2025\nPunjab / Revenue: 58 (INR crore)\nExclusions: returns`}
+              <div>{`Annual Report | `}<span className={hlClass("period")} onClick={() => setSyncKey("period")}>FY2025</span></div>
+              <div><span className={hlClass("entity")} onClick={() => setSyncKey("entity")}>Punjab</span>{` / Revenue: `}<span className={hlClass("value")} onClick={() => setSyncKey("value")}>58</span>{` (`}<span className={hlClass("unit")} onClick={() => setSyncKey("unit")}>INR crore</span>{`)`}</div>
+              <div>{`Exclusions: returns`}</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5B. Feature Deep-Dive — Dark: Table & Chart Retrieval */}
+      {/* 5B. Interactive Citation-to-Crop Demo */}
       <section className="band-dark">
         <div className="container split-2">
-          <div>
-            <div className="eyebrow" style={{ color: "var(--color-accent)" }}>Table &amp; Chart Grounding</div>
-            <h2 className="band-h2" style={{ color: "#fff" }}>Every number keeps its header, unit, and footnote.</h2>
+          <div className="reveal">
+            <div className="eyebrow" style={{ color: "var(--color-accent)" }}>Table &amp; Citation Grounding</div>
+            <h2 className="band-h2" style={{ color: "#fff" }}>Click any pill to jump to the exact 300 DPI crop.</h2>
             <p style={{ color: "#9ca3af", fontSize: "1.02rem" }}>
-              High-DPI cropped views preserve merged column spans, nested tables, and chart legends. Click any citation pill in the workbench to jump straight to the exact bounding box.
+              High-DPI cropped views preserve merged column headers and footnotes. Toggle the real <code>Annual_Report_Demo.pdf</code> citation pill below to reveal the bbox overlay and zoomed crop.
             </p>
             <div style={{ marginTop: 18 }}>
-              <span className="cite-pill">[p. 3 · #1]</span>
-              <span style={{ color: "#9ca3af", fontSize: "0.88rem", marginLeft: 8 }}>Opens PDF page 3 (printed folio 1) with live 300 DPI crop</span>
+              <button
+                type="button"
+                className={`cite-pill ${cropOpen ? "active" : ""}`}
+                onClick={() => setCropOpen((v) => !v)}
+              >
+                [p. 3 · #1] {cropOpen ? "Hide BBox & Crop" : "Inspect BBox & Crop"}
+              </button>
             </div>
           </div>
-          <div className="code-box" style={{ fontSize: "0.82rem" }}>
-            <strong>Verified Difference Trace</strong>
-            {`{\n  "op": "difference",\n  "args": ["42", "58"],\n  "value": "16",\n  "unit": "INR crore",\n  "operands": ["PDF p.2 (FY2024)", "PDF p.3 (FY2025)"]\n}`}
+          <div className="crop-pair reveal">
+            <div className="viewer-frame">
+              <img src="/assets/demo-page-3.png" alt="Annual Report Demo PDF page 3" />
+              {cropOpen && (
+                <div
+                  className="bbox-primary"
+                  style={{ left: "11.76%", top: "15.15%", width: "56.86%", height: "8.84%" }}
+                  title="value: Punjab 58"
+                />
+              )}
+            </div>
+            {cropOpen && (
+              <div className="viewer-frame" style={{ borderColor: "#f2551d" }}>
+                <img src="/assets/demo-table-crop.png" alt="Zoomed 300 DPI crop of Punjab 58" />
+                <div style={{ padding: "8px 10px", background: "#181b21", color: "#e5e7eb", fontSize: "0.74rem" }} className="mono">
+                  300 DPI Crop · FY2025 · Punjab 58
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* 5C. Feature Deep-Dive — Dark: Cross-Lingual Flow */}
+      {/* 5C. Cross-Lingual Pipeline SVG */}
       <section className="band-dark" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
         <div className="container" style={{ textAlign: "center" }}>
-          <div className="eyebrow" style={{ color: "var(--color-accent)" }}>Cross-Lingual Grounding</div>
-          <h2 className="band-h2" style={{ color: "#fff" }}>Ask in your script. Ground in English evidence.</h2>
-          <div className="flow-diagram" style={{ marginTop: 32 }}>
-            <div className="flow-node">Indic / Code-Mixed Query</div>
-            <span style={{ color: "#9ca3af" }}>→</span>
-            <div className="flow-node">Protected Pivot + Exact Codes</div>
-            <span style={{ color: "#9ca3af" }}>→</span>
-            <div className="flow-node accent">English Evidence Gate</div>
-            <span style={{ color: "#9ca3af" }}>→</span>
-            <div className="flow-node">Cited Answer</div>
-          </div>
+          <div className="eyebrow" style={{ color: "var(--color-accent)" }}>Cross-Lingual Architecture</div>
+          <h2 className="band-h2" style={{ color: "#fff" }}>Protect codes and units before pivoting.</h2>
+          <p style={{ color: "#9ca3af", maxWidth: 640, margin: "0 auto 28px" }}>
+            Glossary-protected slot masking and exact-match English fallback are active today. Neural IndicTrans2 translation and IndicXlit transliteration remain pending gated model access and fluent-speaker evaluation.
+          </p>
+          <img
+            src="/assets/diagram-cross-lingual.svg"
+            alt="Cross-lingual pipeline diagram: Indic query to protected pivot to English evidence gate to cited answer"
+            style={{ width: "100%", maxWidth: 920, borderRadius: 18, display: "block", margin: "0 auto" }}
+          />
         </div>
       </section>
 
-      {/* 5D. Feature Deep-Dive — Light: Honest Abstention */}
+      {/* 5D. Honest Abstention */}
       <section className="band-light">
         <div className="container split-2">
-          <div>
+          <div className="reveal">
             <h2 className="band-h2">Honest abstention beats plausible fiction.</h2>
             <p style={{ color: "#4b5563", fontSize: "1.02rem" }}>
-              When you mutate only the state, fiscal year, unit, or qualifier to an absent target, the hard gate refuses to substitute a neighbor row. Abstentions are rendered neutrally—never disguised as crashes or fabricated figures.
+              When you mutate only the state, fiscal year, unit, or qualifier to an absent target, the hard gate refuses to substitute a neighbor row.
             </p>
           </div>
-          <div style={{ display: "grid", gap: 12 }}>
+          <div style={{ display: "grid", gap: 12 }} className="reveal">
             <div style={{ border: "1px solid #e5e7eb", borderRadius: 14, padding: 16, background: "#f9fafb" }}>
               <StatusBadge status="verified" label="Supported Match" />
               <div style={{ marginTop: 8, fontWeight: 600 }}>Punjab Revenue FY2025: 58 INR crore</div>
@@ -252,55 +398,24 @@ export function LandingPage({ onNavigate }: Props) {
       {/* 6. How It Works */}
       <section className="band-subtle" id="how-it-works">
         <div className="container">
-          <h2 className="band-h2">How it works</h2>
+          <h2 className="band-h2 reveal">How it works</h2>
           <div className="steps-grid" style={{ marginTop: 28 }}>
-            <div className="step-card">
-              <div className="step-num">01 INGEST</div>
-              <h3>Parse PDF</h3>
-              <p style={{ color: "#4b5563", fontSize: "0.9rem" }}>Validate signatures, render canonical CropBox pages, and extract high-DPI table/chart regions.</p>
-            </div>
-            <div className="step-card">
-              <div className="step-num">02 INDEX</div>
-              <h3>Hybrid Search</h3>
-              <p style={{ color: "#4b5563", fontSize: "0.9rem" }}>Store parent-child chunks, header-expanded rows, and exact identifier tokens under pinned snapshots.</p>
-            </div>
-            <div className="step-card">
-              <div className="step-num">03 ASK</div>
-              <h3>Cross-Lingual QA</h3>
-              <p style={{ color: "#4b5563", fontSize: "0.9rem" }}>Query in English, Indic scripts, or Hinglish/Tanglish/Tenglish with protected numbers and units.</p>
-            </div>
-            <div className="step-card">
-              <div className="step-num">04 VERIFY</div>
-              <h3>Inspect Citations</h3>
-              <p style={{ color: "#4b5563", fontSize: "0.9rem" }}>Click inline <code>[p. X]</code> pills to inspect bounding boxes, 300 DPI crops, JSON traces, or 100 views.</p>
-            </div>
+            <div className="step-card reveal"><div className="step-num">01 INGEST</div><h3>Parse PDF</h3><p style={{ color: "#4b5563", fontSize: "0.9rem" }}>Validate signatures, render canonical CropBox pages, and extract table/chart regions.</p></div>
+            <div className="step-card reveal"><div className="step-num">02 INDEX</div><h3>Hybrid Search</h3><p style={{ color: "#4b5563", fontSize: "0.9rem" }}>Store parent-child chunks, header-expanded rows, and exact identifier tokens under pinned snapshots.</p></div>
+            <div className="step-card reveal"><div className="step-num">03 ASK</div><h3>Grounded QA</h3><p style={{ color: "#4b5563", fontSize: "0.9rem" }}>Query with slot-protected codes, fiscal periods, and hard entity/metric gating.</p></div>
+            <div className="step-card reveal"><div className="step-num">04 VERIFY</div><h3>Inspect Citations</h3><p style={{ color: "#4b5563", fontSize: "0.9rem" }}>Click inline <code>[p. X]</code> pills to inspect bounding boxes, 300 DPI crops, JSON traces, or 92 active views.</p></div>
           </div>
         </div>
       </section>
 
-      {/* 7. Security & Ownership */}
-      <section className="band-light">
-        <div className="container split-2">
-          <div>
-            <h2 className="band-h2">Your documents stay auditable.</h2>
-            <p style={{ color: "#4b5563" }}>Local-first architecture keeps PDFs, prompts, and indexes inside your configured boundary with zero outbound telemetry.</p>
-          </div>
-          <div style={{ display: "grid", gap: 12 }}>
-            <div className="cap-card"><strong>Citation Traceability</strong><p>Every supported claim resolves to immutable version ID, physical page, folio, and bbox coordinates.</p></div>
-            <div className="cap-card"><strong>Exportable JSON / CSV / PDF</strong><p>Formula-sanitized CSVs, script-free SVGs, typed JSON bundles, and printable reports.</p></div>
-            <div className="cap-card"><strong>Zero-Hallucination Policy</strong><p>All release limitations, unverified models, and pending human audits are published openly in <code>/docs</code>.</p></div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Final CTA + Dark Footer */}
+      {/* 7. Final CTA + Dark Footer */}
       <section className="band-dark" style={{ textAlign: "center" }}>
         <div className="container">
-          <h2 className="band-h2" style={{ color: "#fff" }}>Ready to inspect real evidence?</h2>
+          <h2 className="band-h2" style={{ color: "#fff" }}>Ready to run Patram 1.5 locally?</h2>
           <p style={{ color: "#9ca3af", maxWidth: 540, margin: "0 auto 24px" }}>
-            Open the 3-pane workbench to upload PDFs, ask grounded questions, and verify every citation live.
+            Follow the interactive 5-step setup guide to launch FastAPI on your machine and query your own PDFs with zero fabricated results.
           </p>
-          <a href="/app" className="btn-accent" onClick={(e) => { e.preventDefault(); onNavigate("/app"); }}>
+          <a href="/get-started" className="btn-accent" onClick={(e) => { e.preventDefault(); onNavigate("/get-started"); }}>
             Get Started →
           </a>
         </div>
@@ -312,17 +427,17 @@ export function LandingPage({ onNavigate }: Props) {
             <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#f9fafb", fontWeight: 800, marginBottom: 10 }}>
               <span className="brand-mark">P</span> Patram 1.5
             </div>
-            <p style={{ fontSize: "0.84rem", margin: 0 }}>Evidence-grounded multilingual document intelligence built around BharatGen Patram 1.5.</p>
+            <p style={{ fontSize: "0.84rem", margin: 0 }}>Local-first, evidence-grounded document intelligence built around BharatGen Patram 1.5.</p>
           </div>
           <div className="footer-col">
             <h4>Product</h4>
+            <a href="/get-started" onClick={(e) => { e.preventDefault(); onNavigate("/get-started"); }}>Setup Guide</a>
             <a href="/app" onClick={(e) => { e.preventDefault(); onNavigate("/app"); }}>Workbench</a>
-            <a href="/app/eval" onClick={(e) => { e.preventDefault(); onNavigate("/app/eval"); }}>Evaluation Audit</a>
+            <a href="/eval" onClick={(e) => { e.preventDefault(); onNavigate("/eval"); }}>Evaluation Audit</a>
           </div>
           <div className="footer-col">
             <h4>Documentation</h4>
-            <a href="/docs" onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>Portal</a>
-            <a href="/docs" onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>API Reference</a>
+            <a href="/docs" onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>Bundled Docs</a>
           </div>
           <div className="footer-col">
             <h4>Resources</h4>
@@ -330,9 +445,9 @@ export function LandingPage({ onNavigate }: Props) {
             <a href="https://huggingface.co/bharatgenai/Patram1.5-7B" target="_blank" rel="noreferrer">Patram 1.5 Model</a>
           </div>
           <div className="footer-col">
-            <h4>System</h4>
-            <a href="/app/eval" onClick={(e) => { e.preventDefault(); onNavigate("/app/eval"); }}>Release Blockers</a>
-            <a href="/docs" onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>Build Log</a>
+            <h4>Transparency</h4>
+            <a href="/docs" onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>Limitations &amp; Blockers</a>
+            <a href="/eval" onClick={(e) => { e.preventDefault(); onNavigate("/eval"); }}>Measured Artifacts</a>
           </div>
         </div>
       </footer>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import demoTracesRaw from "../data/demoTraces.json";
 import {
   apiFetch,
   type AnswerDTO,
@@ -9,6 +10,8 @@ import {
   type VersionDTO,
   type ViewDescriptorDTO,
 } from "../api/client";
+
+const DEMO_TRACES = demoTracesRaw as { id: string; label: string; locale: string; question: string; source: string; answer: AnswerDTO }[];
 import { ClaimList } from "../components/ClaimList";
 import { DocumentViewer } from "../components/DocumentViewer";
 import { EvidenceModal } from "../components/EvidenceModal";
@@ -71,6 +74,16 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
       }
     } catch (err) {
       setBackendOffline(err instanceof Error ? err.message : "Backend API unreachable");
+      setThread(
+        DEMO_TRACES.map((t) => ({
+          id: `demo-${t.id}`,
+          question: t.question,
+          locale: t.locale,
+          answer: t.answer,
+        })),
+      );
+      setActiveAnswer(DEMO_TRACES[1].answer);
+      setActiveCite(DEMO_TRACES[1].answer.citations[0] ?? null);
     }
   };
 
@@ -286,7 +299,8 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
             <option value="bn">BN (বাংলা)</option>
             <option value="mr">MR (मराठी)</option>
           </select>
-          <a href="/app/eval" className="btn-ghost" style={{ padding: "5px 12px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/app/eval"); }}>Eval</a>
+          <a href="/get-started" className="btn-ghost" style={{ padding: "5px 12px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/get-started"); }}>Setup</a>
+          <a href="/eval" className="btn-ghost" style={{ padding: "5px 12px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/eval"); }}>Eval</a>
           <a href="/docs" className="btn-ghost" style={{ padding: "5px 12px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>Docs</a>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
@@ -372,22 +386,25 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
             </div>
             <div>
               {backendOffline ? (
-                <StatusBadge status="error" label="API Offline" />
+                <StatusBadge status="warning" label="Demo Mode (Offline)" />
               ) : health ? (
                 <StatusBadge status={health.patram_weights_present ? "verified" : "warning"} label={health.patram_weights_present ? `${health.storage_backend} · Ready` : "Weights Missing"} />
               ) : null}
             </div>
           </div>
 
+          {backendOffline && (
+            <div className="demo-banner" role="status">
+              <span>
+                <strong>Demo Mode — Run locally for live PDFs.</strong> Showing pre-recorded traces from <code>Annual_Report_Demo.pdf</code> (click any <code>[p. X]</code> pill to inspect bbox &amp; 300 DPI crop).
+              </span>
+              <a href="/get-started" className="btn-accent" style={{ padding: "5px 12px", fontSize: "0.78rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/get-started"); }}>
+                Set up locally →
+              </a>
+            </div>
+          )}
+
           <div className="wb-scroll">
-            {backendOffline && (
-              <div className="msg-card" style={{ borderColor: "rgba(239,68,68,0.4)" }}>
-                <StatusBadge status="error" label="Backend Unreachable" />
-                <p style={{ fontSize: "0.88rem", color: "var(--muted)", margin: "8px 0 0" }}>
-                  {backendOffline}. Start the FastAPI server with <code>.\scripts\start.ps1</code> or <code>uvicorn apps.api.main:app --port 8000</code>. No mock/fabricated responses are shown.
-                </p>
-              </div>
-            )}
 
             {thread.length === 0 && !backendOffline && (
               <div style={{ maxWidth: 560, margin: "48px auto", textAlign: "center", color: "var(--muted)" }}>

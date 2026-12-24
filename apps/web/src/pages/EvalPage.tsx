@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import staticEval from "../data/staticEval.json";
 import { apiFetch, type RunsResponseDTO } from "../api/client";
 import { StatusBadge } from "../components/StatusBadge";
 import { ThemeToggle } from "../components/ThemeToggle";
@@ -9,14 +10,30 @@ interface Props {
   onNavigate: (path: string) => void;
 }
 
+const STATIC_SNAPSHOT = staticEval as unknown as RunsResponseDTO;
+
 export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
-  const [data, setData] = useState<RunsResponseDTO | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [data, setData] = useState<RunsResponseDTO>(STATIC_SNAPSHOT);
+  const [mode, setMode] = useState<"static" | "live">("static");
 
   useEffect(() => {
+    let cancelled = false;
     apiFetch<RunsResponseDTO>("/v1/runs")
-      .then(setData)
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load evaluation runs"));
+      .then((live) => {
+        if (!cancelled) {
+          setData(live);
+          setMode("live");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setData(STATIC_SNAPSHOT);
+          setMode("static");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const ret = data?.measurements?.retrieval;
@@ -33,6 +50,7 @@ export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
           <span className="mini-badge">Evaluation Audit</span>
         </div>
         <div className="wb-topbar-group">
+          <a href="/get-started" className="btn-ghost" style={{ padding: "5px 12px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/get-started"); }}>Setup Guide</a>
           <a href="/app" className="btn-ghost" style={{ padding: "5px 12px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/app"); }}>Workbench</a>
           <a href="/docs" className="btn-ghost" style={{ padding: "5px 12px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>Docs</a>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
@@ -40,17 +58,18 @@ export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
       </header>
 
       <main className="eval-wrap">
-        <h1 style={{ fontSize: "2rem", letterSpacing: "-0.025em", margin: "0 0 8px" }}>Evaluation &amp; Slice Audit</h1>
-        <p style={{ color: "var(--muted)", maxWidth: 740, margin: "0 0 20px" }}>
-          Displays only real saved artifacts served from <code>/v1/runs</code>. Unmeasured benchmarks and human audits are explicitly marked outstanding—no fabricated numbers.
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 8 }}>
+          <h1 style={{ fontSize: "2rem", letterSpacing: "-0.025em", margin: 0 }}>Evaluation &amp; Slice Audit</h1>
+          <StatusBadge
+            status={mode === "live" ? "verified" : "warning"}
+            label={mode === "live" ? "Live /v1/runs" : "Bundled Static Snapshot"}
+          />
+        </div>
+        <p style={{ color: "var(--muted)", maxWidth: 760, margin: "0 0 20px" }}>
+          {mode === "live"
+            ? "Loaded live from your local FastAPI /v1/runs endpoint."
+            : "Loaded from statically bundled real run artifacts captured locally (zero API required). Unmeasured benchmarks and human audits remain explicitly marked outstanding—no fabricated numbers."}
         </p>
-
-        {error && (
-          <div className="metric-card">
-            <StatusBadge status="error" label="API Unavailable" />
-            <p style={{ color: "var(--muted)", marginTop: 8 }}>{error}</p>
-          </div>
-        )}
 
         {ret && (
           <>
@@ -77,7 +96,7 @@ export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
             </div>
 
             <div className="metric-card">
-              <h3 style={{ marginTop: 0 }}>Format Comparison (Supplied-Record Retrieval Only)</h3>
+              <h3 style={{ marginTop: 0 }}>Format Comparison (Supplied-Record Retrieval Only — Not QA Score)</h3>
               <table className="patram-companion-table">
                 <thead>
                   <tr><th>Projection</th><th>Complete @5</th><th>Complete Rate</th><th>Page Hit @5</th></tr>
@@ -99,19 +118,26 @@ export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
 
         <div className="metric-grid" style={{ marginTop: 20 }}>
           <div className="metric-card">
-            <StatusBadge status="warning" label={tr?.status ?? "No Training Run"} />
-            <h3 style={{ margin: "10px 0 6px" }}>LoRA Adapter Status</h3>
+            <StatusBadge status="warning" label="Deferred" />
+            <h3 style={{ margin: "10px 0 6px" }}>LoRA Training &amp; 6,000-Example Data</h3>
             <p style={{ fontSize: "0.88rem", color: "var(--muted)", margin: 0 }}>
               {tr
-                ? `${tr.precision.toUpperCase()} smoke only (${tr.examples} generated examples, ${tr.steps} steps, peak ${(tr.peak_bytes / 1e9).toFixed(2)} GB). No blind promotion.`
+                ? `${tr.precision.toUpperCase()} smoke only (${tr.examples} generated examples, ${tr.steps} steps, peak ${(tr.peak_bytes / 1e9).toFixed(2)} GB). Deferred pending base-model error analysis.`
                 : "No BF16 LoRA training run has been executed."}
             </p>
           </div>
           <div className="metric-card">
             <StatusBadge status="not_found" label="Outstanding" />
-            <h3 style={{ margin: "10px 0 6px" }}>Blind Multilingual Panel &amp; Official QA</h3>
+            <h3 style={{ margin: "10px 0 6px" }}>Held-Out FinQA Test, ChartQA &amp; Indic</h3>
             <p style={{ fontSize: "0.88rem", color: "var(--muted)", margin: 0 }}>
-              Official FinQA/DocVQA/MP-DocVQA/ChartQA QA scores, 300+/300+ calibration audit, and 3,240-query blind panel remain unmeasured.
+              FinQA test.json confirmation, ChartQA 200-item NF4 subset, scanned-table OCR tuning, and Indic translation/transliteration fluent-speaker checks remain open.
+            </p>
+          </div>
+          <div className="metric-card">
+            <StatusBadge status="warning" label="Known Failure" />
+            <h3 style={{ margin: "10px 0 6px" }}>OCR Table Body &amp; Pie Chart Diagnosis</h3>
+            <p style={{ fontSize: "0.88rem", color: "var(--muted)", margin: 0 }}>
+              Tesseract dropped table body rows on both control pages (0/2). <code>budget-pie-2025-26.png</code> contains only <code>[पै. p.]</code> numeric labels and no category legend in the image.
             </p>
           </div>
         </div>

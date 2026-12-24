@@ -1,0 +1,226 @@
+{
+  "measurements": {
+    "retrieval": {
+      "dataset": "FinQA dev",
+      "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+      "questions": 883,
+      "pages": 299,
+      "records": 9177,
+      "metric": "Pooled supplied-record retrieval only",
+      "scores": {
+        "row": {
+          "complete": 270,
+          "complete_at_5": 0.3057757644394111,
+          "page_at_5": 0.8086070215175538
+        },
+        "header_row": {
+          "complete": 347,
+          "complete_at_5": 0.3929784824462061,
+          "page_at_5": 0.8154020385050963
+        },
+        "markdown": {
+          "complete": 347,
+          "complete_at_5": 0.3929784824462061,
+          "page_at_5": 0.8154020385050963
+        },
+        "html": {
+          "complete": 277,
+          "complete_at_5": 0.31370328425821065,
+          "page_at_5": 0.7916194790486977
+        },
+        "json": {
+          "complete": 347,
+          "complete_at_5": 0.3929784824462061,
+          "page_at_5": 0.8154020385050963
+        }
+      },
+      "header_vs_row": {
+        "delta": 0.087203,
+        "ci_low": 0.063854,
+        "ci_high": 0.111786,
+        "families": 97,
+        "resamples": 10000,
+        "seed": 42
+      }
+    },
+    "training": {
+      "status": "synthetic_smoke_only",
+      "precision": "nf4",
+      "seed": 42,
+      "steps": 2,
+      "examples": 4,
+      "base_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "losses": [
+        1.7987329959869385,
+        1.795373797416687,
+        1.7815967798233032,
+        1.7355878353118896,
+        1.724051594734192,
+        1.7704648971557617,
+        1.7862237691879272,
+        1.7885304689407349
+      ],
+      "peak_bytes": 5909769728
+    },
+    "checks": {
+      "check-native-nf4": [
+        true,
+        true,
+        true
+      ],
+      "check-local-nf4": [
+        true,
+        true,
+        true
+      ],
+      "check-local-nf4-adapter": [
+        true,
+        true,
+        true
+      ]
+    },
+    "ocr_pages": [
+      2,
+      0
+    ]
+  },
+  "runs": [
+    {
+      "id": "docker-stack",
+      "filename": "docker-stack.json",
+      "summary": {
+        "redis": {
+          "status": "passed",
+          "port": 6380,
+          "response": "+PONG",
+          "roundtrip": true
+        },
+        "opensearch": {
+          "status": "passed",
+          "cluster_status": "green",
+          "bm25_hits": 1,
+          "knn_hits": 1,
+          "dimension": 1024
+        },
+        "postgres_16_and_seaweedfs_s3": {
+          "status": "passed",
+          "postgres_port": 5433,
+          "s3_endpoint": "http://127.0.0.1:9000",
+          "bucket": "patram-evidence",
+          "object_roundtrip_bytes": 3759,
+          "claims_persisted": 2,
+          "qa_checks": [
+            {
+              "question": "What was Punjab revenue in FY2025?",
+              "expected": "58",
+              "matched": true
+            },
+            {
+              "question": "Punjab ka revenue FY2024 se FY2025 tak kitna badha?",
+              "expected": "16",
+              "matched": true
+            },
+            {
+              "question": "What was Gujarat revenue in FY2025?",
+              "expected": "not found",
+              "matched": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ocr",
+      "filename": "ocr.json",
+      "summary": {
+        "fixture": "Annual_Report_Demo.pdf",
+        "metric": "token presence, not row binding",
+        "readings": [
+          {
+            "page": 2,
+            "method": "text",
+            "observed": "State Revenue FY2024 (INR crore)\nState\nRevenue FY2024\nPunjab\n42\n1. Excludes returns\n",
+            "missing": []
+          },
+          {
+            "page": 2,
+            "method": "tesseract",
+            "observed": "State Revenue FY2024 (INR crore)\n\n1. Excludes returns\n",
+            "missing": [
+              "punjab",
+              "42"
+            ]
+          },
+          {
+            "page": 3,
+            "method": "text",
+            "observed": "State Revenue FY2025 (INR crore)\nState\nRevenue FY2025\nPunjab\n58\n1. Excludes returns\n1\n",
+            "missing": []
+          },
+          {
+            "page": 3,
+            "method": "tesseract",
+            "observed": "State Revenue FY2025 (INR crore)\n\n1. Excludes returns\n",
+            "missing": [
+              "punjab",
+              "58"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "smoke-nf4",
+      "filename": "smoke-nf4.json",
+      "summary": [
+        {
+          "image": "lab-report.png",
+          "question": "Is the haemoglobin normal?",
+          "output": "Yes, the haemoglobin is normal.",
+          "precision": "nf4",
+          "adapter": null,
+          "input_tokens": 561,
+          "output_tokens": 10,
+          "seconds": 3.07,
+          "peak_bytes": 5813677056
+        },
+        {
+          "image": "uidai-form.png",
+          "question": "What is the applicant's date of birth?",
+          "output": "The form does not contain a filled‑in date of birth. The \"Date of Birth\" field (in the personal‑details section) is left blank, so no applicant date of birth is provided on this document.",
+          "precision": "nf4",
+          "adapter": null,
+          "input_tokens": 563,
+          "output_tokens": 45,
+          "seconds": 4.08,
+          "peak_bytes": 5815351808
+        },
+        {
+          "image": "budget-pie-2025-26.png",
+          "question": "Which category accounts for the largest share? Answer with its name and percentage only.",
+          "output": "24 [पै. पै.]",
+          "precision": "nf4",
+          "adapter": null,
+          "input_tokens": 561,
+          "output_tokens": 11,
+          "seconds": 1.82,
+          "peak_bytes": 5815351808
+        },
+        {
+          "image": "budget-glance.png",
+          "question": "What is the title of this table? Give only the title.",
+          "output": "Budget at a Glance",
+          "precision": "nf4",
+          "adapter": null,
+          "input_tokens": 567,
+          "output_tokens": 6,
+          "seconds": 1.47,
+          "peak_bytes": 5818706432
+        }
+      ]
+    }
+  ],
+  "has_blind_qa_scores": false,
+  "source_mode": "static_snapshot",
+  "note": "Statically bundled snapshot of real local run artifacts. Official blind QA scores remain outstanding."
+}
