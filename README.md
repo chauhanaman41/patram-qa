@@ -1,6 +1,14 @@
 # Patram 1.5 • Multi-document question answering
 
-**Documentation-only handoff.** The next coding agent builds the complete system from this specification. No software, trained weights, scored experiments or demo are delivered here. Examples and thresholds are design decisions. The challenge submission must contain measured results from the implementation.
+The local application runs Patram 1.5 in NF4 on a 6 GiB CUDA laptop with native PDF geometry and crop verification. For this checkout, run the following command from PowerShell and open [the app](http://127.0.0.1:8000/).
+
+```powershell
+.\scripts\start.ps1
+```
+
+[Two-page report](artifacts/public/submission/report.pdf) · [Captioned walkthrough](artifacts/public/submission/patram-walkthrough.mp4) · [Measurements](artifacts/public/submission/measurements.json) · [Reproduction](docs/operations.md) · [Build log](docs/build-log.md) · [Limitations](docs/limitations.md)
+
+The 883-question FinQA development experiment measured complete evidence retrieval at five. Adding headers moved the count from 270 to 347. The separate PDF and adapter checks used generated examples. No blind QA or training improvement is claimed. The numbered guides below describe the target specification. The build log records actual coverage.
 
 Start with [AGENTS.md](AGENTS.md). Use the following files as one specification.
 
