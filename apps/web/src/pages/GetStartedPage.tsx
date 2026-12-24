@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { BrandWordmark } from "../components/BrandWordmark";
 import { StatusBadge } from "../components/StatusBadge";
 import { ThemeToggle } from "../components/ThemeToggle";
 
@@ -211,8 +212,7 @@ export function GetStartedPage({ theme, onToggleTheme, onNavigate }: Props) {
       <header className="wb-topbar">
         <div className="wb-topbar-group">
           <a href="/" className="pill-nav-brand" style={{ color: "var(--text)" }} onClick={(e) => { e.preventDefault(); onNavigate("/"); }}>
-            <span className="brand-mark">P</span>
-            <span>Patram 1.5</span>
+            <BrandWordmark height={22} />
           </a>
           <span className="mini-badge">Local Setup Guide</span>
         </div>
@@ -243,7 +243,7 @@ export function GetStartedPage({ theme, onToggleTheme, onNavigate }: Props) {
         </div>
 
         {STEPS.map((s, idx) => {
-          const isReached = progress >= idx * 20;
+          const isReached = progress > idx * 20;
           const isFocused = activeStep === s.id || isReached;
           const textLeft = idx % 2 === 0;
           const contentCard = (

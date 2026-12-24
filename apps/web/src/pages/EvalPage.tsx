@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import staticEval from "../data/staticEval.json";
 import { apiFetch, type RunsResponseDTO } from "../api/client";
+import { BrandWordmark } from "../components/BrandWordmark";
 import { StatusBadge } from "../components/StatusBadge";
 import { ThemeToggle } from "../components/ThemeToggle";
 
@@ -44,8 +45,7 @@ export function EvalPage({ theme, onToggleTheme, onNavigate }: Props) {
       <header className="wb-topbar">
         <div className="wb-topbar-group">
           <a href="/" className="pill-nav-brand" style={{ color: "var(--text)" }} onClick={(e) => { e.preventDefault(); onNavigate("/"); }}>
-            <span className="brand-mark">P</span>
-            <span>Patram 1.5</span>
+            <BrandWordmark height={22} />
           </a>
           <span className="mini-badge">Evaluation Audit</span>
         </div>

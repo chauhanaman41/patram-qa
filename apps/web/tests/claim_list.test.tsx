@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ClaimList } from "../src/components/ClaimList";
+import { AboutPage } from "../src/pages/AboutPage";
 import { DocsPage } from "../src/pages/DocsPage";
 import { EvalPage } from "../src/pages/EvalPage";
 import { GetStartedPage } from "../src/pages/GetStartedPage";
@@ -8,7 +9,7 @@ import { LandingPage } from "../src/pages/LandingPage";
 
 afterEach(cleanup);
 
-describe("Frontend contracts & static showcase pages", () => {
+describe("PATRAM QA frontend contracts & Recall-parity pages", () => {
   it("renders exact literal 'not found' neutrally with no citations on absent answers", () => {
     render(<ClaimList answer={{ answer: "not found", citations: [] }} onSelectCitation={() => {}} />);
     const el = screen.getByTestId("missing-answer");
@@ -35,7 +36,7 @@ describe("Frontend contracts & static showcase pages", () => {
     expect(onSelect.mock.calls[0][0].page).toBe(3);
   });
 
-  it("routes LandingPage Get Started buttons to /get-started and runs inline pre-recorded sandbox", () => {
+  it("routes LandingPage Get Started buttons to /get-started, runs sandbox, and morphs EXTRACT card", () => {
     const nav = vi.fn();
     render(<LandingPage onNavigate={nav} />);
     const ctas = screen.getAllByText(/Get Started/i);
@@ -45,6 +46,8 @@ describe("Frontend contracts & static showcase pages", () => {
     fireEvent.click(screen.getByRole("button", { name: /Absent Near-Miss/i }));
     const region = screen.getByRole("region", { name: /Pre-recorded query result/i });
     expect(within(region).getByText('{"answer":"not found","citations":[]}')).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "EXTRACT" }));
+    expect(screen.getByText(/Verified Summary/i)).toBeTruthy();
   });
 
   it("renders GetStartedPage with 5 steps and Back to Main Page navigation", () => {
@@ -56,7 +59,10 @@ describe("Frontend contracts & static showcase pages", () => {
     expect(nav).toHaveBeenCalledWith("/");
   });
 
-  it("renders DocsPage and EvalPage from statically bundled data without API calls", () => {
+  it("renders AboutPage, DocsPage, and EvalPage cleanly without API calls", () => {
+    render(<AboutPage onNavigate={() => {}} />);
+    expect(screen.getByText(/Why we built PATRAM QA/i)).toBeTruthy();
+    cleanup();
     render(<DocsPage theme="dark" onToggleTheme={() => {}} onNavigate={() => {}} />);
     expect(screen.getByText(/Statically bundled from repository docs/i)).toBeTruthy();
     cleanup();

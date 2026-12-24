@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import staticDocs from "../data/staticDocs.json";
 import type { DocDetailDTO } from "../api/client";
+import { BrandWordmark } from "../components/BrandWordmark";
 import { ThemeToggle } from "../components/ThemeToggle";
 
 interface Props {
@@ -15,17 +16,35 @@ function slugify(h: string): string {
   return h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+const GITHUB_BLOB = "https://github.com/chauhanaman41/patram-qa/blob/main/";
+
 function renderInline(text: string): React.ReactNode {
-  const parts = text.split(/(`[^`]+`)/g);
-  return parts.map((part, idx) =>
-    part.startsWith("`") && part.endsWith("`") ? (
-      <code key={idx} style={{ background: "var(--surface-hover)", padding: "1px 5px", borderRadius: 4, fontSize: "0.88em" }}>
-        {part.slice(1, -1)}
-      </code>
-    ) : (
-      part
-    ),
-  );
+  const tokenRe = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
+  const parts = text.split(tokenRe);
+  return parts.map((part, idx) => {
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code key={idx} style={{ background: "var(--surface-hover)", padding: "1px 5px", borderRadius: 4, fontSize: "0.88em" }}>
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={idx}>{part.slice(2, -2)}</strong>;
+    }
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (m) {
+      const label = m[1];
+      const href = m[2];
+      const resolved = /^https?:\/\//.test(href) ? href : `${GITHUB_BLOB}${href.replace(/^\.\//, "")}`;
+      return (
+        <a key={idx} href={resolved} target="_blank" rel="noreferrer" style={{ color: "var(--color-accent)", textDecoration: "none", borderBottom: "1px solid rgba(242,85,29,0.35)" }}>
+          {label}
+        </a>
+      );
+    }
+    return part;
+  });
 }
 
 function renderMarkdown(md: string) {
@@ -131,8 +150,7 @@ export function DocsPage({ theme, onToggleTheme, onNavigate }: Props) {
       <header className="wb-topbar">
         <div className="wb-topbar-group">
           <a href="/" className="pill-nav-brand" style={{ color: "var(--text)" }} onClick={(e) => { e.preventDefault(); onNavigate("/"); }}>
-            <span className="brand-mark">P</span>
-            <span>Patram 1.5 Docs</span>
+            <BrandWordmark height={22} />
           </a>
           <a href="/" className="btn-ghost" style={{ padding: "5px 10px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/"); }}>Home</a>
           <a href="/get-started" className="btn-ghost" style={{ padding: "5px 10px", fontSize: "0.8rem" }} onClick={(e) => { e.preventDefault(); onNavigate("/get-started"); }}>Setup Guide</a>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AboutPage } from "./pages/AboutPage";
 import { DocsPage } from "./pages/DocsPage";
 import { EvalPage } from "./pages/EvalPage";
 import { GetStartedPage } from "./pages/GetStartedPage";
@@ -27,6 +28,9 @@ export function App() {
 
   const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 
+  if (path.startsWith("/about")) {
+    return <AboutPage onNavigate={navigate} />;
+  }
   if (path.startsWith("/get-started")) {
     return <GetStartedPage theme={theme} onToggleTheme={toggleTheme} onNavigate={navigate} />;
   }

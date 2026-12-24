@@ -12,6 +12,7 @@ import {
 } from "../api/client";
 
 const DEMO_TRACES = demoTracesRaw as { id: string; label: string; locale: string; question: string; source: string; answer: AnswerDTO }[];
+import { BrandWordmark } from "../components/BrandWordmark";
 import { ClaimList } from "../components/ClaimList";
 import { DocumentViewer } from "../components/DocumentViewer";
 import { EvidenceModal } from "../components/EvidenceModal";
@@ -257,8 +258,7 @@ export function WorkbenchPage({ theme, onToggleTheme, onNavigate }: Props) {
       <header className="wb-topbar">
         <div className="wb-topbar-group">
           <a href="/" className="pill-nav-brand" style={{ color: "var(--text)" }} onClick={(e) => { e.preventDefault(); onNavigate("/"); }}>
-            <span className="brand-mark">P</span>
-            <span>Patram 1.5</span>
+            <BrandWordmark height={22} />
           </a>
           <select
             aria-label="Workspace collection"

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <rect width="480" height="320" fill="#171A21"/>
+  <rect x="26" y="26" width="428" height="268" rx="14" fill="#0F1115" stroke="rgba(255,255,255,0.12)"/>
+  <text x="52" y="68" fill="#F2551D" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="0.08em">PROTECTED SLOT PIVOT</text>
+  <text x="52" y="114" fill="#FFFFFF" font-family="Noto Sans Devanagari, Inter, sans-serif" font-size="22" font-weight="600">पंजाब FY2025 राजस्व?</text>
+  <rect x="52" y="138" width="376" height="44" rx="10" fill="#1D222D" stroke="rgba(242,85,29,0.4)"/>
+  <text x="68" y="165" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="13">entity=Punjab · period=FY2025 · unit=INR Cr</text>
+  <path d="M240 186 L240 212" stroke="#F2551D" stroke-width="2"/>
+  <rect x="52" y="216" width="376" height="48" rx="10" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
+  <text x="68" y="245" fill="#10B981" font-family="Inter, sans-serif" font-size="13" font-weight="600">Indic translation models gated (HTTP 403)</text>
+</svg>
