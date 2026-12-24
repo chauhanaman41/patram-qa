@@ -92,11 +92,25 @@ def test_full_api_lifecycle_and_retirement(tmp_path: Path) -> None:
     sse = client.get(f"/v1/jobs/{job_id}/events")
     assert sse.status_code == 200 and "event: progress" in sse.text
 
-    # Page image endpoint with transform metadata
+    # Page image & 300-DPI crop endpoints with transform metadata
     img = client.get(f"/v1/versions/{ver_id}/pages/3")
     assert img.status_code == 200 and img.headers["content-type"] == "image/png"
     assert "X-Page-Transform" in img.headers
+    crop = client.get(f"/v1/versions/{ver_id}/pages/3/crop?x0=0.1&y0=0.2&x1=0.6&y1=0.35&dpi=300")
+    assert crop.status_code == 200 and crop.headers["content-type"] == "image/png"
+    assert "X-Crop-Transform" in crop.headers
+    assert client.get(f"/v1/versions/{ver_id}/pages/3/crop?x0=0.6&y0=0.2&x1=0.1&y1=0.35").status_code == 400
     assert client.get(f"/v1/versions/{ver_id}/pages/99").status_code == 404
+
+    # Runs & docs endpoints backed by real repo files; API 404s stay JSON 404
+    runs_resp = client.get("/v1/runs")
+    assert runs_resp.status_code == 200 and runs_resp.json()["has_blind_qa_scores"] is False
+    docs_resp = client.get("/v1/docs")
+    assert docs_resp.status_code == 200 and len(docs_resp.json()["docs"]) >= 10
+    doc_detail = client.get("/v1/docs/01-product")
+    assert doc_detail.status_code == 200 and len(doc_detail.json()["content"]) > 100
+    assert client.get("/v1/docs/not-a-doc").status_code == 404
+    assert client.get("/v1/does-not-exist").status_code == 404
 
     # Absent question -> EXACT literal {"answer": "not found", "citations": []}
     q_miss = client.post(

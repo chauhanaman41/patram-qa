@@ -884,6 +884,73 @@
         ]
       }
     },
+    "/v1/docs": {
+      "get": {
+        "operationId": "list_docs_v1_docs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Docs V1 Docs Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Docs",
+        "tags": [
+          "docs"
+        ]
+      }
+    },
+    "/v1/docs/{slug}": {
+      "get": {
+        "operationId": "get_doc_v1_docs__slug__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Doc V1 Docs  Slug  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Doc",
+        "tags": [
+          "docs"
+        ]
+      }
+    },
     "/v1/exports/{export_id}": {
       "get": {
         "operationId": "download_export_v1_exports__export_id__get",
@@ -1164,6 +1231,30 @@
         ]
       }
     },
+    "/v1/runs": {
+      "get": {
+        "description": "Return actual saved evaluation and smoke-check JSON artifacts from disk.",
+        "operationId": "list_runs_v1_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Runs V1 Runs Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Runs",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
     "/v1/runs/finqa": {
       "get": {
         "description": "Expose aggregate metrics only.",
@@ -1290,6 +1381,113 @@
           }
         },
         "summary": "Get Page Image",
+        "tags": [
+          "sources"
+        ]
+      }
+    },
+    "/v1/versions/{version_id}/pages/{page_number}/crop": {
+      "get": {
+        "description": "Render an authorized high-DPI padded crop directly from the stored PDF object bytes.",
+        "operationId": "get_page_crop_v1_versions__version_id__pages__page_number__crop_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "page_number",
+            "required": true,
+            "schema": {
+              "title": "Page Number",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "x0",
+            "required": true,
+            "schema": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "X0",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "y0",
+            "required": true,
+            "schema": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Y0",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "x1",
+            "required": true,
+            "schema": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "X1",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "y1",
+            "required": true,
+            "schema": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Y1",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dpi",
+            "required": false,
+            "schema": {
+              "default": 300,
+              "maximum": 400,
+              "minimum": 72,
+              "title": "Dpi",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Page Crop",
         "tags": [
           "sources"
         ]

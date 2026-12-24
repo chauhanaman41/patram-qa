@@ -1,0 +1,61 @@
+import { useState } from "react";
+
+interface Props {
+  onNavigate: (path: string) => void;
+}
+
+export function PillNavbar({ onNavigate }: Props) {
+  const [openMenu, setOpenMenu] = useState(false);
+
+  const go = (e: React.MouseEvent, path: string) => {
+    if (path.startsWith("#")) return;
+    e.preventDefault();
+    setOpenMenu(false);
+    onNavigate(path);
+  };
+
+  return (
+    <div className="pill-nav-wrap">
+      <header className="pill-nav" aria-label="Primary navigation">
+        <a href="/" className="pill-nav-brand" onClick={(e) => go(e, "/")}>
+          <span className="brand-mark" aria-hidden="true">P</span>
+          <span>Patram 1.5</span>
+        </a>
+        <nav className="pill-nav-links" aria-label="Sections">
+          <a href="#how-it-works" className="pill-link">How It Works</a>
+          <a href="#features" className="pill-link">Features</a>
+          <a href="#architecture" className="pill-link">Architecture</a>
+          <a href="/docs" className="pill-link" onClick={(e) => go(e, "/docs")}>Docs</a>
+          <button
+            type="button"
+            className="pill-link"
+            aria-expanded={openMenu}
+            aria-haspopup="menu"
+            onClick={() => setOpenMenu((v) => !v)}
+          >
+            Resources ▾
+          </button>
+          {openMenu && (
+            <div className="mega-menu" role="menu">
+              <a href="/app/eval" role="menuitem" onClick={(e) => go(e, "/app/eval")}>
+                <strong>Evaluation Audit</strong>
+                <span>Measured FinQA dev retrieval &amp; smoke proofs</span>
+              </a>
+              <a href="/docs" role="menuitem" onClick={(e) => go(e, "/docs")}>
+                <strong>Documentation Portal</strong>
+                <span>Specs 01–12, build log &amp; release blockers</span>
+              </a>
+              <a href="https://github.com/chauhanaman41/patram-qa" target="_blank" rel="noreferrer" role="menuitem">
+                <strong>GitHub Repository</strong>
+                <span>chauhanaman41/patram-qa</span>
+              </a>
+            </div>
+          )}
+        </nav>
+        <a href="/app" className="btn-accent" onClick={(e) => go(e, "/app")}>
+          Get Started →
+        </a>
+      </header>
+    </div>
+  );
+}
