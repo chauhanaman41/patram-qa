@@ -1,7 +1,9 @@
 {
   "view_id": 84,
   "renderer": "geo.hexbin_map",
-  "must_render_svg_or_html": true,
+  "must_render_svg_or_html": false,
   "must_reject_invalid": true,
-  "oracle_family": "geo"
+  "oracle_family": "geo",
+  "eligible": false,
+  "unavailable_reason": "Authoritative India boundary asset required (non-conforming Natural Earth basemap removed)."
 }

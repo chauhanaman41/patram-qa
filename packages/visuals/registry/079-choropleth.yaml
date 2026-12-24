@@ -21,3 +21,5 @@ export_formats:
 - json
 - pdf
 fixture_id: 079
+unavailable_reason: Authoritative India boundary asset required (non-conforming Natural
+  Earth basemap removed).

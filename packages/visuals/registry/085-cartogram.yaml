@@ -19,3 +19,4 @@ export_formats:
 - json
 - pdf
 fixture_id: 085
+unavailable_reason: Placeholder geo renderer disabled pending real geometry implementation.

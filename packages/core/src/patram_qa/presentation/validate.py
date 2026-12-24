@@ -15,6 +15,9 @@ def validate_view_eligibility(
 ) -> tuple[bool, list[str]]:
     params = parameters or {}
     missing: list[str] = []
+    unavailable_reason = spec.get("unavailable_reason")
+    if unavailable_reason:
+        return False, [str(unavailable_reason)]
     present_roles = {f.role.value for f in dataset.fields}
     if present_roles.intersection({"entity", "time", "category"}):
         present_roles.add("dimension")

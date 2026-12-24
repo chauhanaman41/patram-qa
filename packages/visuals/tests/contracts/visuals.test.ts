@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { RENDERER_MAP, renderView } from "../../src/index.js";
 
 const FIXTURE_ROOT = resolve(import.meta.dirname, "../../fixtures");
+const DISABLED_GEO_IDS = new Set([79, 80, 81, 82, 83, 84, 85, 86]);
 
 describe("100-view visualization engine", () => {
   it("binds all 100 consecutive IDs 1..100 with zero gaps or duplicates", () => {
@@ -17,6 +18,22 @@ describe("100-view visualization engine", () => {
 
   for (let id = 1; id <= 100; id += 1) {
     const pad = String(id).padStart(3, "0");
+    if (DISABLED_GEO_IDS.has(id)) {
+      it(`disables view ${pad} with an explicit unavailability reason`, () => {
+        const valid = JSON.parse(readFileSync(resolve(FIXTURE_ROOT, pad, "valid.json"), "utf8"));
+        const expected = JSON.parse(readFileSync(resolve(FIXTURE_ROOT, pad, "expected.json"), "utf8"));
+        expect(expected.eligible).toBe(false);
+        expect(() =>
+          renderView({
+            viewId: id,
+            renderer: valid.renderer,
+            rows: valid.rows,
+            parameters: valid.parameters,
+          }),
+        ).toThrow(/View unavailable:/);
+      });
+      continue;
+    }
     it(`renders view ${pad} positive fixture and rejects invalid empty fixture`, () => {
       const valid = JSON.parse(readFileSync(resolve(FIXTURE_ROOT, pad, "valid.json"), "utf8"));
       const invalid = JSON.parse(readFileSync(resolve(FIXTURE_ROOT, pad, "invalid.json"), "utf8"));
