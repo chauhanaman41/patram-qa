@@ -1,5 +1,23 @@
 # Build log · 24 December 2026
 
+## Follow-up validation at bda3cce
+
+This section supersedes the earlier status tables. The working base was 77a45f9, three commits beyond the supplied handoff. No remote history or deployment was changed. See [decision 0007](decisions/0007-held-out-and-scans.md), the [operations runbook](operations.md) and [release boundaries](limitations.md).
+
+|Milestones|Observed result|Evidence and limits|
+|---|---|---|
+|M1, M12|Docker backing services passed, including real PostgreSQL 16 and SeaweedFS round trip (3,759 bytes), Redis SET/GET, OpenSearch BM25 and k-NN hits. The CPU API, Nginx and worker ran on loopback. A Redis transport version conflict and missing packaging dependency were fixed. The worker verified the same snapshot with 16 chunks without a swap.|scripts.verify_docker_stack and scripts.check_compose_qa produced var/runs/docker-stack.json and compose-qa.json. Native PDF reader. GPU container, distributed ingestion and production failover remain untested.|
+|M2–M4, M6|Whole-page OCR missed body tokens on all three generated scans. An inset cell pass recovered every expected row. The initial Patram control abstained for Kerala. Bounding the ink and excluding neighboring cells produced independent reads of 42, 58 and 91, with exact abstention for Gujarat. Both paths passed four checks.|python -m evaluation.scan_check, var/runs/scans-native.json, scans-local-original.json and scans-local.json. The third layout was used during diagnosis. All three are development fixtures.|
+|M5|Python 3.10 isolated IndicXlit CPU greedy inference matched 5/5 forward and 4/5 reverse spellings. The Hindi reverse output was bhaarat. Both distilled IndicTrans2 probes were gated.|scripts/check_xlit.py and var/runs/indicxlit.json. Transliteration only. No representative language accuracy claim.|
+|M7–M8|The exact recorded demo rejects unrelated questions. The workbench binds requests to selected version IDs, clears evidence when changing collections, and waits for actual upload results. Headless Chrome exercised selection, upload, table, crop, switching, literal abstention and the evaluation screen. The updated native walkthrough contains 204 frames over 51 seconds.|python -m scripts.record with native reader and generated annual report. Tests cover 100 registry IDs, 92 eligible views. IDs 79–86 stay disabled.|
+|M9, M11|One owner-authorized FinQA test retrieval confirmation. All 1,147 question IDs unique. Bare rows gave 329 complete top-five hits, headers gave 458. Difference 11.25 percentage points, 95% paired interval 8.79 to 13.67. Verified all five counts against saved predictions without rerunning ranking.|evaluation.run.confirm_finqa. Local var/runs/finqa-test. Predictions SHA-256 4cb8c340a300a2f2f55b9918b7b462e9a21f2fda43903ef1071df3feacdb06e6. No redistribution or reruns.|
+|M3, M9, M11|ChartQA NF4 direct reader matched 56/100 human and 74/100 machine references, combined 130/200. One abstention. An allocation failure and later session interruption required resuming from saved prefixes of 20 and 162 rows.|python -m evaluation.chart_sample. Frozen var/runs/chartqa/nf4 manifest, 200 unique predictions and scores. No full ChartQA or BF16 score.|
+|M10, M12|The synthetic adapter remains excluded. The independent training corpus, blind panel, official QA comparisons, GPU rental, translation approval and publication are outside this validation.|No cloud spend, license acceptance, public push or deployment.|
+
+The verification commands below passed with 44 Python cases, 18 challenge groups, 18 contract schemas, mypy on 127 files and 108 Vitest tests. Release verification only checks the registry and the supplied regression report. A FastAPI TestClient deprecation warning and a Vite chunk-size warning remain.
+
+## Historical checkpoints
+
 Application checkpoint `d46628f`. Snapshot safety follow-up `2fd687d`. Local only. The earlier delivery report predates these measurements. See [reproduction commands](operations.md), [decision 0004](decisions/0004-local-evidence.md) and [remaining release conditions](limitations.md).
 
 |Milestone|Execution and evidence|Unresolved dependency or scope|

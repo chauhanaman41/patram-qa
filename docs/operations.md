@@ -73,3 +73,28 @@ For diagnostics inspect var/runs, the reader label, revision, precision and snap
 Use `.\scripts\start.ps1 -NeuralSearch` for BGE on CPU with the local BF16 search shards. The joint check used PATRAM_NEURAL_SEARCH=1, PATRAM_SEARCH_BF16=1 and the local Patram NF4 profile. For the native reader BGE control, use PATRAM_SEARCH_BF16=0 and run scripts.check_reader with --reader native. Run each configuration in a separate process.
 
 PATRAM_QWEN=1 requests an additional search phrase using the local planner. PATRAM_INDICTRANS=1 requests an IndicTrans2 pivot and localization for supported scripts. Both are opt-in and unverified on this machine. Use only approved, revision-checked model directories and reviewed local code. The default launcher does not download or accept model terms.
+
+## December validation runs
+
+Keep checkout, caches and scratch directories on a volume with free space. Run one model job at a time. Use the [evaluation decision](decisions/0007-held-out-and-scans.md) for split and metric details.
+
+- The approved held-out FinQA run is complete. Read var/runs/finqa-test/scores.json locally. The CLI evaluate command continues to target development data. Never remove the exclusive test marker to rerun a comparison.
+- ChartQA uses the chart dependency extra and local HF snapshot. Place the pinned parquet at var/datasets/chartqa-test.parquet, then use python -m evaluation.chart_sample. A restart requires a matching manifest and exact prediction prefix. Scores are saved after every selected row has an output. The BF16 option requires a separate suitable host. Compare only like-for-like indices and preprocessing.
+- With tesserocr and var/models/eng.traineddata installed, run python -m evaluation.scan_check in a clean native environment. For the separate model check set PATRAM_READER=local, PATRAM_PRECISION=nf4 and MODEL_ROOT=var/models/patram-small-shards. Outputs use separate scans-native and scans-local files.
+- Isolated IndicXlit testing uses Python 3.10, Torch 2.10.0 CPU and NumPy 1.26.4. Run scripts/check_xlit.py using that interpreter. This greedy decoder checks spellings independently of the QA service. It does not supply a sentence translator.
+- API and web host port overrides are API_HOST_PORT and WEB_HOST_PORT. COMPOSE_READER defaults to http. Set COMPOSE_MODEL_ENDPOINT for an external model service. The readiness probe requires matching checkpoint revision, adapter revision and precision. To verify backing services start postgres, redis, opensearch and s3 with docker compose up -d --wait and run python -m scripts.verify_docker_stack. The check creates a native-reader verification collection and content-addressed PDF. Redis keys and temporary search indexes are short-lived.
+
+## Running the verified Docker control
+
+From a PowerShell session at the repository root, build the web bundle before mounting it read-only. The CPU control uses the seven named services. The model container remains off. The production profile uses the HTTP model by default when the local override is omitted. Use distinct credentials and private ports.
+
+```powershell
+npm run build
+$env:API_HOST_PORT = "18000"
+$env:WEB_HOST_PORT = "15173"
+docker compose -f compose.yaml -f compose.local-web.yaml --profile full up -d --build postgres redis opensearch s3 api worker web
+python -m scripts.verify_docker_stack
+python -m scripts.check_compose_qa
+```
+
+The backing-service check creates the bucket if absent. The proxy test creates a separate verification collection and submits a read-only projection check to Celery. A successful worker response does not imply asynchronous ingestion. Open http://127.0.0.1:15173 for the native control. The static evaluation snapshot is used when no local runs exist in the container. A previously started source server must be restarted to load updated Python modules. Avoid running model tests concurrently with image builds on a low-memory workstation.

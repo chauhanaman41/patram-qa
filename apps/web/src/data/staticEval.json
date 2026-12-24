@@ -84,6 +84,98 @@
       0
     ]
   },
+  "experiments": {
+    "finqa": {
+      "dataset": "FinQA test",
+      "sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+      "questions": 1147,
+      "pages": 380,
+      "records": 11865,
+      "metric": "Pooled supplied-record retrieval only",
+      "scores": {
+        "row": {
+          "complete": 329,
+          "complete_at_5": 0.2868352223190933,
+          "page_at_5": 0.8012205754141238
+        },
+        "header_row": {
+          "complete": 458,
+          "complete_at_5": 0.3993025283347864,
+          "page_at_5": 0.8308631211857018
+        },
+        "markdown": {
+          "complete": 458,
+          "complete_at_5": 0.3993025283347864,
+          "page_at_5": 0.8308631211857018
+        },
+        "html": {
+          "complete": 349,
+          "complete_at_5": 0.3042720139494333,
+          "page_at_5": 0.7802964254577158
+        },
+        "json": {
+          "complete": 458,
+          "complete_at_5": 0.3993025283347864,
+          "page_at_5": 0.8308631211857018
+        }
+      },
+      "header_vs_row": {
+        "delta": 0.112467,
+        "ci_low": 0.087921,
+        "ci_high": 0.136745,
+        "families": 100,
+        "resamples": 10000,
+        "seed": 42
+      }
+    },
+    "chart": {
+      "scope": "ChartQA test subset, direct reader only",
+      "precision": "nf4",
+      "seed": 42,
+      "sha256": "efcf31333368c485eb569ec7bd4cc3694bd0e8e1a06c503124b51d27c924491d",
+      "scores": {
+        "human": {
+          "correct": 56,
+          "total": 100,
+          "relaxed": 0.56,
+          "abstained": 1,
+          "empty": 0
+        },
+        "machine": {
+          "correct": 74,
+          "total": 100,
+          "relaxed": 0.74,
+          "abstained": 0,
+          "empty": 0
+        },
+        "combined": {
+          "correct": 130,
+          "total": 200,
+          "relaxed": 0.65,
+          "abstained": 1,
+          "empty": 0
+        }
+      }
+    },
+    "scan_native": {
+      "pages": 3,
+      "baseline": 0,
+      "bound": 3,
+      "passed": 4,
+      "total": 4
+    },
+    "scan_local": {
+      "pages": 3,
+      "baseline": 0,
+      "bound": 3,
+      "passed": 4,
+      "total": 4
+    },
+    "xlit": {
+      "exact": 9,
+      "total": 10
+    }
+  },
   "runs": [
     {
       "id": "docker-stack",
@@ -102,6 +194,7 @@
           "knn_hits": 1,
           "dimension": 1024
         },
+        "reader": "native",
         "postgres_16_and_seaweedfs_s3": {
           "status": "passed",
           "postgres_port": 5433,

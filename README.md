@@ -8,6 +8,10 @@ The local application runs Patram 1.5 in NF4 on a 6 GiB CUDA laptop with native 
 
 [Two-page report](artifacts/public/submission/report.pdf) · [Captioned walkthrough](artifacts/public/submission/patram-walkthrough.mp4) · [Measurements](artifacts/public/submission/measurements.json) · [Reproduction](docs/operations.md) · [Build log](docs/build-log.md) · [Limitations](docs/limitations.md)
 
+[Latest evaluation](apps/web/src/data/staticEval.json) · [Protocol](docs/decisions/0007-held-out-and-scans.md)
+
+On 1,147 held-out FinQA questions, complete evidence in the top five rose from 329 to 458 with headers (+11.25 percentage points, 95% paired interval 8.79 to 13.67). This measures retrieval only. On 200 direct ChartQA images and questions, the NF4 reader scored 130/200 with a relaxed numeric matcher. The generated scan fixtures and selected spellings are engineering checks. See the limitations before using any figure.
+
 The 883-question FinQA development experiment measured complete evidence retrieval at five. Adding headers moved the count from 270 to 347. The separate PDF and adapter checks used generated examples. No blind QA or training improvement is claimed. The numbered guides below describe the target specification. The build log records actual coverage.
 
 Start with [AGENTS.md](AGENTS.md). Use the following files as one specification.
