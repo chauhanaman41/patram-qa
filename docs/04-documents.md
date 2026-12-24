@@ -39,6 +39,10 @@ For an unlabeled mark require two reliable ticks on the same axis plus an indepe
 
 ## Projections and chunking
 
+Freeze the canonical record before serializing. For each projection keep a separate map from projected character ranges to ordered leaf IDs and their context IDs. A flattened Markdown cell refers back to the entire merged header path. A nested table is a linked child with independent row keys. Never reconstruct coordinates, spans or units by reparsing Markdown. For each projected value test that following the map returns precisely the original leaf, ordered headers, notes, raw value and physical page. Reject publication of a projection with missing or ambiguous links.
+
+Generate one searchable table description per logical table with title, issuer, row population, measure names and aliases, periods, units, scale and exclusions. Use only verified fields. Pair this with header-expanded rows and typed cells. For each chart index the caption, series names, axis bindings, period range, units, and verified point records. Add a trend or crossing phrase only if derived by the typed operators with sufficient observations and uncertainty checks. Retrieve descriptions as pointers to candidate children. Resolve back to the requested rows or chart evidence before answering. Keep geometry, HTML markup and serialized metadata out of the default embedding input.
+
 |Projection|Construction|Use|
 |---|---|---|
 |Canonical JSON|Complete typed regions, cells, points, units, relations, transforms and raw anchors|Truth for reasoning and audit|
@@ -49,3 +53,5 @@ For an unlabeled mark require two reliable ticks on the same axis plus an indepe
 Use paragraph/list children of about 180–320 embedding tokens, splitting at sentence boundaries with one sentence overlap only on forced splits. Parent sections target 900–1,500 tokens, capped by verifier budget. Table children are complete row groups up to 320 tokens with header path repeated, plus optional individual metric facts. Chart children are one series plus point facts. Store the entire table or chart as a parent object. A child carries its own searchable context and direct parent IDs. Split oversized prose by clauses only after sentence splitting fails. Preserve span offsets and mark continuation. Never truncate a cell or number. Compare with fixed 256-token windows and 32-token overlap in guide 09.
 
 Cache each derivative by source digest, physical page, crop geometry, model and adapter, prompt, processor, DPI and schema versions. On a change rerun descendants only. Verify claim and index counts before publishing a generation.
+
+Before indexing a child, record all required context edges, including any governing exception in the following paragraph. When one cell or clause alone exceeds the embedding model limit, retain it intact as the source. Index multiple shorter locator passages with offsets and shared source ID. These passages cannot support claims independently. Reassemble the source and dependencies before verification or route to the tiled reader. Test an exception beyond the first embedding window and a numeric token at the split boundary.

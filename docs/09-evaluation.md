@@ -57,6 +57,31 @@ Compute paired 95% intervals using 10,000 bootstrap resamples by document family
 
 ## Diagnostics and gates
 
+### Matched negative coverage and rescue
+
+Allocate the 180 blind pairs in a 3 × 6 matrix. Each modality (prose, table, chart) supplies ten pairs per mutation (year, state/entity, metric, unit, qualifier, absent document/version). Render each pair in all nine language variants. This gives 162 modality × mutation × language cells with ten positive and ten negative prompts each. Keep family IDs across translations. Require a nearby plausible distractor in every pair and record the distractor anchor and the one changed constraint. Treat compatible unit conversions, synonyms, fiscal equivalences and facts derivable from other pages as possible positives. Replace a negative if either reviewer finds valid alternate evidence. For absent versions ask about an unavailable version within a valid collection, not an invalid API resource ID.
+
+Before the blind run build a separate calibration-fit pool for fitting the support model, a threshold-selection pool for choosing the operating point, and an untouched calibration-audit pool for checking the fixed threshold. Split by document family. Apply the earlier 300 positive and 300 negative minimum targets to the independent audit pool. Keep the audit separate from the final blind panel. Do not repeatedly adjust a threshold against the audit. An uncertified bound requires a new independent audit after development. Use one family-level trial per independent unit for the Wilson check. Report actual independent counts separately from variant counts.
+
+Compare rescue disabled and enabled on identical inputs using the same threshold. Run the whole policy including the single rescue in calibration and blind scoring. For each language × modality show initial supported correct, initially rejected answerable, recovered correct, previously safe negatives turned into false answers, total false answers, incremental calls and latency. Report both recovery per initially rejected positive and overall change in supported accuracy. Never lower the evidence requirements for any script or modality. A zero denominator is unavailable. Report raw counts for small cells and do not claim a safety ceiling from ten examples.
+
+### Replay procedure
+
+Persist a redacted event per stage under the same trace ID with stage name, ordered attempt, parent event ID, input/output artifact digests, snapshot, model and prompt revisions, candidate IDs and ranks before and after filtering, score components, dependency IDs, token use, gate threshold, decision, reason and latency. Limit private replay artifacts to authorized evaluation storage. Log both initial and rescue paths. Produce a first-failure label by comparing the following checkpoints to independent annotations in the offline scorer.
+
+|Checkpoint|Failure criterion|Controlled replay intervention|
+|---|---|---|
+|Geometry and parse|Correct source pixels or the required value, label or qualifier missing or misbound|Supply reviewed boxes, then reviewed structured records in a separate run|
+|Projection and chunking|Correct source exists but no indexed child can reach its required dependencies|Inject the complete gold child and its dependency links into an isolated evaluation index|
+|Translation and plan|Original slots or relationships changed or omitted|Replace the pivot with reviewed English, then the full typed plan separately|
+|Candidate retrieval|No complete acceptable evidence set survives the union of search channels|Insert missing gold candidates at the candidate boundary while preserving budget|
+|Rerank and expansion|Gold present before ranking but lost in selection or context packing|Force gold order, then complete evidence expansion separately|
+|Verification and computation|Correct evidence available but read, bound or computed incorrectly|Supply verified operands and compare typed operation output to the reference|
+|Gate|A hard-valid supported candidate is rejected, or an unsupported one is accepted|Replay the recorded decision with a reference support label in the diagnostic scorer only|
+|Localization and presentation|Internal answer correct but final text, citations or displayed values differ|Compare English and localized claim graphs, then render an independently verified dataset|
+
+For each miss run single-stage substitutions from the frozen original and a cumulative replay in dependency order. Recompute downstream outputs and record which changes restore correctness. A single intervention may fail to fix multiple simultaneous faults. Retain every failed checkpoint. When comparable independent branches fail together, use the table order for the primary label and record others as co-failures. For negatives trace the first invalid support decision against the changed constraint, without injecting a fictitious gold answer. Store oracle outputs separately and exclude them from all production scores.
+
 Log a trace through render → layout → extraction → projection → translation → candidate generation → rerank → expansion → verification → calculation → gate → localization → view. Replay failures replacing one stage at a time with gold parse, English question, candidates, ranking or evidence. Measure recovery and retain co-occurring faults. Review stratified false positives, false rejections and regressions, including source overlays. Never include oracle-assisted scores in the main comparison.
 
 Engineering gates are zero broken citation pointers, zero cross-snapshot leaks, 100% exact serialization for legitimate abstentions, 100/100 distinct eligible renderer fixtures, 100/100 proper invalid-view responses and no critical accessibility failures. Proposed statistical targets are ≤5% upper false-answer bound on calibration, ≤10% false rejections on answerable custom items and ≤5 percentage points English-to-language gap. Label any missed or underpowered target explicitly. Promote an adapter only with positive lower paired bound versus frozen on the primary metric, no increase in observed false-answer rate and no language regression over two points. If tuning fails, report that result and keep frozen Patram. Do not claim superiority over the native reader unless the paired evidence supports it.

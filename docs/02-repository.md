@@ -8,7 +8,7 @@ Patram/
   .gitignore  .env.example  .python-version  pyproject.toml  uv.lock
   package.json  pnpm-workspace.yaml  pnpm-lock.yaml  compose.yaml  Makefile
   .github/workflows/{checks,model-smoke,benchmark,release}.yml
-  docs/{01...11 guides,views/,decisions/,build-log.md,operations.md,limitations.md}
+  docs/{01...12 guides,views/,decisions/,build-log.md,operations.md,limitations.md}
   configs/
     {default,local,benchmark,production}.yaml
     models/{patram,translator,planner,embedder,reranker}.yaml
@@ -34,7 +34,7 @@ Patram/
       readers/{base,patram,native,ocr_baseline,crop,reconcile}.py
       evidence/{tables,charts,footnotes,relations,claims,projections,provenance}.py
       search/{chunk,index,lexical,dense,fusion,rerank,expand,coverage}.py
-      language/{normalize,protect,transliterate,translate,detect,glossary}.py
+      language/{normalize,protect,morphology,transliterate,translate,detect,glossary}.py
       reasoning/{plan,validate,operators,units,verify,gate,compose,localize}.py
       presentation/{datasets,derive,rank_views,validate,export}.py
       storage/{postgres,objects,opensearch,snapshots,cache}.py
@@ -53,6 +53,7 @@ Patram/
     {manifest,run,score,bootstrap,ablate,diagnose,report}.py
     protocols/{official,pooled,paired,visuals}.yaml
   tests/{unit,contract,integration,golden,adversarial,performance,fixtures}/
+  tests/challenges/{C01...C18}/
   infra/{docker/,compose/,monitoring/,backup/,migrations/}
   scripts/{setup,doctor,download_models,seed_public_demo,rebuild_index,verify_release}.py
   artifacts/public/{metrics,figures,model-card,submission}/

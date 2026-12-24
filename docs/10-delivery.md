@@ -20,6 +20,8 @@ Use this as the implementation backlog. M0 is first. Work can continue on indepe
 
 ## Fixtures and CI
 
+Use the [18 challenge checks](12-challenge-coverage.md) as a required regression suite. Register each case at its listed milestone and rerun the complete suite at M11 and M12. Fail release verification for any absent fixture, missing trace, skipped mandatory check or failed deterministic assertion. Report statistical results separately under guide 09.
+
 Build fixtures from source first with independent gold labels. Include a 100-page document with a relevant last page, multicolumn prose interrupted by a full-width table, two columns with repeated headings, rotated scans, decimal superscripts, nested tables, empty cells, same-name issuers, multiple fiscal calendars, superseded amendments, twin charts with opposite legend colors, broken axes, hidden zeroes, external footnotes, near-identical distractor pages, prompt injection text, illegal attachments and interrupted workers.
 
 - Every change runs schema regeneration diff, static checks, unit/property tests, geometry and arithmetic tests, contract fixtures, registry completeness and secret scans.

@@ -18,6 +18,7 @@ Start with [AGENTS.md](AGENTS.md). Use the following files as one specification.
 |[09 · Evaluation](docs/09-evaluation.md)|Public datasets, fair comparisons, negative slices, metrics and release gates|
 |[10 · Delivery](docs/10-delivery.md)|Milestones, dependencies, fixtures, CI, operations, video and write-up|
 |[11 · Model tasks and examples](docs/11-examples.md)|Prompt templates, JSON targets, worked scenarios and adversarial cases|
+|[12 · Challenge coverage](docs/12-challenge-coverage.md)|All 18 risks, implementation milestones, mandatory regression cases and measurement criteria|
 
 ### What the finished product must demonstrate
 
