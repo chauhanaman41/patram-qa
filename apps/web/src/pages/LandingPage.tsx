@@ -26,12 +26,12 @@ interface DemoTrace {
 const TRACES = demoTracesRaw as DemoTrace[];
 
 const KB_CARDS = [
-  { img: "/assets/thumb-annual-report.svg", title: "Annual Report FY25", tag: "PDF" },
-  { img: "/assets/thumb-table-grid.svg", title: "Revenue Breakdown", tag: "TABLE" },
-  { img: "/assets/thumb-chart-trend.svg", title: "Trend & Axis Scale", tag: "CHART" },
-  { img: "/assets/thumb-paper-cols.svg", title: "Research Paper Layout", tag: "PDF" },
-  { img: "/assets/thumb-indic-brief.svg", title: "Indic Pivot Status", tag: "INDIC" },
-  { img: "/assets/thumb-footnote-crop.svg", title: "Footnote Provenance", tag: "CROP" },
+  { img: "/assets/editorial/rbi-report.webp", title: "Annual Report FY25", tag: "PDF" },
+  { img: "/assets/editorial/financial-ledger.webp", title: "Global Markets & GDP", tag: "TABLE" },
+  { img: "/assets/editorial/energy-trends.webp", title: "Climate & Energy Trends", tag: "CHART" },
+  { img: "/assets/editorial/attention-paper.webp", title: "Attention Is All You Need", tag: "PAPER" },
+  { img: "/assets/editorial/indian-policy.webp", title: "Policy & Governance", tag: "INDIC" },
+  { img: "/assets/editorial/audit-desk.webp", title: "Audit & Provenance", tag: "CROP" },
 ];
 
 const DEV_STACK = [
@@ -49,17 +49,17 @@ const CHALLENGES = [
 ];
 
 const COVERFLOW = [
-  { img: "/assets/thumb-table-grid.svg", label: "Financial Tables", desc: "Header-expanded occupancy grids keeping units and footnotes linked." },
-  { img: "/assets/thumb-annual-report.svg", label: "Policy PDFs", desc: "Immutable content-addressed snapshots with version retirement." },
-  { img: "/assets/thumb-chart-trend.svg", label: "Chart Crops", desc: "300 DPI padded crops with linear/log tick uncertainty checks." },
-  { img: "/assets/thumb-paper-cols.svg", label: "Research Papers", desc: "Two-column reading order preserving spanning tables & captions." },
+  { img: "/assets/editorial/financial-ledger.webp", label: "Financial Tables", desc: "Header-expanded occupancy grids keeping units and footnotes linked." },
+  { img: "/assets/editorial/rbi-report.webp", label: "Policy PDFs", desc: "Immutable content-addressed snapshots with version retirement." },
+  { img: "/assets/editorial/energy-trends.webp", label: "Chart Crops", desc: "300 DPI padded crops with linear/log tick uncertainty checks." },
+  { img: "/assets/editorial/attention-paper.webp", label: "Research Papers", desc: "Two-column reading order preserving spanning tables & captions." },
 ];
 
 const GRAPH_NODES = [
-  { id: "n1", title: "Annual Report p. 3", sub: "Folio 1 · FY2025", style: { top: "10%", left: "6%" }, path: "M 230 180 C 170 140, 150 96, 120 74" },
-  { id: "n2", title: "Table Crop (300 DPI)", sub: "Punjab 58 INR Cr", style: { top: "10%", right: "6%" }, path: "M 230 180 C 290 140, 310 96, 340 74" },
-  { id: "n3", title: "Footnote 1", sub: "Excludes returns", style: { bottom: "10%", left: "6%" }, path: "M 230 180 C 170 220, 150 264, 120 286" },
-  { id: "n4", title: "Hinglish Delta Query", sub: "FY24→FY25 (+16)", style: { bottom: "10%", right: "6%" }, path: "M 230 180 C 290 220, 310 264, 340 286" },
+  { id: "n1", img: "/assets/editorial/rbi-report.webp", title: "Annual Report FY25", tag: "PDF", pos: { top: "2%", left: "2%" }, path: "M 250 206 C 200 162, 162 128, 128 96", dot: { x: 128, y: 96 } },
+  { id: "n2", img: "/assets/editorial/financial-ledger.webp", title: "Revenue Table p. 3", tag: "TABLE", pos: { top: "2%", right: "2%" }, path: "M 330 206 C 382 162, 418 128, 452 96", dot: { x: 452, y: 96 } },
+  { id: "n3", img: "/assets/editorial/audit-desk.webp", title: "Footnote 1: Excl. returns", tag: "CROP", pos: { bottom: "2%", left: "2%" }, path: "M 250 236 C 200 282, 162 314, 128 344", dot: { x: 128, y: 344 } },
+  { id: "n4", img: "/assets/editorial/indian-policy.webp", title: "Hinglish Policy Query", tag: "INDIC", pos: { bottom: "2%", right: "2%" }, path: "M 330 236 C 382 282, 418 314, 452 344", dot: { x: 452, y: 344 } },
 ];
 
 const ROW_1 = ["PDFs", "TABLES", "CHARTS", "FOOTNOTES", "ANNUAL REPORTS", "POLICY DOCS"];
@@ -67,6 +67,71 @@ const ROW_2 = ["HINDI (PLANNED)", "TELUGU (GATED)", "TAMIL (GATED)", "BENGALI (G
 const ROW_3 = ["300 DPI CROPS", "JSON TRACES", "CITATIONS", "ABSTENTION", "SNAPSHOT PINNING", "92 ACTIVE VIEWS"];
 
 const MODES = ["Patram 1.5 Local", "Hybrid + Rerank", "Strict Abstention", "Table/Chart Vision", "Slot-Protected Pivot"];
+
+function BrowserIcon({ name }: { name: string }) {
+  if (name === "Chrome") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#EA4335" />
+        <path d="M12 12 L21 12 A9 9 0 0 1 7.5 19.8 Z" fill="#FBBC05" />
+        <path d="M12 12 L7.5 19.8 A9 9 0 0 1 4.2 7.5 Z" fill="#34A853" />
+        <circle cx="12" cy="12" r="4.2" fill="#4285F4" stroke="#FFFFFF" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+  if (name === "Safari") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#0EA5E9" />
+        <polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="#FFFFFF" />
+        <polygon points="15.5,8.5 13.5,13.5 10.5,10.5" fill="#EF4444" />
+      </svg>
+    );
+  }
+  if (name === "Edge") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#0284C7" />
+        <path d="M4 13a8 8 0 0 1 15-4c-2-1-6-1-7 3s2 6 5 6a8 8 0 0 1-13-5Z" fill="#22D3EE" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#F97316" />
+      <circle cx="12.5" cy="12.5" r="4.5" fill="#6366F1" />
+    </svg>
+  );
+}
+
+function DotMatrixIcon({ variant }: { variant: number }) {
+  return (
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
+      {[0, 1, 2, 3, 4].map((r) =>
+        [0, 1, 2, 3, 4].map((c) => {
+          const dx = Math.abs(c - 2);
+          const dy = Math.abs(r - 2);
+          const active =
+            variant === 0
+              ? dx + dy <= 2
+              : variant === 1
+                ? r === 0 || r === 4 || c === 0 || c === 4 || (r === 2 && c === 2)
+                : dx === dy || r === 2;
+          const accent = r === 2 && c === 2;
+          return (
+            <circle
+              key={`${r}-${c}`}
+              cx={10 + c * 11}
+              cy={10 + r * 11}
+              r={accent ? 4 : active ? 3 : 1.7}
+              fill={accent ? "#F2551D" : active ? "#111827" : "#CBD5E1"}
+            />
+          );
+        }),
+      )}
+    </svg>
+  );
+}
 
 export function LandingPage({ onNavigate }: Props) {
   const [heroScroll, setHeroScroll] = useState(0);
@@ -89,14 +154,14 @@ export function LandingPage({ onNavigate }: Props) {
   const activeTrace = TRACES.find((t) => t.id === selectedTraceId) ?? TRACES[0];
 
   useEffect(() => {
-    const onScroll = () => setHeroScroll(Math.min(1, window.scrollY / 600));
+    const onScroll = () => setHeroScroll(Math.min(1, window.scrollY / 680));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const reveals = document.querySelectorAll(".reveal");
+    const reveals = document.querySelectorAll(".reveal, .privacy-focus");
     if (!("IntersectionObserver" in window)) {
       reveals.forEach((el) => el.classList.add("in-view"));
       setGraphDrawn(true);
@@ -113,7 +178,7 @@ export function LandingPage({ onNavigate }: Props) {
           }
         });
       },
-      { threshold: 0.14 },
+      { threshold: 0.16 },
     );
     reveals.forEach((el) => io.observe(el));
     if (graphRef.current) io.observe(graphRef.current);
@@ -124,9 +189,7 @@ export function LandingPage({ onNavigate }: Props) {
   const scrollChallenges = (dir: number) => {
     const next = (challengeIdx + dir + CHALLENGES.length) % CHALLENGES.length;
     setChallengeIdx(next);
-    if (carouselRef.current) {
-      carouselRef.current.scrollTo({ left: next * 356, behavior: "smooth" });
-    }
+    if (carouselRef.current) carouselRef.current.scrollTo({ left: next * 356, behavior: "smooth" });
   };
 
   const handleSandboxSubmit = (e: React.FormEvent) => {
@@ -148,7 +211,7 @@ export function LandingPage({ onNavigate }: Props) {
       {/* Section 1: Floating Pill Navbar */}
       <PillNavbar onNavigate={onNavigate} />
 
-      {/* Section 2: Hero Section */}
+      {/* Section 2: Hero Section — Real Editorial Photography + Smooth Scroll Parallax */}
       <section className="hero-band">
         <div className="container hero-grid">
           <div>
@@ -167,7 +230,7 @@ export function LandingPage({ onNavigate }: Props) {
 
           <div
             className="kb-window"
-            style={{ transform: `scale(${(1 - heroScroll * 0.04).toFixed(3)}) translateY(${(heroScroll * -12).toFixed(1)}px)` }}
+            style={{ transform: `scale(${(1 - heroScroll * 0.04).toFixed(3)})` }}
             aria-label="Your Patram Knowledge Base preview"
           >
             <div className="kb-topbar">
@@ -190,8 +253,7 @@ export function LandingPage({ onNavigate }: Props) {
                   key={card.title}
                   className="kb-card"
                   style={{
-                    animationDelay: `${i * 60}ms`,
-                    transform: i < 2 ? `translateY(${(heroScroll * -10).toFixed(1)}px)` : undefined,
+                    transform: i % 2 === 0 ? `translateY(${(heroScroll * -20).toFixed(1)}px)` : `translateY(${(heroScroll * -8).toFixed(1)}px)`,
                   }}
                 >
                   <img src={card.img} alt={card.title} loading="eager" />
@@ -253,7 +315,7 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 5: Converging Cards + Interactive @documents Chat Bar */}
+      {/* Section 5: Converging Editorial Cards + Interactive @documents Chat Bar */}
       <section className="band-light" style={{ paddingTop: 24 }}>
         <div className="rounded-band" ref={convergeRef}>
           <div className="section-center" style={{ marginBottom: 16 }}>
@@ -346,7 +408,7 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 6: Particle Transition Statement */}
+      {/* Section 6: Particle Transition Statement — Editorial Covers */}
       <section className="particle-band">
         <ParticleField />
         <div className="container reveal">
@@ -357,12 +419,12 @@ export function LandingPage({ onNavigate }: Props) {
           </p>
           <div className="rising-cards">
             {[
-              { img: "/assets/demo-page-3.png", label: "PDF Page (120 DPI)" },
-              { img: "/assets/demo-table-crop.png", label: "Financial Crop (300 DPI)" },
-              { img: "/assets/thumb-chart-trend.svg", label: "Calibrated Axis" },
-              { img: "/assets/thumb-footnote-crop.svg", label: "Canonical JSON Trace" },
+              { img: "/assets/editorial/rbi-report.webp", label: "Annual Reports" },
+              { img: "/assets/editorial/financial-ledger.webp", label: "Financial Ledgers" },
+              { img: "/assets/editorial/energy-trends.webp", label: "Infrastructure & Data" },
+              { img: "/assets/editorial/attention-paper.webp", label: "Research Papers" },
             ].map((item, idx) => (
-              <div key={item.label} className="rising-card" style={{ transform: `translateY(${(idx % 2 === 0 ? -8 : 8)}px)` }}>
+              <div key={item.label} className="rising-card" style={{ transform: `translateY(${idx % 2 === 0 ? -10 : 10}px)` }}>
                 <img src={item.img} alt={item.label} />
                 <span>{item.label}</span>
               </div>
@@ -371,7 +433,7 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 7: Effortlessly Organized (3-Card Coverflow Carousel) */}
+      {/* Section 7: Effortlessly Organized (3-Card Real-World Coverflow Carousel) */}
       <section className="band-light" style={{ paddingTop: 12 }}>
         <div className="rounded-band split-2">
           <div className="reveal">
@@ -413,14 +475,14 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 8: Dark Feature Band A — Summarize & Extract */}
+      {/* Section 8: Dark Feature Band A — Editorial Document Photo → Structured Patram Summary */}
       <section className="band-dark">
         <div className="container split-2">
           <div className="reveal">
             <div className="eyebrow-accent">Summarize &amp; Extract</div>
             <h2 className="band-h2" style={{ color: "#ffffff" }}>Verify hours of reading in seconds</h2>
             <p className="band-lead">
-              Extract structured values, units, and qualifying footnotes directly from dense PDF tables—then jump straight to the exact crop.
+              Extract structured values, units, and qualifying footnotes directly from dense PDF tables—then jump straight to the exact 300 DPI crop.
             </p>
             <a href="/docs" className="btn-pill-dark" onClick={(e) => { e.preventDefault(); onNavigate("/docs"); }}>
               <span className="pill-dot" /> Discover
@@ -428,28 +490,23 @@ export function LandingPage({ onNavigate }: Props) {
           </div>
           <div className={`extract-card ${extracted ? "extracted" : ""}`}>
             {!extracted ? (
-              <div>
-                <div style={{ position: "relative", borderRadius: 12, overflow: "hidden", marginBottom: 14 }}>
-                  <img src="/assets/demo-page-3.png" alt="Annual Report Demo PDF page 3" style={{ width: "100%", maxHeight: 240, objectFit: "cover", objectPosition: "top", display: "block", background: "#fff" }} />
-                  <button
-                    type="button"
-                    className="btn-accent"
-                    style={{ position: "absolute", right: 14, bottom: 14 }}
-                    onClick={() => setExtracted(true)}
-                  >
-                    EXTRACT
-                  </button>
-                </div>
-                <div style={{ fontSize: "0.82rem", color: "#9ca3af" }}>
-                  Click <strong style={{ color: "#f9fafb" }}>EXTRACT</strong> to morph into the verified structured trace from <code>Annual_Report_Demo.pdf</code>.
-                </div>
+              <div className="extract-photo-wrap">
+                <img src="/assets/editorial/audit-desk.webp" alt="Editorial researcher desk reviewing financial reports" />
+                <div className="extract-photo-grad" />
+                <button
+                  type="button"
+                  className="btn-accent extract-btn-center"
+                  onClick={() => setExtracted(true)}
+                >
+                  EXTRACT
+                </button>
               </div>
             ) : (
-              <div style={{ animation: "fadeSlideIn 260ms ease-out" }}>
+              <div style={{ animation: "fadeSlideIn 260ms ease-out", padding: 6 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                   <StatusBadge status="verified" label="Verified Summary" />
                   <button type="button" className="btn-ghost" style={{ padding: "3px 10px", fontSize: "0.74rem", color: "#e5e7eb" }} onClick={() => setExtracted(false)}>
-                    Reset Preview
+                    Reset
                   </button>
                 </div>
                 <div style={{ fontSize: "1.05rem", fontWeight: 500, color: "#fff", marginBottom: 10 }}>
@@ -460,16 +517,16 @@ export function LandingPage({ onNavigate }: Props) {
                   <span className="cite-pill">[p. 3 · #1]</span>
                   <span className="cite-pill">Footnote: Excludes returns</span>
                 </div>
-                <img src="/assets/demo-table-crop.png" alt="300 DPI crop of Punjab row" style={{ width: "100%", borderRadius: 10, border: "2px solid #f2551d", background: "#fff" }} />
+                <img src="/assets/demo-table-crop.png" alt="300 DPI crop of Punjab row" style={{ width: "100%", borderRadius: 10, border: "2px solid #f2551d", background: "#fff", display: "block" }} />
               </div>
             )}
           </div>
         </div>
       </section>
 
-      {/* Section 9: Dark Feature Band B — Citation Knowledge Graph */}
+      {/* Section 9: Layered Citation Knowledge Graph with Real Photography & Depth Blur */}
       <section className="band-dark" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <div className="container split-2">
+        <div className="container graph-layout">
           <div className="reveal">
             <div className="eyebrow-accent">Connections</div>
             <h2 className="band-h2" style={{ color: "#ffffff" }}>Every claim you verify connects to its exact source</h2>
@@ -480,33 +537,50 @@ export function LandingPage({ onNavigate }: Props) {
               <span className="pill-dot" /> Discover
             </a>
           </div>
-          <div ref={graphRef} className={`graph-stage ${graphDrawn ? "drawn" : ""}`} aria-label="Evidence citation graph">
-            <div className="graph-bg-prose">
-              Financial Results FY2025 (INR crore) · State Revenue Punjab 58 · Financial Results FY2024 (INR crore) · Punjab 42 · 1. Excludes returns · Folio 1 (PDF p.3) · Normalized bounding box provenance · Hard slot verification gate
+          <div ref={graphRef} className={`graph-constellation ${graphDrawn ? "drawn" : ""}`} aria-label="Evidence citation graph">
+            <p className="graph-inline-prose">
+              In the audited FY2025 annual filing, regional operating performance demonstrated steady expansion relative to the prior period. Reconciled disclosures confirm<br />
+              <span className="graph-inline-pill">FY2025 Revenue</span><br />
+              rose from 42 INR crore (FY2024) to 58 INR crore (FY2025), a verified variance of 16 INR crore subject to qualifying footnote exclusions on folio 1 (PDF page 3).
+            </p>
+
+            {/* Blurred background depth nodes */}
+            <div className="graph-depth-node" style={{ top: "36%", left: "-2%" }} aria-hidden="true">
+              <img src="/assets/editorial/energy-trends.webp" alt="" />
             </div>
-            <svg className="graph-svg" viewBox="0 0 460 360" preserveAspectRatio="none" aria-hidden="true">
+            <div className="graph-depth-node" style={{ top: "40%", right: "-1%" }} aria-hidden="true">
+              <img src="/assets/editorial/attention-paper.webp" alt="" />
+            </div>
+
+            <svg className="graph-svg" viewBox="0 0 580 440" preserveAspectRatio="none" aria-hidden="true">
               {GRAPH_NODES.map((n) => (
-                <path key={n.id} d={n.path} className={`graph-path ${litNode === n.id ? "lit" : ""}`} />
+                <g key={n.id}>
+                  <path d={n.path} className={`graph-path ${litNode === n.id ? "lit" : ""}`} />
+                  <circle cx={n.dot.x} cy={n.dot.y} r="3.5" className={`graph-dot ${litNode === n.id ? "lit" : ""}`} />
+                </g>
               ))}
             </svg>
-            <div className="graph-center-pill">FY2025 Revenue</div>
+
             {GRAPH_NODES.map((n) => (
               <div
                 key={n.id}
-                className={`graph-node ${litNode === n.id ? "lit" : ""}`}
-                style={n.style}
+                className={`graph-photo-node ${litNode === n.id ? "lit" : ""}`}
+                style={n.pos}
                 onMouseEnter={() => setLitNode(n.id)}
                 onMouseLeave={() => setLitNode(null)}
               >
-                <strong>{n.title}</strong>
-                <span style={{ color: "#9ca3af" }}>{n.sub}</span>
+                <img src={n.img} alt={n.title} />
+                <div className="graph-photo-meta">
+                  <strong>{n.title}</strong>
+                  <span className="kb-card-tag">{n.tag}</span>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 10: Verification & Audit Cards */}
+      {/* Section 10: Verification & Audit Cards — Generously Fanned Tilted Stack */}
       <section className="band-light">
         <div className="container split-2">
           <div className="tilt-stage reveal" aria-label="Verification check cards">
@@ -572,7 +646,7 @@ export function LandingPage({ onNavigate }: Props) {
             <div><span className="step-num">03</span><h3 style={{ fontSize: 22, margin: "6px 0" }}>Ask</h3><p style={{ color: "#4b5563", margin: 0 }}>Query with protected entities, fiscal years, and units so near-misses cannot substitute for missing rows.</p></div>
           </div>
           <div className="step-stack-row reveal" style={{ marginBottom: 0 }}>
-            <div className="step-visual-box" style={{ flexDirection: "column" }}>
+            <div className="step-visual-box">
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
                 <span className="cite-pill">[p. 3 · #1]</span>
                 <StatusBadge status="verified" label="300 DPI Crop Linked" />
@@ -584,34 +658,33 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 12: Run on Every Browser */}
-      <section className="band-light" style={{ paddingTop: 24 }}>
-        <div className="browser-banner reveal">
-          <div>
-            <h2 className="band-h2" style={{ color: "#fff" }}>Run PATRAM QA on every browser</h2>
-            <p style={{ color: "rgba(241,245,249,0.88)", marginBottom: 22 }}>
-              Run the FastAPI engine locally on <code>127.0.0.1:8000</code> and inspect your documents from any modern desktop browser.
+      {/* Section 12: FULL-BLEED "Run PATRAM QA on every browser" with Real Software Screenshot */}
+      <section className="browser-fullbleed">
+        <div className="browser-bleed-inner">
+          <div className="browser-left reveal">
+            <h2 className="band-h2" style={{ color: "#ffffff", fontSize: "clamp(32px, 3.8vw, 44px)" }}>
+              Run PATRAM QA on every browser
+            </h2>
+            <p style={{ color: "rgba(241,245,249,0.9)", marginBottom: 24, maxWidth: 440 }}>
+              Start the FastAPI engine locally on <code>127.0.0.1:8000</code> and inspect your PDFs from any modern desktop browser.
             </p>
             <div className="eyebrow" style={{ marginBottom: 8 }}>Supported Browsers</div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
-              {["Chrome", "Safari", "Edge", "Firefox"].map((b) => <span key={b} className="runtime-pill">{b}</span>)}
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
+              {["Chrome", "Safari", "Edge", "Firefox"].map((b) => (
+                <span key={b} className="browser-pill-white"><BrowserIcon name={b} />{b}</span>
+              ))}
             </div>
             <div className="eyebrow" style={{ marginBottom: 8 }}>Local Runtimes</div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {["Windows", "macOS", "Linux / Docker"].map((r) => <span key={r} className="runtime-pill">{r}</span>)}
             </div>
           </div>
-          <div className="device-cluster">
-            <div className="laptop-mini">
-              <div style={{ padding: "8px 12px", background: "#171a21", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", justifyContent: "space-between", fontSize: "0.7rem", color: "#9ca3af" }}>
-                <span>127.0.0.1:8000/app</span>
-                <span style={{ color: "#10b981" }}>● Local Ready</span>
-              </div>
-              <img src="/assets/thumb-table-grid.svg" alt="Workbench table preview" style={{ width: "100%", display: "block" }} />
+          <div className="browser-right-bleed">
+            <div className="laptop-bleed-frame">
+              <img src="/assets/software/workbench-full.webp" alt="Actual PATRAM QA 3-pane local workbench screenshot" />
             </div>
-            <div className="laptop-base-mini" />
-            <div className="tablet-float">
-              <img src="/assets/demo-table-crop.png" alt="Mobile crop view" style={{ width: "100%", borderRadius: 6, background: "#fff", display: "block" }} />
+            <div className="tablet-bleed-float">
+              <img src="/assets/demo-table-crop.png" alt="300 DPI table crop on tablet view" />
             </div>
           </div>
         </div>
@@ -653,45 +726,39 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 14: Sticky Split Local-First Privacy */}
-      <section className="band-light" style={{ borderTop: "1px solid #f1f5f9" }}>
-        <div className="container privacy-grid">
+      {/* Section 14: Sticky Left-Column Privacy Scroll Choreography */}
+      <section className="privacy-section">
+        <div className="container privacy-grid-tall">
           <div className="privacy-sticky">
             <div className="eyebrow-dark">Security Policy</div>
             <h2 className="band-h2">You&apos;re safe with us</h2>
-            <p className="band-lead" style={{ marginBottom: 22 }}>
+            <p className="band-lead" style={{ marginBottom: 24 }}>
               Everything runs on your local machine. Your PDFs, crops, and indexes never leave your configured boundary.
             </p>
             <a href="/about" className="btn-pill-white" onClick={(e) => { e.preventDefault(); onNavigate("/about"); }}>
               <span className="pill-dot" /> Privacy &amp; Locality
             </a>
           </div>
-          <div>
+          <div className="privacy-scroll-col">
             {[
               {
                 title: "100% Local Ownership",
-                body: "All PDFs, 300 DPI crops, and indexes stay on local disk under var/. Deleting a version purges unshared stored PDFs, PNGs, and exports.",
+                body: "All PDFs, 300 DPI crops, and indexes stay strictly on your local disk under var/. Deleting a document version purges unshared stored PDFs, rendered PNGs, and exports while preserving any content referenced by another live version.",
               },
               {
                 title: "Full Data Portability",
-                body: "Export canonical JSON traces, formula-sanitized CSVs, and printable PDF summaries anytime with provenance intact.",
+                body: "Export canonical JSON evidence traces, formula-sanitized CSV tables, and printable PDF summaries anytime. Every figure carries physical PDF page, printed folio, unit, and bounding-box coordinates with zero lock-in.",
               },
               {
                 title: "Deterministic Zero-Hallucination Policy",
-                body: "Hard slot verification forces literal \"not found\" when support is missing, and all release limitations stay published openly in /docs.",
+                body: "Hard entity, period, metric, and footnote verification runs before any claim is returned. Absent answers serialize literally as {\"answer\":\"not found\",\"citations\":[]}, and all release limitations stay published openly in /docs.",
               },
             ].map((row, idx) => (
-              <div key={row.title} className="privacy-row reveal">
-                <div className="dot-matrix-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    {[0, 1, 2].map((r) => [0, 1, 2].map((c) => (
-                      <circle key={`${r}-${c}`} cx={5 + c * 7} cy={5 + r * 7} r={r === idx || c === 1 ? 2.2 : 1.4} fill={r === idx && c === 1 ? "#F2551D" : "#111827"} />
-                    )))}
-                  </svg>
-                </div>
+              <div key={row.title} className="privacy-row-tall privacy-focus">
+                <DotMatrixIcon variant={idx} />
                 <div>
-                  <h3 style={{ margin: "0 0 6px", fontSize: 19 }}>{row.title}</h3>
-                  <p style={{ margin: 0, color: "#4b5563", fontSize: "0.94rem" }}>{row.body}</p>
+                  <h3 style={{ margin: "0 0 8px", fontSize: 21 }}>{row.title}</h3>
+                  <p style={{ margin: 0, color: "#4b5563", fontSize: "0.96rem", lineHeight: 1.65 }}>{row.body}</p>
                 </div>
               </div>
             ))}
@@ -699,7 +766,7 @@ export function LandingPage({ onNavigate }: Props) {
         </div>
       </section>
 
-      {/* Section 15: Ready to Get Started + MacBook Pro Frame + Dark Footer */}
+      {/* Section 15: Ready to Get Started + Real Workbench Screenshot inside MacBook Pro + Dark Footer */}
       <section className="band-dark" style={{ paddingBottom: 0, textAlign: "center" }}>
         <div className="container">
           <h2 className="band-h2" style={{ color: "#fff" }}>Ready to get started?</h2>
@@ -713,43 +780,13 @@ export function LandingPage({ onNavigate }: Props) {
             <span style={{ fontSize: "0.84rem", color: "#9ca3af" }}>100% Local · Open Source</span>
           </div>
 
-          <div className="macbook-frame" aria-label="PATRAM QA 3-Pane Workbench preview">
+          <div className="macbook-frame" aria-label="Actual PATRAM QA 3-Pane Workbench screenshot">
             <div className="macbook-notch" />
-            <div style={{ padding: "8px 14px", background: "#14171f", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.72rem", color: "#9ca3af" }}>
-              <BrandWordmark height={18} variant="light" />
-              <span className="mono">Annual_Report_Demo.pdf · snapshot pinned</span>
-              <StatusBadge status="verified" label="Verified" />
-            </div>
-            <div className="macbook-ui">
-              <div className="macbook-col" style={{ background: "#12151c" }}>
-                <div style={{ fontWeight: 600, color: "#9ca3af", fontSize: "0.68rem", textTransform: "uppercase", marginBottom: 10 }}>Sources</div>
-                <div style={{ padding: 8, borderRadius: 8, border: "1px solid #f2551d", background: "#181b23", marginBottom: 8 }}>
-                  <div style={{ fontWeight: 600 }}>Annual_Report_Demo.pdf</div>
-                  <div style={{ color: "#9ca3af", fontSize: "0.68rem", marginTop: 2 }}>3 pg · Active</div>
-                </div>
-                <div style={{ padding: 8, borderRadius: 8, border: "1px dashed rgba(255,255,255,0.14)", color: "#9ca3af", fontSize: "0.7rem" }}>
-                  + Add PDF
-                </div>
-              </div>
-              <div className="macbook-col" style={{ background: "#0f1115" }}>
-                <div style={{ fontWeight: 600, marginBottom: 10 }}>Punjab ka revenue FY2024 se FY2025 tak kitna badha?</div>
-                <div style={{ padding: 12, borderRadius: 12, background: "#171a21", border: "1px solid rgba(255,255,255,0.1)" }}>
-                  <div style={{ marginBottom: 8 }}><StatusBadge status="verified" label="Verified" /></div>
-                  <div>Punjab revenue changed by <strong>16 INR crore</strong> from FY2024 (42) to FY2025 (58).</div>
-                  <div style={{ marginTop: 8, display: "flex", gap: 4, flexWrap: "wrap" }}>
-                    <span className="cite-pill">[p. 2]</span>
-                    <span className="cite-pill">[p. 3 · #1]</span>
-                  </div>
-                </div>
-              </div>
-              <div className="macbook-col" style={{ background: "#12151c" }}>
-                <div style={{ fontWeight: 600, color: "#9ca3af", fontSize: "0.68rem", textTransform: "uppercase", marginBottom: 8 }}>Evidence Crop (300 DPI)</div>
-                <img src="/assets/demo-table-crop.png" alt="300 DPI table crop" style={{ width: "100%", borderRadius: 8, border: "2px solid #f2551d", background: "#fff", marginBottom: 8 }} />
-                <div className="mono" style={{ fontSize: "0.68rem", color: "#9ca3af" }}>
-                  quote: &quot;Punjab 58&quot;<br />folio: &quot;1&quot; · PDF p.3
-                </div>
-              </div>
-            </div>
+            <img
+              src="/assets/software/workbench-full.webp"
+              alt="Actual PATRAM QA 3-pane workbench displaying Annual_Report_Demo.pdf, Hinglish Q&A, citation pill, and orange bounding box"
+              style={{ width: "100%", display: "block" }}
+            />
           </div>
           <div className="macbook-lip" />
         </div>
