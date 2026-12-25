@@ -2,7 +2,7 @@
 
 Evidence-grounded multi-document QA powered by BharatGen Patram 1.5 7B (NF4, local-first) with native PDF geometry, 300 DPI crop verification, and strict `not found` abstention — achieving **+11.25 pp** complete@5 evidence retrieval on held-out FinQA (`329 → 458 / 1,147`, 95% CI `[8.79, 13.67]`, retrieval only) and **130/200 (65.0%)** relaxed accuracy on a direct ChartQA NF4 subset. **Track 2: Read, then retrieve.**
 
-[Video walkthrough](artifacts/public/submission/patram-walkthrough.mp4) | [Write-up (2-page PDF)](artifacts/public/submission/report.pdf) | [Live frontend demo](https://patram-qa-web.chauhanaman41.workers.dev) | [Measurements JSON](artifacts/public/submission/measurements.json) | [Limitations](docs/limitations.md)
+[Video walkthrough](artifacts/public/submission/patram-walkthrough.mp4) | [Write-up (2-page PDF)](artifacts/public/submission/report.pdf) | [Live frontend demo](https://patram-qa-web.chauhanaman41.workers.dev) | [Measurements JSON](artifacts/public/submission/measurements.json) | [Limitations](docs/limitations.md) | [Reviewer FAQ](docs/review-faq.md)
 
 > [!NOTE]
 > The hosted demo serves the static frontend with exact recorded replays only. The live FastAPI + Patram 1.5 NF4 backend runs locally on `http://127.0.0.1:8000/`. `patram-walkthrough.mp4` (51s) and `report.pdf` predate the December held-out FinQA test, ChartQA NF4 subset, and scan-recovery validation.
@@ -41,7 +41,7 @@ All figures below come directly from saved local run artifacts under `var/runs/`
 | **Annual Report PDF control** (native, NF4, isolated adapter) | — | **`3/3`** checks each | Verified single-page `58` (p.3), 2-page delta `16 INR crore` (pp.2–3), exact `not found` (`[]`) for Gujarat. |
 | **Docker Compose CPU control** (PG16 + SeaweedFS + Redis + OpenSearch + Celery) | — | **`3/3`** checks | Native reader; `3,759 B` S3 round-trip, OpenSearch `green` (BM25 + 1024-d HNSW k-NN), Celery worker verified `16` chunks. |
 | **IndicXlit greedy CPU** (isolated Python 3.10) | — | **`9/10`** exact (`5/5` en→indic, `4/5` indic→en) | Across `hi/bn/ta/te/mr`; reverse Hindi produced `bhaarat` for `bharat`. Isolated smoke only — **not** sentence translation. |
-| **Latency & memory** (RTX 4050 Laptop `6,141 MiB`) | — | **`2.18s` mean** / `1.67s` median / `3.56s` p95 (ChartQA, n=200, total `436.0s`) | Peak VRAM `5.81–5.82 GB` inference (`5.91 GB` LoRA smoke). Smoke prompts: `1.47–4.08s`. **`$0` cloud/API spend.** |
+| **Latency & memory** (RTX 4050 Laptop `6,141 MiB`) | — | **`2.18s` mean** / `1.67s` median / `3.56s` p95 (ChartQA, n=200, total `436.0s`) | Peak VRAM `5.81–5.82 GB` in `smoke-nf4.json` (`5.91 GB` LoRA smoke). Smoke prompts: `1.47–4.08s`. **`$0` cloud/API spend.** |
 | **Test & verification suite** (at `bda3cce`) | — | **44 pytest · 18 challenges · 18 schemas · mypy 127 files · 108 Vitest** | `100` registry IDs bound (`92` active, `8` explicitly disabled per [decision 0006](docs/decisions/0006-remove-non-conforming-india-map.md)). |
 
 ## Architecture
@@ -124,7 +124,9 @@ uv run patram-qa ask --collection annual --question "What was Punjab revenue in 
 
 ## Reproduce the results (one command, expected output)
 
-Run the deterministic verification, contract, challenge (`C01–C18`), and visual registry suite in one chained command:
+**Distinction:** The one-command check below runs the **offline deterministic verification suite** (tests, contracts, challenge fixtures, visual registry). Reproducing model and dataset results requires separate commands because `Patram 1.5` weights, `FinQA`, and `ChartQA` cannot be redistributed in Git and the one-time held-out FinQA test split is locked against reruns ([decision 0007](docs/decisions/0007-held-out-and-scans.md)).
+
+### Offline verification (one command)
 
 ```powershell
 python -m pytest --basetemp var/test-run --junitxml=var/runs/regression.xml; if ($LASTEXITCODE -eq 0) { patram-qa release verify }
@@ -134,7 +136,20 @@ Expected output (matching `docs/build-log.md` at `bda3cce`):
 - `pytest`: **44 passed** (covering unit, contract, integration, adversarial, and challenge groups `C01–C18`; 1 FastAPI TestClient deprecation warning)
 - `patram-qa release verify`: exit `0` — **100** registered view IDs (`92` active, `8` disabled), **300** fixture JSON files, **18** challenge groups, zero skipped/failed tests in `regression.xml`
 
-For full frontend checks, model smokes, FinQA dev, OCR/scan checks, and Docker verification, see [`docs/operations.md`](docs/operations.md) and [`Makefile`](Makefile):
+### Exact per-result reproduction commands
+
+| Artifact / Result | Command (after placing pinned weights / dataset) | Expected result |
+| --- | --- | --- |
+| **FinQA dev retrieval** (`a847fb7e…`) | `patram-qa evaluate` *(needs `var/datasets/finqa-dev.json`)* | `row` `270/883` (`30.58%`) · `header_row` `347/883` (`39.30%`), `+8.72 pp` |
+| **ChartQA NF4 subset** (`efcf3133…`) | `python -m evaluation.chart_sample --precision nf4` *(needs `var/datasets/chartqa-test.parquet`)* | `56/100` human · `74/100` machine · `130/200` (`65.0%`) relaxed ±5% |
+| **Scan recovery** (3 generated pages) | `python -m evaluation.scan_check` *(with `tesserocr` + `var/models/eng.traineddata`; set `PATRAM_READER=local` for NF4)* | `baseline_tokens: false` (`0/3`) → `bound_rows: true` (`3/3`), `4/4` QA checks |
+| **Official Indian-doc smoke** (4 images) | `python -m scripts.model_smoke --precision nf4 --root var/models/patram-small-shards` | Writes `var/runs/smoke-nf4.json` (`uidai-form.png`, `budget-glance.png`, `budget-pie-2025-26.png`, `lab-report.png`) |
+| **PDF control checks** (native / NF4) | `python -m scripts.check_reader --reader native` · `--reader local` | `3/3` (`58` p.3, `16` pp.2–3, literal `not found`) |
+| **IndicXlit greedy smoke** | `python scripts/check_xlit.py` *(isolated Python 3.10 env)* | `9/10` exact (`5/5` en→indic, `4/5` indic→en) |
+
+*(Note: `FinQA` held-out test confirmation `var/runs/finqa-test/scores.json` is intentionally locked via `started.json` so test data is never tuned or repeated.)*
+
+For full frontend checks, Docker verification, and setup details, see [`docs/operations.md`](docs/operations.md) and [`Makefile`](Makefile):
 
 ```powershell
 ruff check packages apps training evaluation scripts tests
@@ -175,12 +190,13 @@ npm run typecheck; npm run test; npm run build
 
 ## Failures and limits
 
-Full ledger in [`docs/limitations.md`](docs/limitations.md). Key open release boundaries:
-- **Gated translation:** `ai4bharat/indictrans2-en-indic-*` and `indic-en-*` (both 1B and `dist-200M`) returned **HTTP 403 Forbidden**. No neural sentence translation is verified; IndicXlit (`9/10` greedy, reverse Hindi `bhaarat` vs `bharat`) ran isolated in Python 3.10 only.
-- **NF4 chart reading:** `130/200` on ChartQA subset; `budget-pie-2025-26.png` output truncated to `24 [पै. पै.]` at `max_crops=2` in smoke testing. BF16 parity on a 24–48 GB GPU is not yet run.
+Full ledger in [`docs/limitations.md`](docs/limitations.md) and direct answers to reviewer questions (hardware, time, approval constraints, workarounds, and roadmap) in [`docs/review-faq.md`](docs/review-faq.md). Key open release boundaries:
+- **Retrieval vs. Patram scope:** The `+11.25 pp` FinQA gain measures pooled BM25 retrieval over supplied text — **not** Patram VLM end-to-end QA. While `page@5` reached `83.09%`, `complete@5` is `39.93%` (`43.16 pp` gap from missing sibling/narrative records when running without parent expansion, dense search, or reranking).
+- **Patram's role in the NF4 profile:** On born-digital PDFs, PyMuPDF provides real text/box coordinates (`geometry_provider="alignment"`), and on image-only scans, `scan_regions()` uses an explicitly tagged `tesseract_grid` fallback (`3` generated axis-aligned ruled tables). Patram still runs on every claim (`read_value`/`verify`/`quote`) in `pipeline.py`, and was evaluated directly on raw ChartQA images plus 4 BharatGen Indian-document images (`uidai-form.png`, `budget-glance.png`, `budget-pie-2025-26.png`, `lab-report.png`).
+- **Gated translation:** `ai4bharat/indictrans2-en-indic-*` and `indic-en-*` (both 1B and `dist-200M`) returned **HTTP 403 Forbidden**. No neural sentence translation is verified; IndicXlit (`9/10` greedy, reverse Hindi `bhaarat` vs `bharat`) ran isolated in Python 3.10 only. Runtime defaults to safe English fallback (`used_english_fallback=True`).
+- **NF4 chart reading & missing baseline:** `130/200` on ChartQA subset has no same-sample BF16 or competing VLM baseline yet; `budget-pie-2025-26.png` output truncated to `24 [पै. पै.]` at `max_crops=2` in smoke testing.
 - **No promoted fine-tuned model:** only a 4-example NF4 synthetic smoke test ran. No independently reviewed 6,000-example dataset or 48–80 GB BF16 run exists.
-- **Outstanding benchmarks:** `Recall@1`/`MRR`, bulk indexing throughput, full FinQA/DocVQA/MP-DocVQA QA runs, calibration (`300+/300+`), chunking/dense/reranker ablations, and the 3,240-query blind multilingual panel with fluent-speaker adjudication remain outstanding.
-- **Scan recovery scope:** 300 DPI grid + inset cell OCR was validated only on 3 generated axis-aligned ruled tables (3rd layout used during diagnosis); skewed, merged, multi-table, and borderless scans are untested.
+- **Outstanding benchmarks & uncalibrated gate:** `Recall@1`/`MRR`, bulk indexing throughput, full FinQA/DocVQA/MP-DocVQA QA runs, a public Indian multi-document benchmark (FinQA is US filings), chunking/dense/reranker ablations, unseen real-world scans, and the 3,240-query blind multilingual panel remain outstanding. `CalibratorArtifact` (`reasoning/gate.py`) stays `certified=False` pending a `300+/300+` audit pool; deterministic hard slot gates currently enforce `"not found"`.
 - **Auth & hosting:** the local FastAPI API binds to `127.0.0.1` without auth or rate limiting; Cloudflare Workers serves the static frontend only.
 - **Disabled geo views & git history:** non-conforming Natural Earth `india_admin1_ne10m.json` was removed from `HEAD` and the live bundle ([decision 0006](docs/decisions/0006-remove-non-conforming-india-map.md)), disabling views `79–84` (maps) and `85–86` (placeholder cartogram/isopleth). Note that the removed file remains in earlier git history commits (`71d9047`, `8c7edc5`); history was not rewritten without owner approval.
 - **Earlier media:** `artifacts/public/submission/patram-walkthrough.mp4` and `report.pdf` predate the December held-out test and UI redesign.

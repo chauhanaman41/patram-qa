@@ -34,6 +34,8 @@ The search downloads and derivative packs are optional for the default profile. 
 
 ## Reproduce evidence
 
+> **Note:** `pytest` and `patram-qa release verify` check deterministic contracts, challenges (`C01–C18`), and the 100-view registry only. Reproducing individual benchmark and smoke results requires the separate commands below (plus pinned external weights/datasets). See [reviewer FAQ](review-faq.md) for constraint explanations (6 GiB RTX 4050, gated IndicTrans2 HTTP `403`, locked one-time FinQA test split).
+
 Use a new terminal with the virtual environment on PATH and the repository root as PYTHONPATH. Do not set an adapter for the baseline. The report reads local run files. Archive prior measurements before rerunning the same profile.
 
 ```powershell
